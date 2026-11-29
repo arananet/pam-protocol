@@ -1,10 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://pam.arananet.net/schemas/v0.1/mission.schema.json",
+  "$id": "https://pam.arananet.net/schemas/v0.2/mission.schema.json",
   "title": "PAM Mission",
+  "description": "The stateful transaction. The request view (pam_version, id, skill_id, skill_version, site, zone, target_asset, inputs, requested_by, created_at) is immutable and signed by the requester.",
   "type": "object",
   "required": [
     "id",
+    "pam_version",
     "skill_id",
     "skill_version",
     "robot_id",
@@ -12,11 +14,15 @@
     "zone",
     "state",
     "requested_by",
-    "created_at"
+    "created_at",
+    "request_signature"
   ],
   "properties": {
     "id": {
       "type": "string"
+    },
+    "pam_version": {
+      "$ref": "#/$defs/version"
     },
     "skill_id": {
       "type": "string"
@@ -25,7 +31,8 @@
       "type": "string"
     },
     "robot_id": {
-      "type": "string"
+      "type": "string",
+      "description": "Assigned by the Fleet service, never by the signature of the requester. Bound by the PolicyDecision and the mandate."
     },
     "site": {
       "type": "string"
@@ -35,6 +42,9 @@
     },
     "target_asset": {
       "type": "string"
+    },
+    "inputs": {
+      "type": "object"
     },
     "state": {
       "type": "string",
@@ -46,7 +56,15 @@
         "blocked",
         "completed",
         "failed",
-        "needs_recovery"
+        "needs_recovery",
+        "rejected",
+        "cancelled"
+      ]
+    },
+    "policy_decision_id": {
+      "type": [
+        "string",
+        "null"
       ]
     },
     "mandate_id": {
@@ -56,15 +74,19 @@
       ]
     },
     "requested_by": {
-      "type": "string"
+      "$ref": "#/$defs/identity"
     },
     "created_at": {
-      "type": "string"
+      "$ref": "#/$defs/timestamp"
     },
     "closed_at": {
-      "type": [
-        "string",
-        "null"
+      "anyOf": [
+        {
+          "$ref": "#/$defs/timestamp"
+        },
+        {
+          "type": "null"
+        }
       ]
     },
     "evidence_refs": {
@@ -72,7 +94,81 @@
       "items": {
         "type": "string"
       }
+    },
+    "state_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "state",
+          "at",
+          "actor"
+        ],
+        "properties": {
+          "state": {
+            "type": "string"
+          },
+          "at": {
+            "$ref": "#/$defs/timestamp"
+          },
+          "actor": {
+            "$ref": "#/$defs/identity"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "request_signature": {
+      "$ref": "#/$defs/signature"
     }
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "$defs": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$",
+      "description": "RFC 3339 timestamp in UTC, with the Z suffix."
+    },
+    "identity": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*:[A-Za-z0-9._@/-]+$",
+      "description": "Identity kind, colon, name. Kinds: human, agent, service, adapter, robot, operator."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic version of the PAM protocol this document was produced under."
+    },
+    "signature": {
+      "type": "object",
+      "required": [
+        "identity",
+        "kid",
+        "signed_at",
+        "signature"
+      ],
+      "properties": {
+        "identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "kid": {
+          "type": "string"
+        },
+        "signed_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+\\.\\.[A-Za-z0-9_-]+$",
+          "description": "Detached compact JWS (RFC 7515) over the RFC 8785 canonical form of the signed view."
+        }
+      },
+      "additionalProperties": true,
+      "description": "One signature. See SPEC.md section 8."
+    }
+  }
 }

@@ -1,27 +1,44 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://pam.arananet.net/schemas/v0.1/operator-profile.schema.json",
+  "$id": "https://pam.arananet.net/schemas/v0.2/operator-profile.schema.json",
   "title": "PAM Operator Profile",
+  "description": "Discovery and trust document of a fleet operator. Signed by a key the edge pins out of band.",
   "type": "object",
   "required": [
     "operator_id",
     "pam_version",
     "supported_versions",
+    "sequence",
+    "issued_at",
     "services",
-    "signing_keys"
+    "signing_keys",
+    "revocation",
+    "signature"
   ],
   "properties": {
     "operator_id": {
       "type": "string"
     },
     "pam_version": {
-      "type": "string"
+      "$ref": "#/$defs/version"
     },
     "supported_versions": {
       "type": "array",
       "items": {
-        "type": "string"
-      }
+        "$ref": "#/$defs/version"
+      },
+      "minItems": 1
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Strictly increasing. A verifier never accepts a lower sequence than it has seen."
+    },
+    "issued_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "expires_at": {
+      "$ref": "#/$defs/timestamp"
     },
     "services": {
       "type": "array",
@@ -36,7 +53,8 @@
             "type": "string"
           },
           "endpoint": {
-            "type": "string"
+            "type": "string",
+            "format": "uri"
           }
         },
         "additionalProperties": true
@@ -48,28 +66,185 @@
         "type": "string"
       }
     },
+    "adapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "adapter_id",
+          "conformance_level"
+        ],
+        "properties": {
+          "adapter_id": {
+            "type": "string"
+          },
+          "vendor": {
+            "type": "string"
+          },
+          "conformance_level": {
+            "type": "string",
+            "enum": [
+              "L0",
+              "L1",
+              "L2",
+              "L3"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
     "signing_keys": {
       "type": "array",
       "items": {
         "type": "object",
         "required": [
           "kid",
-          "alg"
+          "alg",
+          "identity",
+          "purposes",
+          "public_key_jwk",
+          "not_before",
+          "not_after"
         ],
         "properties": {
           "kid": {
             "type": "string"
           },
           "alg": {
-            "type": "string"
+            "type": "string",
+            "description": "JWS algorithm. EdDSA is mandatory to implement."
           },
-          "public_key": {
-            "type": "string"
+          "identity": {
+            "$ref": "#/$defs/identity"
+          },
+          "purposes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "description": "Registry: profile_signing, revocation_signing, mission_request_signing, policy_decision_signing, mandate_signing, evidence_signing, audit_signing, supervision."
+          },
+          "public_key_jwk": {
+            "type": "object",
+            "required": [
+              "kty"
+            ],
+            "properties": {
+              "kty": {
+                "type": "string"
+              },
+              "crv": {
+                "type": "string"
+              },
+              "x": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "description": "Public key as a JWK (RFC 7517). Never a private key."
+          },
+          "max_tier": {
+            "type": "string",
+            "enum": [
+              "T1",
+              "T2",
+              "T3"
+            ],
+            "description": "Highest mandate tier this key may sign. Required for mandate_signing keys."
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "When present, the key is valid only for these sites."
+          },
+          "not_before": {
+            "$ref": "#/$defs/timestamp"
+          },
+          "not_after": {
+            "$ref": "#/$defs/timestamp"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "retired"
+            ]
           }
         },
         "additionalProperties": true
       }
+    },
+    "revocation": {
+      "type": "object",
+      "required": [
+        "list_endpoint",
+        "max_age_s"
+      ],
+      "properties": {
+        "list_endpoint": {
+          "type": "string",
+          "format": "uri"
+        },
+        "max_age_s": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Longest interval between issued_at and next_update of a revocation list."
+        }
+      },
+      "additionalProperties": true
+    },
+    "signature": {
+      "$ref": "#/$defs/signature"
     }
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "$defs": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$",
+      "description": "RFC 3339 timestamp in UTC, with the Z suffix."
+    },
+    "identity": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*:[A-Za-z0-9._@/-]+$",
+      "description": "Identity kind, colon, name. Kinds: human, agent, service, adapter, robot, operator."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic version of the PAM protocol this document was produced under."
+    },
+    "signature": {
+      "type": "object",
+      "required": [
+        "identity",
+        "kid",
+        "signed_at",
+        "signature"
+      ],
+      "properties": {
+        "identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "kid": {
+          "type": "string"
+        },
+        "signed_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+\\.\\.[A-Za-z0-9_-]+$",
+          "description": "Detached compact JWS (RFC 7515) over the RFC 8785 canonical form of the signed view."
+        }
+      },
+      "additionalProperties": true,
+      "description": "One signature. See SPEC.md section 8."
+    }
+  }
 }

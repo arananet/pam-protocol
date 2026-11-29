@@ -1,32 +1,227 @@
 {
   "operator_id": "op-arananet-demo",
-  "pam_version": "0.1.0",
+  "pam_version": "0.2.0",
   "supported_versions": [
-    "0.1.0"
+    "0.2.0"
   ],
+  "sequence": 7,
+  "issued_at": "2026-11-28T00:00:00Z",
+  "expires_at": "2026-12-28T00:00:00Z",
   "services": [
     {
       "name": "Fleet",
-      "endpoint": "https://pam.arananet.net/demo/fleet"
+      "endpoint": "https://pam.arananet.net/demo/v0.2/robots"
     },
     {
       "name": "Mission",
-      "endpoint": "https://pam.arananet.net/demo/missions"
+      "endpoint": "https://pam.arananet.net/demo/v0.2/missions"
     },
     {
       "name": "Evidence",
-      "endpoint": "https://pam.arananet.net/demo/evidence"
+      "endpoint": "https://pam.arananet.net/demo/v0.2/evidence"
+    },
+    {
+      "name": "Audit",
+      "endpoint": "https://pam.arananet.net/demo/v0.2/audit/events"
     }
   ],
   "bindings": [
     "rest",
     "mcp"
   ],
+  "adapters": [
+    {
+      "adapter_id": "adapter-orbit-demo",
+      "vendor": "Boston Dynamics",
+      "conformance_level": "L1"
+    },
+    {
+      "adapter_id": "adapter-unitree-edge-demo",
+      "vendor": "Unitree",
+      "conformance_level": "L1"
+    }
+  ],
   "signing_keys": [
     {
-      "kid": "op-key-2026-11",
-      "alg": "HMAC-SHA256 (demo only)",
-      "public_key": "demo"
+      "kid": "op-root-2026",
+      "alg": "EdDSA",
+      "identity": "operator:op-arananet-demo",
+      "purposes": [
+        "profile_signing",
+        "revocation_signing"
+      ],
+      "public_key_jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "3zEKSnG9_yu-svXowD7LNHUG1uohUUfek1hpGJaLpAY"
+      },
+      "not_before": "2026-11-01T00:00:00Z",
+      "not_after": "2027-11-01T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "kid": "agent-planner-1",
+      "alg": "EdDSA",
+      "identity": "agent:planner-1",
+      "purposes": [
+        "mission_request_signing"
+      ],
+      "public_key_jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "WvLSMEBpJ3zBY2pFUCyKbtGRa4KwWskjBVTd6_EzxEY"
+      },
+      "not_before": "2026-11-01T00:00:00Z",
+      "not_after": "2027-11-01T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "kid": "policy-engine-1",
+      "alg": "EdDSA",
+      "identity": "service:policy-engine",
+      "purposes": [
+        "policy_decision_signing"
+      ],
+      "public_key_jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "g4Q8wYaw6H_cb9U4APyRmkFHUJI2tj5cRaRivyR0bE8"
+      },
+      "not_before": "2026-11-01T00:00:00Z",
+      "not_after": "2027-11-01T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "kid": "supervisor-1",
+      "alg": "EdDSA",
+      "identity": "human:site-supervisor",
+      "purposes": [
+        "mandate_signing",
+        "mission_request_signing",
+        "supervision"
+      ],
+      "public_key_jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "Ttf9p_Th2KCzbG6GuZVUDXvxHptQZyB-Oy5BHBOIM3g"
+      },
+      "not_before": "2026-11-01T00:00:00Z",
+      "not_after": "2027-11-01T00:00:00Z",
+      "status": "active",
+      "max_tier": "T3",
+      "sites": [
+        "plant-demo"
+      ]
+    },
+    {
+      "kid": "safety-officer-1",
+      "alg": "EdDSA",
+      "identity": "human:safety-officer",
+      "purposes": [
+        "mandate_signing",
+        "supervision"
+      ],
+      "public_key_jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "xKr6rChwkpWnnKB2iHdqo4oPG0Sms8Tvi5W1gzeg1wk"
+      },
+      "not_before": "2026-11-01T00:00:00Z",
+      "not_after": "2027-11-01T00:00:00Z",
+      "status": "active",
+      "max_tier": "T3"
+    },
+    {
+      "kid": "shift-lead-1",
+      "alg": "EdDSA",
+      "identity": "human:shift-lead",
+      "purposes": [
+        "mandate_signing"
+      ],
+      "public_key_jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "2FJl7JgICI8JNDNOTS8xji-SiGDryU0ebmmYM_4tLlQ"
+      },
+      "not_before": "2026-11-01T00:00:00Z",
+      "not_after": "2027-11-01T00:00:00Z",
+      "status": "active",
+      "max_tier": "T2"
+    },
+    {
+      "kid": "contractor-2025",
+      "alg": "EdDSA",
+      "identity": "human:contractor",
+      "purposes": [
+        "mandate_signing"
+      ],
+      "public_key_jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "0ZM0G5Rjqx44xfjT_leODG9uLIPdPRpb-H8WlSaDbxA"
+      },
+      "not_before": "2025-01-01T00:00:00Z",
+      "not_after": "2026-01-01T00:00:00Z",
+      "status": "active",
+      "max_tier": "T2"
+    },
+    {
+      "kid": "adapter-orbit-1",
+      "alg": "EdDSA",
+      "identity": "adapter:adapter-orbit-demo",
+      "purposes": [
+        "evidence_signing"
+      ],
+      "public_key_jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "VwIVmavBnN_g0D-Dc9nNxy7MPB0Z0vyxODHyWooaL54"
+      },
+      "not_before": "2026-11-01T00:00:00Z",
+      "not_after": "2027-11-01T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "kid": "adapter-unitree-1",
+      "alg": "EdDSA",
+      "identity": "adapter:adapter-unitree-edge-demo",
+      "purposes": [
+        "evidence_signing"
+      ],
+      "public_key_jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "chFE98RRpQyNyFPusAtEH4ardWVlnu-mHUnOQH4znO4"
+      },
+      "not_before": "2026-11-01T00:00:00Z",
+      "not_after": "2027-11-01T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "kid": "audit-log-1",
+      "alg": "EdDSA",
+      "identity": "service:audit-log",
+      "purposes": [
+        "audit_signing"
+      ],
+      "public_key_jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "-iQ32onwYAW8aNvqB9H01rUgW-6b7h_HZ5SxMd0snaY"
+      },
+      "not_before": "2026-11-01T00:00:00Z",
+      "not_after": "2027-11-01T00:00:00Z",
+      "status": "active"
     }
-  ]
+  ],
+  "revocation": {
+    "list_endpoint": "https://pam.arananet.net/demo/v0.2/revocations",
+    "max_age_s": 900
+  },
+  "signature": {
+    "identity": "operator:op-arananet-demo",
+    "kid": "op-root-2026",
+    "signed_at": "2026-11-28T00:00:00Z",
+    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNiIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjhUMDA6MDA6MDBaIiwidHlwIjoicGFtLW9wZXJhdG9yLXByb2ZpbGUrandzIn0.._Cj7V4BU5y1DqWsORMi7Lr9rqza62rBaKIPF7j6TyQ6tEayRgss4wJGTJeNWual9-Y03FHp1U2srtpiFIIQgAQ"
+  }
 }

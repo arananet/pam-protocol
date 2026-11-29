@@ -1,9 +1,15 @@
 {
   "id": "inspect_asset",
+  "pam_version": "0.2.0",
   "version": "1.2.0",
   "name": "Inspect asset",
   "description": "Navigate to a named asset, capture photo and thermal evidence, return to dock.",
   "implementation_type": "deterministic",
+  "risk_class": "medium",
+  "required_evidence": [
+    "photo",
+    "thermal"
+  ],
   "inputs": {
     "asset_id": "string",
     "captures": "array of capture kinds"
@@ -16,11 +22,6 @@
     "battery_percent >= 30",
     "asset in robot zone"
   ],
-  "required_evidence": [
-    "photo",
-    "thermal"
-  ],
-  "risk_class": "medium",
   "confidence_threshold": null,
   "model_manifest_ref": null
 }

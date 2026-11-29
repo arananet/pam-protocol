@@ -1,0 +1,34 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install jsonschema pyyaml bosdyn-orbit cryptography
+      - name: Examples, signatures, cross-references, repository rules
+        run: python3 tools/validate.py
+      - name: Reference flow
+        run: python3 tools/demo_flow.py
+      - name: Fixtures are reproducible
+        run: python3 tools/make_fixtures.py && git diff --exit-code -- examples conformance/vectors
+      - name: Conformance vectors, Python reference
+        run: python3 tools/conformance.py
+      - name: Conformance vectors, Node implementation
+        run: node conformance/node/verify.mjs
+      - name: REST binding over HTTP, reference server against the OpenAPI document
+        run: python3 reference/test_rest.py
+      - name: Orbit adapter through the vendor client, against a local stand-in
+        run: python3 adapters/orbit/test_orbit_adapter.py
+      - name: Published page matches SPEC.md
+        run: python3 tools/build_site.py --check

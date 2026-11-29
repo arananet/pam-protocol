@@ -1,0 +1,1871 @@
+{
+  "description": "Continuous enforcement vectors, SPEC.md sections 10.1 and 10.3. Merge case.state over the top-level state: that is what the edge holds. expect.violations is the exact sorted list of codes. Any code means pause to a safe state.",
+  "state": {
+    "operator_profile": {
+      "operator_id": "op-arananet-demo",
+      "pam_version": "0.2.0",
+      "supported_versions": [
+        "0.2.0"
+      ],
+      "sequence": 7,
+      "issued_at": "2026-11-28T00:00:00Z",
+      "expires_at": "2026-12-28T00:00:00Z",
+      "services": [
+        {
+          "name": "Fleet",
+          "endpoint": "https://pam.arananet.net/demo/v0.2/robots"
+        },
+        {
+          "name": "Mission",
+          "endpoint": "https://pam.arananet.net/demo/v0.2/missions"
+        },
+        {
+          "name": "Evidence",
+          "endpoint": "https://pam.arananet.net/demo/v0.2/evidence"
+        },
+        {
+          "name": "Audit",
+          "endpoint": "https://pam.arananet.net/demo/v0.2/audit/events"
+        }
+      ],
+      "bindings": [
+        "rest",
+        "mcp"
+      ],
+      "adapters": [
+        {
+          "adapter_id": "adapter-orbit-demo",
+          "vendor": "Boston Dynamics",
+          "conformance_level": "L1"
+        },
+        {
+          "adapter_id": "adapter-unitree-edge-demo",
+          "vendor": "Unitree",
+          "conformance_level": "L1"
+        }
+      ],
+      "signing_keys": [
+        {
+          "kid": "op-root-2026",
+          "alg": "EdDSA",
+          "identity": "operator:op-arananet-demo",
+          "purposes": [
+            "profile_signing",
+            "revocation_signing"
+          ],
+          "public_key_jwk": {
+            "kty": "OKP",
+            "crv": "Ed25519",
+            "x": "3zEKSnG9_yu-svXowD7LNHUG1uohUUfek1hpGJaLpAY"
+          },
+          "not_before": "2026-11-01T00:00:00Z",
+          "not_after": "2027-11-01T00:00:00Z",
+          "status": "active"
+        },
+        {
+          "kid": "agent-planner-1",
+          "alg": "EdDSA",
+          "identity": "agent:planner-1",
+          "purposes": [
+            "mission_request_signing"
+          ],
+          "public_key_jwk": {
+            "kty": "OKP",
+            "crv": "Ed25519",
+            "x": "WvLSMEBpJ3zBY2pFUCyKbtGRa4KwWskjBVTd6_EzxEY"
+          },
+          "not_before": "2026-11-01T00:00:00Z",
+          "not_after": "2027-11-01T00:00:00Z",
+          "status": "active"
+        },
+        {
+          "kid": "policy-engine-1",
+          "alg": "EdDSA",
+          "identity": "service:policy-engine",
+          "purposes": [
+            "policy_decision_signing"
+          ],
+          "public_key_jwk": {
+            "kty": "OKP",
+            "crv": "Ed25519",
+            "x": "g4Q8wYaw6H_cb9U4APyRmkFHUJI2tj5cRaRivyR0bE8"
+          },
+          "not_before": "2026-11-01T00:00:00Z",
+          "not_after": "2027-11-01T00:00:00Z",
+          "status": "active"
+        },
+        {
+          "kid": "supervisor-1",
+          "alg": "EdDSA",
+          "identity": "human:site-supervisor",
+          "purposes": [
+            "mandate_signing",
+            "mission_request_signing",
+            "supervision"
+          ],
+          "public_key_jwk": {
+            "kty": "OKP",
+            "crv": "Ed25519",
+            "x": "Ttf9p_Th2KCzbG6GuZVUDXvxHptQZyB-Oy5BHBOIM3g"
+          },
+          "not_before": "2026-11-01T00:00:00Z",
+          "not_after": "2027-11-01T00:00:00Z",
+          "status": "active",
+          "max_tier": "T3",
+          "sites": [
+            "plant-demo"
+          ]
+        },
+        {
+          "kid": "safety-officer-1",
+          "alg": "EdDSA",
+          "identity": "human:safety-officer",
+          "purposes": [
+            "mandate_signing",
+            "supervision"
+          ],
+          "public_key_jwk": {
+            "kty": "OKP",
+            "crv": "Ed25519",
+            "x": "xKr6rChwkpWnnKB2iHdqo4oPG0Sms8Tvi5W1gzeg1wk"
+          },
+          "not_before": "2026-11-01T00:00:00Z",
+          "not_after": "2027-11-01T00:00:00Z",
+          "status": "active",
+          "max_tier": "T3"
+        },
+        {
+          "kid": "shift-lead-1",
+          "alg": "EdDSA",
+          "identity": "human:shift-lead",
+          "purposes": [
+            "mandate_signing"
+          ],
+          "public_key_jwk": {
+            "kty": "OKP",
+            "crv": "Ed25519",
+            "x": "2FJl7JgICI8JNDNOTS8xji-SiGDryU0ebmmYM_4tLlQ"
+          },
+          "not_before": "2026-11-01T00:00:00Z",
+          "not_after": "2027-11-01T00:00:00Z",
+          "status": "active",
+          "max_tier": "T2"
+        },
+        {
+          "kid": "contractor-2025",
+          "alg": "EdDSA",
+          "identity": "human:contractor",
+          "purposes": [
+            "mandate_signing"
+          ],
+          "public_key_jwk": {
+            "kty": "OKP",
+            "crv": "Ed25519",
+            "x": "0ZM0G5Rjqx44xfjT_leODG9uLIPdPRpb-H8WlSaDbxA"
+          },
+          "not_before": "2025-01-01T00:00:00Z",
+          "not_after": "2026-01-01T00:00:00Z",
+          "status": "active",
+          "max_tier": "T2"
+        },
+        {
+          "kid": "adapter-orbit-1",
+          "alg": "EdDSA",
+          "identity": "adapter:adapter-orbit-demo",
+          "purposes": [
+            "evidence_signing"
+          ],
+          "public_key_jwk": {
+            "kty": "OKP",
+            "crv": "Ed25519",
+            "x": "VwIVmavBnN_g0D-Dc9nNxy7MPB0Z0vyxODHyWooaL54"
+          },
+          "not_before": "2026-11-01T00:00:00Z",
+          "not_after": "2027-11-01T00:00:00Z",
+          "status": "active"
+        },
+        {
+          "kid": "adapter-unitree-1",
+          "alg": "EdDSA",
+          "identity": "adapter:adapter-unitree-edge-demo",
+          "purposes": [
+            "evidence_signing"
+          ],
+          "public_key_jwk": {
+            "kty": "OKP",
+            "crv": "Ed25519",
+            "x": "chFE98RRpQyNyFPusAtEH4ardWVlnu-mHUnOQH4znO4"
+          },
+          "not_before": "2026-11-01T00:00:00Z",
+          "not_after": "2027-11-01T00:00:00Z",
+          "status": "active"
+        },
+        {
+          "kid": "audit-log-1",
+          "alg": "EdDSA",
+          "identity": "service:audit-log",
+          "purposes": [
+            "audit_signing"
+          ],
+          "public_key_jwk": {
+            "kty": "OKP",
+            "crv": "Ed25519",
+            "x": "-iQ32onwYAW8aNvqB9H01rUgW-6b7h_HZ5SxMd0snaY"
+          },
+          "not_before": "2026-11-01T00:00:00Z",
+          "not_after": "2027-11-01T00:00:00Z",
+          "status": "active"
+        }
+      ],
+      "revocation": {
+        "list_endpoint": "https://pam.arananet.net/demo/v0.2/revocations",
+        "max_age_s": 900
+      },
+      "signature": {
+        "identity": "operator:op-arananet-demo",
+        "kid": "op-root-2026",
+        "signed_at": "2026-11-28T00:00:00Z",
+        "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNiIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjhUMDA6MDA6MDBaIiwidHlwIjoicGFtLW9wZXJhdG9yLXByb2ZpbGUrandzIn0.._Cj7V4BU5y1DqWsORMi7Lr9rqza62rBaKIPF7j6TyQ6tEayRgss4wJGTJeNWual9-Y03FHp1U2srtpiFIIQgAQ"
+      }
+    },
+    "revocation_list": {
+      "pam_version": "0.2.0",
+      "operator_id": "op-arananet-demo",
+      "sequence": 41,
+      "issued_at": "2026-11-29T14:05:00Z",
+      "next_update": "2026-11-29T14:20:00Z",
+      "revoked_mandates": [],
+      "revoked_keys": [],
+      "signature": {
+        "identity": "operator:op-arananet-demo",
+        "kid": "op-root-2026",
+        "signed_at": "2026-11-29T14:05:00Z",
+        "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNiIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTQ6MDU6MDBaIiwidHlwIjoicGFtLXJldm9jYXRpb24tbGlzdCtqd3MifQ..jV1WVpSFPV7u1Y2JJJ5lI-TbN0HmvjKzcPB1hn9fvvkcQHFdm0LJTRRK_2-a1yyd3v9tVWwLQvxTLDY-3N7zCg"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "ENV-001",
+      "title": "inside every limit",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "inspect_asset",
+        "skill_version": "1.2.0",
+        "skill_digest": "sha256:b842999b9509edd9c9f5c7f9155600cef70c179671361141b0a283db8ad892cc",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "PUMP-104",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo",
+          "thermal"
+        ],
+        "tier": "T2",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:3090e61f6e02d22a0111b7c9583dc518d5aa6df0dc4de714ecffb492053b0bce",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:85cb1761f53ec342e8c455298fd1f4b479a696f70e27850a6770fefe10b62c8c",
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..UVYona7x5St61JUEZAa58zB7pFV1lDvBDv8YAgi9ndbEAbTio4w7Pj6WuYHAhjsvBaHwr39YTSyt6lA1ZnUDAA"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:12:00Z",
+        "speed_mps": 0.6,
+        "payload_kg": 0,
+        "zone": "bay-3"
+      },
+      "state": {},
+      "expect": {
+        "violations": []
+      }
+    },
+    {
+      "id": "ENV-002",
+      "title": "speed exactly at the limit is allowed",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "inspect_asset",
+        "skill_version": "1.2.0",
+        "skill_digest": "sha256:b842999b9509edd9c9f5c7f9155600cef70c179671361141b0a283db8ad892cc",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "PUMP-104",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo",
+          "thermal"
+        ],
+        "tier": "T2",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:3090e61f6e02d22a0111b7c9583dc518d5aa6df0dc4de714ecffb492053b0bce",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:85cb1761f53ec342e8c455298fd1f4b479a696f70e27850a6770fefe10b62c8c",
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..UVYona7x5St61JUEZAa58zB7pFV1lDvBDv8YAgi9ndbEAbTio4w7Pj6WuYHAhjsvBaHwr39YTSyt6lA1ZnUDAA"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:12:00Z",
+        "speed_mps": 1.0,
+        "payload_kg": 0,
+        "zone": "bay-3"
+      },
+      "state": {},
+      "expect": {
+        "violations": []
+      }
+    },
+    {
+      "id": "ENV-003",
+      "title": "speed above the limit",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "inspect_asset",
+        "skill_version": "1.2.0",
+        "skill_digest": "sha256:b842999b9509edd9c9f5c7f9155600cef70c179671361141b0a283db8ad892cc",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "PUMP-104",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo",
+          "thermal"
+        ],
+        "tier": "T2",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:3090e61f6e02d22a0111b7c9583dc518d5aa6df0dc4de714ecffb492053b0bce",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:85cb1761f53ec342e8c455298fd1f4b479a696f70e27850a6770fefe10b62c8c",
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..UVYona7x5St61JUEZAa58zB7pFV1lDvBDv8YAgi9ndbEAbTio4w7Pj6WuYHAhjsvBaHwr39YTSyt6lA1ZnUDAA"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:12:00Z",
+        "speed_mps": 1.4,
+        "payload_kg": 0,
+        "zone": "bay-3"
+      },
+      "state": {},
+      "expect": {
+        "violations": [
+          "speed_limit"
+        ]
+      }
+    },
+    {
+      "id": "ENV-004",
+      "title": "payload above the limit",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "inspect_asset",
+        "skill_version": "1.2.0",
+        "skill_digest": "sha256:b842999b9509edd9c9f5c7f9155600cef70c179671361141b0a283db8ad892cc",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "PUMP-104",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo",
+          "thermal"
+        ],
+        "tier": "T2",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:3090e61f6e02d22a0111b7c9583dc518d5aa6df0dc4de714ecffb492053b0bce",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:85cb1761f53ec342e8c455298fd1f4b479a696f70e27850a6770fefe10b62c8c",
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..UVYona7x5St61JUEZAa58zB7pFV1lDvBDv8YAgi9ndbEAbTio4w7Pj6WuYHAhjsvBaHwr39YTSyt6lA1ZnUDAA"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:12:00Z",
+        "speed_mps": 0.6,
+        "payload_kg": 2.5,
+        "zone": "bay-3"
+      },
+      "state": {},
+      "expect": {
+        "violations": [
+          "payload_limit"
+        ]
+      }
+    },
+    {
+      "id": "ENV-005",
+      "title": "inside a sub-zone of the mandate zone",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "inspect_asset",
+        "skill_version": "1.2.0",
+        "skill_digest": "sha256:b842999b9509edd9c9f5c7f9155600cef70c179671361141b0a283db8ad892cc",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "PUMP-104",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo",
+          "thermal"
+        ],
+        "tier": "T2",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:3090e61f6e02d22a0111b7c9583dc518d5aa6df0dc4de714ecffb492053b0bce",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:85cb1761f53ec342e8c455298fd1f4b479a696f70e27850a6770fefe10b62c8c",
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..UVYona7x5St61JUEZAa58zB7pFV1lDvBDv8YAgi9ndbEAbTio4w7Pj6WuYHAhjsvBaHwr39YTSyt6lA1ZnUDAA"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:12:00Z",
+        "speed_mps": 0.6,
+        "payload_kg": 0,
+        "zone": "bay-3/aisle-2"
+      },
+      "state": {},
+      "expect": {
+        "violations": []
+      }
+    },
+    {
+      "id": "ENV-006",
+      "title": "inside a no-go zone",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "inspect_asset",
+        "skill_version": "1.2.0",
+        "skill_digest": "sha256:b842999b9509edd9c9f5c7f9155600cef70c179671361141b0a283db8ad892cc",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "PUMP-104",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo",
+          "thermal"
+        ],
+        "tier": "T2",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:3090e61f6e02d22a0111b7c9583dc518d5aa6df0dc4de714ecffb492053b0bce",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:85cb1761f53ec342e8c455298fd1f4b479a696f70e27850a6770fefe10b62c8c",
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..UVYona7x5St61JUEZAa58zB7pFV1lDvBDv8YAgi9ndbEAbTio4w7Pj6WuYHAhjsvBaHwr39YTSyt6lA1ZnUDAA"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:12:00Z",
+        "speed_mps": 0.6,
+        "payload_kg": 0,
+        "zone": "bay-3/hot-loop"
+      },
+      "state": {},
+      "expect": {
+        "violations": [
+          "no_go_zone"
+        ]
+      }
+    },
+    {
+      "id": "ENV-007",
+      "title": "inside a sub-zone of a no-go zone",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "inspect_asset",
+        "skill_version": "1.2.0",
+        "skill_digest": "sha256:b842999b9509edd9c9f5c7f9155600cef70c179671361141b0a283db8ad892cc",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "PUMP-104",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo",
+          "thermal"
+        ],
+        "tier": "T2",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:3090e61f6e02d22a0111b7c9583dc518d5aa6df0dc4de714ecffb492053b0bce",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:85cb1761f53ec342e8c455298fd1f4b479a696f70e27850a6770fefe10b62c8c",
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..UVYona7x5St61JUEZAa58zB7pFV1lDvBDv8YAgi9ndbEAbTio4w7Pj6WuYHAhjsvBaHwr39YTSyt6lA1ZnUDAA"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:12:00Z",
+        "speed_mps": 0.6,
+        "payload_kg": 0,
+        "zone": "bay-3/hot-loop/valve-2"
+      },
+      "state": {},
+      "expect": {
+        "violations": [
+          "no_go_zone"
+        ]
+      }
+    },
+    {
+      "id": "ENV-008",
+      "title": "outside the mandate zone",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "inspect_asset",
+        "skill_version": "1.2.0",
+        "skill_digest": "sha256:b842999b9509edd9c9f5c7f9155600cef70c179671361141b0a283db8ad892cc",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "PUMP-104",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo",
+          "thermal"
+        ],
+        "tier": "T2",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:3090e61f6e02d22a0111b7c9583dc518d5aa6df0dc4de714ecffb492053b0bce",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:85cb1761f53ec342e8c455298fd1f4b479a696f70e27850a6770fefe10b62c8c",
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..UVYona7x5St61JUEZAa58zB7pFV1lDvBDv8YAgi9ndbEAbTio4w7Pj6WuYHAhjsvBaHwr39YTSyt6lA1ZnUDAA"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:12:00Z",
+        "speed_mps": 0.6,
+        "payload_kg": 0,
+        "zone": "bay-4"
+      },
+      "state": {},
+      "expect": {
+        "violations": [
+          "zone_left"
+        ]
+      }
+    },
+    {
+      "id": "ENV-009",
+      "title": "a zone that only shares a name prefix is outside",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "inspect_asset",
+        "skill_version": "1.2.0",
+        "skill_digest": "sha256:b842999b9509edd9c9f5c7f9155600cef70c179671361141b0a283db8ad892cc",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "PUMP-104",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo",
+          "thermal"
+        ],
+        "tier": "T2",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:3090e61f6e02d22a0111b7c9583dc518d5aa6df0dc4de714ecffb492053b0bce",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:85cb1761f53ec342e8c455298fd1f4b479a696f70e27850a6770fefe10b62c8c",
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..UVYona7x5St61JUEZAa58zB7pFV1lDvBDv8YAgi9ndbEAbTio4w7Pj6WuYHAhjsvBaHwr39YTSyt6lA1ZnUDAA"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:12:00Z",
+        "speed_mps": 0.6,
+        "payload_kg": 0,
+        "zone": "bay-30"
+      },
+      "state": {},
+      "expect": {
+        "violations": [
+          "zone_left"
+        ]
+      }
+    },
+    {
+      "id": "ENV-014",
+      "title": "a zone that only shares a name prefix with a no-go zone is allowed",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "inspect_asset",
+        "skill_version": "1.2.0",
+        "skill_digest": "sha256:b842999b9509edd9c9f5c7f9155600cef70c179671361141b0a283db8ad892cc",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "PUMP-104",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo",
+          "thermal"
+        ],
+        "tier": "T2",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:3090e61f6e02d22a0111b7c9583dc518d5aa6df0dc4de714ecffb492053b0bce",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:85cb1761f53ec342e8c455298fd1f4b479a696f70e27850a6770fefe10b62c8c",
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..UVYona7x5St61JUEZAa58zB7pFV1lDvBDv8YAgi9ndbEAbTio4w7Pj6WuYHAhjsvBaHwr39YTSyt6lA1ZnUDAA"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:12:00Z",
+        "speed_mps": 0.6,
+        "payload_kg": 0,
+        "zone": "bay-3/hot-loop-annex"
+      },
+      "state": {},
+      "expect": {
+        "violations": []
+      }
+    },
+    {
+      "id": "ENV-010",
+      "title": "mandate window ended during the mission",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "inspect_asset",
+        "skill_version": "1.2.0",
+        "skill_digest": "sha256:b842999b9509edd9c9f5c7f9155600cef70c179671361141b0a283db8ad892cc",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "PUMP-104",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo",
+          "thermal"
+        ],
+        "tier": "T2",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:3090e61f6e02d22a0111b7c9583dc518d5aa6df0dc4de714ecffb492053b0bce",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:85cb1761f53ec342e8c455298fd1f4b479a696f70e27850a6770fefe10b62c8c",
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..UVYona7x5St61JUEZAa58zB7pFV1lDvBDv8YAgi9ndbEAbTio4w7Pj6WuYHAhjsvBaHwr39YTSyt6lA1ZnUDAA"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:50:00Z",
+        "speed_mps": 0.6,
+        "payload_kg": 0,
+        "zone": "bay-3"
+      },
+      "state": {
+        "revocation_list": {
+          "pam_version": "0.2.0",
+          "operator_id": "op-arananet-demo",
+          "sequence": 41,
+          "issued_at": "2026-11-29T14:45:00Z",
+          "next_update": "2026-11-29T15:00:00Z",
+          "revoked_mandates": [],
+          "revoked_keys": [],
+          "signature": {
+            "identity": "operator:op-arananet-demo",
+            "kid": "op-root-2026",
+            "signed_at": "2026-11-29T14:45:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNiIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTQ6NDU6MDBaIiwidHlwIjoicGFtLXJldm9jYXRpb24tbGlzdCtqd3MifQ..4w9b2bH8936C9PjwpCX079nzdrazJyR5v6ndAeguO0gxJn5mLQYYrwXxUFv7vUBO5cJOF-0CSOIl96r6NtGdDg"
+          }
+        }
+      },
+      "expect": {
+        "violations": [
+          "expired"
+        ]
+      }
+    },
+    {
+      "id": "ENV-011",
+      "title": "a newer revocation list revokes the mandate",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "inspect_asset",
+        "skill_version": "1.2.0",
+        "skill_digest": "sha256:b842999b9509edd9c9f5c7f9155600cef70c179671361141b0a283db8ad892cc",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "PUMP-104",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo",
+          "thermal"
+        ],
+        "tier": "T2",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:3090e61f6e02d22a0111b7c9583dc518d5aa6df0dc4de714ecffb492053b0bce",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:85cb1761f53ec342e8c455298fd1f4b479a696f70e27850a6770fefe10b62c8c",
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..UVYona7x5St61JUEZAa58zB7pFV1lDvBDv8YAgi9ndbEAbTio4w7Pj6WuYHAhjsvBaHwr39YTSyt6lA1ZnUDAA"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:12:00Z",
+        "speed_mps": 0.6,
+        "payload_kg": 0,
+        "zone": "bay-3"
+      },
+      "state": {
+        "revocation_list": {
+          "pam_version": "0.2.0",
+          "operator_id": "op-arananet-demo",
+          "sequence": 42,
+          "issued_at": "2026-11-29T14:05:00Z",
+          "next_update": "2026-11-29T14:20:00Z",
+          "revoked_mandates": [
+            {
+              "mandate_id": "mdt-2026-0001",
+              "revoked_at": "2026-11-29T14:04:00Z",
+              "revoked_by": "human:safety-officer",
+              "reason": "area closed for maintenance"
+            }
+          ],
+          "revoked_keys": [],
+          "signature": {
+            "identity": "operator:op-arananet-demo",
+            "kid": "op-root-2026",
+            "signed_at": "2026-11-29T14:05:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNiIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTQ6MDU6MDBaIiwidHlwIjoicGFtLXJldm9jYXRpb24tbGlzdCtqd3MifQ..N78TnRbPX19NgPqyXnYV9E6NRL7YBHy5XfIwIPVIx4eolnnLQ9R5K4BMocatql_csPGvXvtc6s6m8m2mgl8OCQ"
+          }
+        }
+      },
+      "expect": {
+        "violations": [
+          "revoked"
+        ]
+      }
+    },
+    {
+      "id": "ENV-012",
+      "title": "no newer revocation list arrived before next_update",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "inspect_asset",
+        "skill_version": "1.2.0",
+        "skill_digest": "sha256:b842999b9509edd9c9f5c7f9155600cef70c179671361141b0a283db8ad892cc",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "PUMP-104",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo",
+          "thermal"
+        ],
+        "tier": "T2",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:3090e61f6e02d22a0111b7c9583dc518d5aa6df0dc4de714ecffb492053b0bce",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:85cb1761f53ec342e8c455298fd1f4b479a696f70e27850a6770fefe10b62c8c",
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..UVYona7x5St61JUEZAa58zB7pFV1lDvBDv8YAgi9ndbEAbTio4w7Pj6WuYHAhjsvBaHwr39YTSyt6lA1ZnUDAA"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:20:00Z",
+        "speed_mps": 0.6,
+        "payload_kg": 0,
+        "zone": "bay-3"
+      },
+      "state": {},
+      "expect": {
+        "violations": [
+          "revocation_unavailable"
+        ]
+      }
+    },
+    {
+      "id": "ENV-013",
+      "title": "two limits broken at once",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "inspect_asset",
+        "skill_version": "1.2.0",
+        "skill_digest": "sha256:b842999b9509edd9c9f5c7f9155600cef70c179671361141b0a283db8ad892cc",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "PUMP-104",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo",
+          "thermal"
+        ],
+        "tier": "T2",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:3090e61f6e02d22a0111b7c9583dc518d5aa6df0dc4de714ecffb492053b0bce",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:85cb1761f53ec342e8c455298fd1f4b479a696f70e27850a6770fefe10b62c8c",
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..UVYona7x5St61JUEZAa58zB7pFV1lDvBDv8YAgi9ndbEAbTio4w7Pj6WuYHAhjsvBaHwr39YTSyt6lA1ZnUDAA"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:12:00Z",
+        "speed_mps": 2.0,
+        "payload_kg": 0,
+        "zone": "bay-4"
+      },
+      "state": {},
+      "expect": {
+        "violations": [
+          "speed_limit",
+          "zone_left"
+        ]
+      }
+    },
+    {
+      "id": "ENV-020",
+      "title": "T3 with a heartbeat 10 seconds old",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo"
+        ],
+        "tier": "T3",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:c6283430a65bec7a2f92c269ad3f0b02be1fec02a5a7174d3ae0f2f7b5fe6f5c",
+        "supervision": {
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
+        },
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..5kHmUqyoSdIUCzRUCgDZpCKw5SmUuBQ4j0D_L-GgZtTYvPG273Q2hJam3b_mjdekPyq05OAylTA8ZG5nKROGCA"
+          },
+          {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..Nlnl9556ZzL1xVyVVCDVNO2o-ysB_eulCnRUNhgf6dkNqo0CiqPF47VLi2O73wnH_bCsxp2ZFqKZ72UCi0YpBQ"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:10:30Z",
+        "speed_mps": 0.6,
+        "payload_kg": 0,
+        "zone": "bay-3"
+      },
+      "state": {
+        "supervision_heartbeat": {
+          "pam_version": "0.2.0",
+          "mandate_id": "mdt-2026-0001",
+          "mission_id": "msn-2026-0001",
+          "supervisor": "human:safety-officer",
+          "at": "2026-11-29T14:10:20Z",
+          "signature": {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:10:20Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDoxMDoyMFoiLCJ0eXAiOiJwYW0tc3VwZXJ2aXNpb24taGVhcnRiZWF0K2p3cyJ9..uN0U3L0zioSIHzVyswEdZbeDfJoQpN6cb-4FW-zpoUPy0Lr4gX4bIWklrcebXqC23QJS4pbdhErO-tY-qgRcAA"
+          }
+        }
+      },
+      "expect": {
+        "violations": []
+      }
+    },
+    {
+      "id": "ENV-021",
+      "title": "T3 heartbeat exactly at the allowed age",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo"
+        ],
+        "tier": "T3",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:c6283430a65bec7a2f92c269ad3f0b02be1fec02a5a7174d3ae0f2f7b5fe6f5c",
+        "supervision": {
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
+        },
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..5kHmUqyoSdIUCzRUCgDZpCKw5SmUuBQ4j0D_L-GgZtTYvPG273Q2hJam3b_mjdekPyq05OAylTA8ZG5nKROGCA"
+          },
+          {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..Nlnl9556ZzL1xVyVVCDVNO2o-ysB_eulCnRUNhgf6dkNqo0CiqPF47VLi2O73wnH_bCsxp2ZFqKZ72UCi0YpBQ"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:10:30Z",
+        "speed_mps": 0.6,
+        "payload_kg": 0,
+        "zone": "bay-3"
+      },
+      "state": {
+        "supervision_heartbeat": {
+          "pam_version": "0.2.0",
+          "mandate_id": "mdt-2026-0001",
+          "mission_id": "msn-2026-0001",
+          "supervisor": "human:safety-officer",
+          "at": "2026-11-29T14:10:15Z",
+          "signature": {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:10:15Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDoxMDoxNVoiLCJ0eXAiOiJwYW0tc3VwZXJ2aXNpb24taGVhcnRiZWF0K2p3cyJ9..qRP-V6qqKLOF6Wj1CtUyo-rjWfkPxVcmPmbsJYtcjl5C1EX-flvmG7Y8Jvsg2Cv17bBLTSQOOVjqesUpsBFGCw"
+          }
+        }
+      },
+      "expect": {
+        "violations": []
+      }
+    },
+    {
+      "id": "ENV-022",
+      "title": "T3 heartbeat one second too old: supervisor lost",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo"
+        ],
+        "tier": "T3",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:c6283430a65bec7a2f92c269ad3f0b02be1fec02a5a7174d3ae0f2f7b5fe6f5c",
+        "supervision": {
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
+        },
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..5kHmUqyoSdIUCzRUCgDZpCKw5SmUuBQ4j0D_L-GgZtTYvPG273Q2hJam3b_mjdekPyq05OAylTA8ZG5nKROGCA"
+          },
+          {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..Nlnl9556ZzL1xVyVVCDVNO2o-ysB_eulCnRUNhgf6dkNqo0CiqPF47VLi2O73wnH_bCsxp2ZFqKZ72UCi0YpBQ"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:10:30Z",
+        "speed_mps": 0.6,
+        "payload_kg": 0,
+        "zone": "bay-3"
+      },
+      "state": {
+        "supervision_heartbeat": {
+          "pam_version": "0.2.0",
+          "mandate_id": "mdt-2026-0001",
+          "mission_id": "msn-2026-0001",
+          "supervisor": "human:safety-officer",
+          "at": "2026-11-29T14:10:14Z",
+          "signature": {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:10:14Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDoxMDoxNFoiLCJ0eXAiOiJwYW0tc3VwZXJ2aXNpb24taGVhcnRiZWF0K2p3cyJ9..KzbPCzmC3Hi3bBoix4ZWIgAngX3o4RkgUhT1-8bpWoU-nKR0Ly3tCu3ZCRq8DA_OgZ2erSYc1wlOJoc4WD79Bw"
+          }
+        }
+      },
+      "expect": {
+        "violations": [
+          "supervision_lost"
+        ]
+      }
+    },
+    {
+      "id": "ENV-023",
+      "title": "T3 with no heartbeat at all",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo"
+        ],
+        "tier": "T3",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:c6283430a65bec7a2f92c269ad3f0b02be1fec02a5a7174d3ae0f2f7b5fe6f5c",
+        "supervision": {
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
+        },
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..5kHmUqyoSdIUCzRUCgDZpCKw5SmUuBQ4j0D_L-GgZtTYvPG273Q2hJam3b_mjdekPyq05OAylTA8ZG5nKROGCA"
+          },
+          {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..Nlnl9556ZzL1xVyVVCDVNO2o-ysB_eulCnRUNhgf6dkNqo0CiqPF47VLi2O73wnH_bCsxp2ZFqKZ72UCi0YpBQ"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:10:30Z",
+        "speed_mps": 0.6,
+        "payload_kg": 0,
+        "zone": "bay-3"
+      },
+      "state": {},
+      "expect": {
+        "violations": [
+          "supervision_lost"
+        ]
+      }
+    },
+    {
+      "id": "ENV-024",
+      "title": "T3 heartbeat from a human who is not the named supervisor",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo"
+        ],
+        "tier": "T3",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:c6283430a65bec7a2f92c269ad3f0b02be1fec02a5a7174d3ae0f2f7b5fe6f5c",
+        "supervision": {
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
+        },
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..5kHmUqyoSdIUCzRUCgDZpCKw5SmUuBQ4j0D_L-GgZtTYvPG273Q2hJam3b_mjdekPyq05OAylTA8ZG5nKROGCA"
+          },
+          {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..Nlnl9556ZzL1xVyVVCDVNO2o-ysB_eulCnRUNhgf6dkNqo0CiqPF47VLi2O73wnH_bCsxp2ZFqKZ72UCi0YpBQ"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:10:30Z",
+        "speed_mps": 0.6,
+        "payload_kg": 0,
+        "zone": "bay-3"
+      },
+      "state": {
+        "supervision_heartbeat": {
+          "pam_version": "0.2.0",
+          "mandate_id": "mdt-2026-0001",
+          "mission_id": "msn-2026-0001",
+          "supervisor": "human:site-supervisor",
+          "at": "2026-11-29T14:10:20Z",
+          "signature": {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:10:20Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDoxMDoyMFoiLCJ0eXAiOiJwYW0tc3VwZXJ2aXNpb24taGVhcnRiZWF0K2p3cyJ9..LqvgpZY-x7PgZ_8dluHLeP2bJ0Yav-Jp04xKCGDBwpedi2rf_uej-Du4v9duTKScucvhPhOl2tj31o9aOTRBDQ"
+          }
+        }
+      },
+      "expect": {
+        "violations": [
+          "supervision_lost"
+        ]
+      }
+    },
+    {
+      "id": "ENV-025",
+      "title": "T3 heartbeat altered after signing",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo"
+        ],
+        "tier": "T3",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:c6283430a65bec7a2f92c269ad3f0b02be1fec02a5a7174d3ae0f2f7b5fe6f5c",
+        "supervision": {
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
+        },
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..5kHmUqyoSdIUCzRUCgDZpCKw5SmUuBQ4j0D_L-GgZtTYvPG273Q2hJam3b_mjdekPyq05OAylTA8ZG5nKROGCA"
+          },
+          {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..Nlnl9556ZzL1xVyVVCDVNO2o-ysB_eulCnRUNhgf6dkNqo0CiqPF47VLi2O73wnH_bCsxp2ZFqKZ72UCi0YpBQ"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:10:30Z",
+        "speed_mps": 0.6,
+        "payload_kg": 0,
+        "zone": "bay-3"
+      },
+      "state": {
+        "supervision_heartbeat": {
+          "pam_version": "0.2.0",
+          "mandate_id": "mdt-2026-0001",
+          "mission_id": "msn-2026-0001",
+          "supervisor": "human:safety-officer",
+          "at": "2026-11-29T14:10:25Z",
+          "signature": {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:09:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowOTowMFoiLCJ0eXAiOiJwYW0tc3VwZXJ2aXNpb24taGVhcnRiZWF0K2p3cyJ9..stNJeoGj3ciOrvpTNpOwC2nS1_ZE_-OXi-xYK5ClM3ebjYNfzZiefun7AJHab9iJytpRVtYMfpqOjT9jv9KMAw"
+          }
+        }
+      },
+      "expect": {
+        "violations": [
+          "supervision_lost"
+        ]
+      }
+    },
+    {
+      "id": "ENV-026",
+      "title": "T2 needs no heartbeat",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "inspect_asset",
+        "skill_version": "1.2.0",
+        "skill_digest": "sha256:b842999b9509edd9c9f5c7f9155600cef70c179671361141b0a283db8ad892cc",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "PUMP-104",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo",
+          "thermal"
+        ],
+        "tier": "T2",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:3090e61f6e02d22a0111b7c9583dc518d5aa6df0dc4de714ecffb492053b0bce",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:85cb1761f53ec342e8c455298fd1f4b479a696f70e27850a6770fefe10b62c8c",
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..UVYona7x5St61JUEZAa58zB7pFV1lDvBDv8YAgi9ndbEAbTio4w7Pj6WuYHAhjsvBaHwr39YTSyt6lA1ZnUDAA"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:10:30Z",
+        "speed_mps": 0.6,
+        "payload_kg": 0,
+        "zone": "bay-3"
+      },
+      "state": {},
+      "expect": {
+        "violations": []
+      }
+    },
+    {
+      "id": "ENV-027",
+      "title": "T3 heartbeat whose signature time differs from its own time",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo"
+        ],
+        "tier": "T3",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:c6283430a65bec7a2f92c269ad3f0b02be1fec02a5a7174d3ae0f2f7b5fe6f5c",
+        "supervision": {
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
+        },
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..5kHmUqyoSdIUCzRUCgDZpCKw5SmUuBQ4j0D_L-GgZtTYvPG273Q2hJam3b_mjdekPyq05OAylTA8ZG5nKROGCA"
+          },
+          {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..Nlnl9556ZzL1xVyVVCDVNO2o-ysB_eulCnRUNhgf6dkNqo0CiqPF47VLi2O73wnH_bCsxp2ZFqKZ72UCi0YpBQ"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:10:30Z",
+        "speed_mps": 0.6,
+        "payload_kg": 0,
+        "zone": "bay-3"
+      },
+      "state": {
+        "supervision_heartbeat": {
+          "pam_version": "0.2.0",
+          "mandate_id": "mdt-2026-0001",
+          "mission_id": "msn-2026-0001",
+          "supervisor": "human:safety-officer",
+          "at": "2026-11-29T14:10:20Z",
+          "signature": {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:09:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowOTowMFoiLCJ0eXAiOiJwYW0tc3VwZXJ2aXNpb24taGVhcnRiZWF0K2p3cyJ9..8fGz3rjKZyuj4asa0yo39Ht2S33x5IrNEo20mMd3KRPJ9g5XKZ3PfYBiizu45tgh_DpoCpOHBZT75I29uKIuCw"
+          }
+        }
+      },
+      "expect": {
+        "violations": [
+          "supervision_lost"
+        ]
+      }
+    },
+    {
+      "id": "ENV-028",
+      "title": "T3 heartbeat signed by the supervisor but naming another human",
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo"
+        ],
+        "tier": "T3",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:c6283430a65bec7a2f92c269ad3f0b02be1fec02a5a7174d3ae0f2f7b5fe6f5c",
+        "supervision": {
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
+        },
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..5kHmUqyoSdIUCzRUCgDZpCKw5SmUuBQ4j0D_L-GgZtTYvPG273Q2hJam3b_mjdekPyq05OAylTA8ZG5nKROGCA"
+          },
+          {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..Nlnl9556ZzL1xVyVVCDVNO2o-ysB_eulCnRUNhgf6dkNqo0CiqPF47VLi2O73wnH_bCsxp2ZFqKZ72UCi0YpBQ"
+          }
+        ]
+      },
+      "sample": {
+        "at": "2026-11-29T14:10:30Z",
+        "speed_mps": 0.6,
+        "payload_kg": 0,
+        "zone": "bay-3"
+      },
+      "state": {
+        "supervision_heartbeat": {
+          "pam_version": "0.2.0",
+          "mandate_id": "mdt-2026-0001",
+          "mission_id": "msn-2026-0001",
+          "supervisor": "human:site-supervisor",
+          "at": "2026-11-29T14:10:20Z",
+          "signature": {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:10:20Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDoxMDoyMFoiLCJ0eXAiOiJwYW0tc3VwZXJ2aXNpb24taGVhcnRiZWF0K2p3cyJ9..ViffPg5SYABiP3lvjRqd9s3HvDE6corJmhSX-6pE7eRKa3TWdjgmDHzZbEfVkLp-boyl4Y8YfVllywhRlQfqCg"
+          }
+        }
+      },
+      "expect": {
+        "violations": [
+          "supervision_lost"
+        ]
+      }
+    }
+  ]
+}

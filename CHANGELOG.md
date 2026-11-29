@@ -1,5 +1,107 @@
 # Changelog
 
+## 0.2.0, 2026-11-29
+
+Enterprise hardening. The 0.1.1 edge verifier accepted a T3 mandate
+signed twice by the same person, a signer entry relabelled as another
+identity or as the agent itself, and a mandate whose window had not
+started. It did not check skill, site, zone or which mission a mandate
+was for. 0.2.0 closes those gaps in the specification first, then in
+the schemas and the code.
+
+Breaking for producers (allowed before 1.0.0, see SPEC.md section 16):
+documents need new required members, listed below. No 0.1 mandate
+verifies under 0.2: the 0.1 signature format was never specified.
+Schemas are published under /schemas/v0.2/; /schemas/v0.1/ is unchanged.
+
+Specification
+- SPEC.md rewritten with normative language (RFC 2119) and renumbered:
+  conventions, mission lifecycle as a transition table, tier floor,
+  signatures and trust, edge verification as nine ordered steps with a
+  registry of failure codes, continuous enforcement, evidence
+  integrity, audit log, bindings, threat model, known limitations.
+- Signatures: detached JWS (RFC 7515) with EdDSA (RFC 8037) over the
+  RFC 8785 canonical form. The 0.1.1 canonical form (sorted keys) was
+  not RFC 8785 and is retired.
+- Chain of authority: the requester signs the mission request; the
+  policy engine signs a PolicyDecision bound to the request digest, the
+  robot and the Skill Release digest; the mandate is bound to the
+  mission and to the decision digest. The edge verifies all three and
+  that the identities differ.
+- Tier floor by skill risk class, enforced at the edge independently of
+  the policy engine.
+- T1 standing mandates are signed by one human policy owner. T3
+  requires two distinct humans, a named supervisor and at most 3600
+  seconds of validity.
+- Keys: purposes, validity period, maximum tier and site scope per key.
+  The Operator Profile is signed, sequence-numbered and verified against
+  a key pinned at the edge.
+- Revocation: a signed, sequence-numbered Revocation List with a
+  freshness bound. An edge without a fresh list does not start
+  movement. Mandate status is informative and no longer signed.
+- No silent model swaps is now enforced: model artifact digest in the
+  Model Manifest, manifest digest in the Skill, skill digest in the
+  mandate.
+- Mission states rejected and cancelled added for missions that never
+  move. Retrying a failed mission is a new mission.
+- Evidence: per-artifact digests, adapter signature, claims carry their
+  threshold, a claim below threshold needs a human review record to be
+  accepted.
+- Audit log: hash-chained, signed Audit Events.
+- T3 active supervision is now enforceable: signed Supervision
+  Heartbeats, a maximum age of 1 to 60 seconds set in the mandate, and
+  the code supervision_lost before and during movement.
+- Adapter rules: no stop, no start; vendor unreachable before dispatch
+  consumes nothing; contact lost after dispatch ends in needs_recovery.
+- Section 2 re-checked on 2026-11-29. Corrected: Boston Dynamics has
+  announced an MCP layer with Spot 5.2 (none found to install); VDA
+  5050 3.0 is not limited to wheeled AMRs. Each claim now says whether
+  it was re-checked.
+- REST binding defined (bindings/rest/openapi.yaml, OpenAPI 3.1). MCP
+  binding rules: no tool signs, approves, revokes or overrides policy.
+
+Schemas
+- New: revocation-list, audit-event, supervision-heartbeat.
+- New required members. mandate: pam_version, skill_digest, binding,
+  issued_at (and the mission and policy decision bindings when binding
+  is mission; supervision with heartbeat_max_age_s and two signers for
+  T3); status is optional.
+  mission: pam_version, request_signature. policy-decision:
+  pam_version, mission_digest, robot_id, skill_digest, policy,
+  signature. evidence: pam_version, signature, claims.threshold,
+  provenance.adapter_id. operator-profile: sequence, issued_at,
+  revocation, signature, and per key identity, purposes,
+  public_key_jwk, not_before, not_after. model-manifest:
+  artifact_digest. skill: model_manifests for perception and learned
+  policy skills.
+- Timestamps, digests and identities are pattern-checked.
+
+Code
+- tools/pam.py: reference library for sections 8 to 12.
+- conformance/: 99 language-neutral vectors (canonical form, edge
+  verification, continuous enforcement, audit chain) and a second
+  verifier in Node.js with no shared code. Both implementations report
+  identical failure codes on every vector.
+- reference/server.py: a server for the REST binding, all 23
+  operations. reference/test_rest.py plays every role over HTTP and
+  checks that the server and the OpenAPI document describe the same
+  API: 57 of 57 checks.
+- adapters/orbit/: an adapter for Boston Dynamics Orbit that sends
+  real requests through the vendor's client library (bosdyn-orbit
+  5.2.0). Tested against a local stand-in for Orbit: 19 of 19 checks.
+  Not tested against a real Orbit instance or a robot.
+- tools/validate.py verifies every signature and digest binding of the
+  worked example, not only shapes. tools/demo_flow.py: 31 of 31 checks.
+- tools/make_fixtures.py generates examples and vectors reproducibly;
+  tools/build_site.py builds site/index.html from SPEC.md.
+- CI workflow runs all of the above.
+- SECURITY.md and LICENSE-SPEC.md added.
+
+Not done, stated in SPEC.md section 19: no field test against a real
+Orbit or robot, no speed or zone enforcement in the Orbit adapter, no
+independent third-party implementation, no spatial model, no
+confidentiality profile.
+
 ## 0.1.1, 2026-11-29 (draft hardening)
 
 - Reference flow signatures upgraded from HMAC demo to Ed25519
