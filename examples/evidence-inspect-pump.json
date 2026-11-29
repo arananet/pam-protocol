@@ -1,11 +1,29 @@
 {
   "id": "ev-2026-0001",
+  "pam_version": "0.2.0",
   "mission_id": "msn-2026-0001",
+  "mandate_id": "mdt-2026-0001",
   "robot_id": "spot-01",
   "kind": "inspection_capture_set",
   "media_refs": [
     "media/msn-2026-0001/photo-01.jpg",
     "media/msn-2026-0001/thermal-01.png"
+  ],
+  "artifacts": [
+    {
+      "ref": "media/msn-2026-0001/photo-01.jpg",
+      "kind": "photo",
+      "media_type": "image/jpeg",
+      "digest": "sha256:ea18c47d5144a0e47fc8c8e341ded5eeaa71a11917d43aba63101e3dcce2c982",
+      "size_bytes": 30
+    },
+    {
+      "ref": "media/msn-2026-0001/thermal-01.png",
+      "kind": "thermal",
+      "media_type": "image/png",
+      "digest": "sha256:c44916b4261acb5bf78bd052a3e53ed4cb324d266f091441d546f4aae568d20b",
+      "size_bytes": 32
+    }
   ],
   "readings": [
     {
@@ -16,9 +34,16 @@
   ],
   "claims": [],
   "provenance": {
-    "sensor": "thermal camera",
+    "sensor": "inspection gimbal",
     "skill_release": "inspect_asset@1.2.0",
-    "timestamp": "2026-11-29T14:19:32Z",
-    "artifact_hash": "sha256:demo-hash-photo-thermal-bundle"
+    "adapter_id": "adapter-orbit-demo",
+    "timestamp": "2026-11-29T14:19:00Z",
+    "artifact_hash": "sha256:797c444582221fd09c1aa485f40dd194fd99bf6f4a99015c6799e725c11ca143"
+  },
+  "signature": {
+    "identity": "adapter:adapter-orbit-demo",
+    "kid": "adapter-orbit-1",
+    "signed_at": "2026-11-29T14:19:00Z",
+    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiYWRhcHRlcjphZGFwdGVyLW9yYml0LWRlbW8iLCJraWQiOiJhZGFwdGVyLW9yYml0LTEiLCJzaWduZWRfYXQiOiIyMDI2LTExLTI5VDE0OjE5OjAwWiIsInR5cCI6InBhbS1ldmlkZW5jZStqd3MifQ..RDegXGpDrCNRlyEeYB8Ij_tXK8VRcHhltHbaXhYfSxqjXaOFmG4JPbwF7PEQSo6euW8CtJMRESBbZsxEMIvDCA"
   }
 }

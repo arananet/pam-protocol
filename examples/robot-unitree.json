@@ -1,5 +1,6 @@
 {
   "id": "go2-01",
+  "pam_version": "0.2.0",
   "vendor": "Unitree",
   "model": "Go2",
   "form_factor": "quadruped",
@@ -11,5 +12,6 @@
   "adapter_id": "adapter-unitree-edge-demo",
   "capability_refs": [
     "cap-go2-01"
-  ]
+  ],
+  "updated_at": "2026-11-29T14:09:00Z"
 }

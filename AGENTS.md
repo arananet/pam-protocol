@@ -27,27 +27,47 @@ Separation of duties. Four different actors, no self-approval:
 4. The adapter or robot verifies the mandate at the edge before movement.
 
 An agent must never approve its own action, sign a mandate, act as the
-policy engine, or treat a model output as authorization.
+policy engine, or treat a model output as authorization. An agent must
+never hold, request or be given a key with the mandate_signing or
+policy_decision_signing purpose.
 
 ## Mandate tiers
 
 - T0 read-only: no mandate.
-- T1 low risk, deterministic: standing mandate by policy.
-- T2 medium: one human signature.
-- T3 high: dual signature, short window, active supervision.
+- T1 low risk, deterministic: standing mandate, signed once by a human
+  policy owner.
+- T2 medium: one human signature, bound to one mission, single use.
+- T3 high: two distinct humans, at most one hour, a named supervisor.
 - Prohibited: an agent never initiates these actions.
+
+Policy may raise a tier above the floor of SPEC.md section 6.2, never
+lower it. The edge enforces the floor on its own.
 
 ## Working with PAM documents
 
 - Schemas are the normative source of truth. They live in `schemas/` and
-  resolve at https://pam.arananet.net/schemas/v0.1/<object>.schema.json
+  resolve at https://pam.arananet.net/schemas/v0.2/<object>.schema.json
+  A published schema version under `site/schemas/` is frozen: never edit
+  it, publish a new version directory instead.
 - Validate before you send, sign or execute:
-  `python3 tools/validate.py` (schema plus semantic checks;
+  `python3 tools/validate.py` (schemas, semantic rules, every signature
+  and digest binding of the worked example, repository rules;
   tools/mandate_checks.py is the shared semantic rule set)
-- Mandate signatures are Ed25519 over canonical JSON. Verification
-  checks revocation and single-use consumption, not just the signature.
+- Signatures are detached JWS with EdDSA over the RFC 8785 canonical form
+  (SPEC.md section 8). Never invent another canonical form or signature
+  container.
+- Edge verification is the algorithm of SPEC.md section 9, all nine
+  steps: trust material, versions, the signed request, the signed
+  PolicyDecision, the pinned Skill Release and tier floor, the mandate
+  and its bindings, the signers, time, revocation and single use. Never
+  move on a partial check, and never trust the mandate `status` member.
 - Run the reference flow before changing protocol behavior:
-  `python3 tools/demo_flow.py` must print 14/14 checks passed.
+  `python3 tools/demo_flow.py` must print 30/30 checks passed.
+- Run the conformance vectors in both implementations. They must agree:
+  `python3 tools/conformance.py` and `node conformance/node/verify.mjs`
+- Examples and vectors are generated, never edited by hand:
+  `python3 tools/make_fixtures.py`. The keys in tools/demo_world.py are
+  public test keys.
 - Unknown fields and unknown registry values are ignored, never an error
   (must-ignore rule). Extensions use reverse-domain namespaced keys and
   never redefine core fields.
@@ -67,9 +87,12 @@ silent model swaps. Every model inside a release carries a Model Manifest.
 ## Missions and recovery
 
 Lifecycle: proposed, approved, dispatched, running, blocked, then
-completed, failed or needs_recovery. Physical recovery is not software
-rollback: needs_recovery is terminal and requires a human-defined
-recovery. Never auto-retry a failed physical mission.
+completed, failed or needs_recovery. A mission that never moves ends in
+rejected or cancelled. Only the transitions in SPEC.md section 5.2 are
+valid. Physical recovery is not software rollback: needs_recovery is
+terminal and requires a human-defined recovery. Never auto-retry a
+failed physical mission: a retry is a new mission with a new request, a
+new PolicyDecision and a new mandate.
 
 ## Repository rules
 
@@ -78,7 +101,9 @@ recovery. Never auto-retry a failed physical mission.
 - Semantic versioning. Minor: additive, backward compatible. Major:
   breaking, negotiated via the Operator Profile.
 - Every core object change updates: the schema, a valid example in
-  `examples/`, and the CHANGELOG.
+  `examples/`, and the CHANGELOG. Every change to a verification rule
+  also adds a conformance vector and updates both verifiers.
+- `site/index.html` is built from SPEC.md: `python3 tools/build_site.py`.
 - Writing style for all documents in this repo: no em dashes. Use commas,
   colons or periods.
 - Never commit credentials, real site data, real robot identifiers from a

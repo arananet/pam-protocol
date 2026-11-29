@@ -1,8 +1,10 @@
 {
   "model_id": "gauge-reader",
+  "pam_version": "0.2.0",
   "version": "2.3.1",
   "type": "vlm",
   "provider": "site-models",
+  "artifact_digest": "sha256:3c8a0b9a73af27af10c90d66664c24173e007222d29f4323c8c7e71e0b31ecda",
   "runtime_placement": "edge",
   "data_classes": [
     "site imagery",

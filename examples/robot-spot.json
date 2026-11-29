@@ -1,5 +1,6 @@
 {
   "id": "spot-01",
+  "pam_version": "0.2.0",
   "vendor": "Boston Dynamics",
   "model": "Spot",
   "form_factor": "quadruped",
@@ -11,5 +12,6 @@
   "adapter_id": "adapter-orbit-demo",
   "capability_refs": [
     "cap-spot-01"
-  ]
+  ],
+  "updated_at": "2026-11-29T14:09:00Z"
 }

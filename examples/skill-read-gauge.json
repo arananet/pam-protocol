@@ -1,0 +1,31 @@
+{
+  "id": "read_gauge",
+  "pam_version": "0.2.0",
+  "version": "1.0.0",
+  "name": "Read gauge",
+  "description": "Capture a photo of an analog gauge and return its reading as a structured claim.",
+  "implementation_type": "perception",
+  "risk_class": "low",
+  "required_evidence": [
+    "photo"
+  ],
+  "inputs": {
+    "asset_id": "string"
+  },
+  "outputs": {
+    "evidence": "Evidence object with the raw photo and one reading claim"
+  },
+  "preconditions": [
+    "robot state idle",
+    "asset in robot zone"
+  ],
+  "confidence_threshold": 0.9,
+  "model_manifest_ref": "gauge-reader@2.3.1",
+  "model_manifests": [
+    {
+      "model_id": "gauge-reader",
+      "version": "2.3.1",
+      "digest": "sha256:36df83615c815592d0aa950e6770987108c7a51e8a33fc8d32e8b20229f83139"
+    }
+  ]
+}

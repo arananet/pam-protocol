@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pam.arananet.net/schemas/v0.2/skill.schema.json",
+  "title": "PAM Skill",
+  "description": "The enterprise contract and its Skill Release. The digest of this document is the skill_digest that policy decisions and mandates bind to.",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "name",
+    "implementation_type",
+    "risk_class",
+    "required_evidence"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "pam_version": {
+      "$ref": "#/$defs/version"
+    },
+    "version": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "implementation_type": {
+      "type": "string",
+      "enum": [
+        "deterministic",
+        "perception",
+        "learned_policy"
+      ]
+    },
+    "inputs": {
+      "type": "object"
+    },
+    "outputs": {
+      "type": "object"
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risk_class": {
+      "type": "string",
+      "enum": [
+        "read_only",
+        "low",
+        "medium",
+        "high",
+        "prohibited"
+      ]
+    },
+    "confidence_threshold": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "model_manifest_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_manifests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "model_id",
+          "version",
+          "digest"
+        ],
+        "properties": {
+          "model_id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "digest": {
+            "$ref": "#/$defs/digest"
+          }
+        },
+        "additionalProperties": true
+      },
+      "description": "Every model inside this release, pinned by the digest of its Model Manifest."
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "implementation_type": {
+            "enum": [
+              "perception",
+              "learned_policy"
+            ]
+          }
+        },
+        "required": [
+          "implementation_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "model_manifests"
+        ],
+        "properties": {
+          "model_manifests": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "implementation_type": {
+            "const": "perception"
+          }
+        },
+        "required": [
+          "implementation_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "confidence_threshold"
+        ],
+        "properties": {
+          "confidence_threshold": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+:[0-9a-f]{64,}$",
+      "description": "Algorithm name, colon, lowercase hex. sha256 is mandatory to implement."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic version of the PAM protocol this document was produced under."
+    }
+  }
+}

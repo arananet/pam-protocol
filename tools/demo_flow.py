@@ -1,226 +1,222 @@
 #!/usr/bin/env python3
-"""PAM reference flow, hardened: one skill, two vendors, one mandate.
+"""PAM v0.2 reference flow: one skill, two vendors, one chain of authority.
 
-An agent proposes inspect_asset once. A deterministic policy engine
-decides the mandate tier. A human signs a Physical Action Mandate with
-Ed25519 over the canonical JSON of the mandate. Each vendor adapter
-verifies at the edge before any movement: every signature, the signer
-count its tier requires, robot and skill match, expiry, revocation
-status, and single-use consumption. Execution returns the same
-Evidence shape from both vendors.
+An agent signs a mission request. A deterministic policy engine signs a
+PolicyDecision bound to that request. A human signs a Physical Action
+Mandate bound to both. Each vendor adapter verifies the whole chain at
+the edge before any movement (SPEC.md section 9), enforces the mandate
+envelope during the mission, signs its evidence, and the audit log
+chains every step.
 
-Fail-closed tests: expired mandate, wrong robot, tampered mandate
-(limit raised after signing), revoked mandate, replayed mandate,
-a T3 mandate with only one signer, a mid-mission envelope violation,
-and a perception claim below the skill confidence threshold.
-
-Canonical form here is JSON with sorted keys and compact separators.
-A production profile pins RFC 8785 (JCS); the contract, sign the
-canonical bytes and verify them at the edge, is identical.
+The two adapters are simulated: they print the vendor call they would
+make. Everything else, canonical form, signatures, digests, the
+verification algorithm, the revocation list and the audit chain, is
+real and is the same code the conformance vectors exercise.
 """
-import json, sys
-from datetime import datetime, timedelta, timezone
+import copy, sys
 from pathlib import Path
-from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import ed25519
-from mandate_checks import semantic_errors, TIER_MIN_SIGNERS
+import ed25519, pam
+import demo_world as w
 
-ROOT = Path(__file__).resolve().parent.parent
-NOW = datetime(2026, 11, 29, 14, 10, tzinfo=timezone.utc)
+BOTH = ("human:site-supervisor", "human:safety-officer")
 
-# Demo identities. Seeds are fixed so the flow is reproducible; a real
-# deployment keeps private keys in a vault and publishes only the
-# public keys in the Operator Profile.
-SUPERVISOR_SEED = bytes([7] * 32)
-SAFETY_SEED = bytes([9] * 32)
-OPERATOR_KEYS = {  # kid -> public key, as published in the Operator Profile
-    "supervisor-key-1": ed25519.public_key(SUPERVISOR_SEED),
-    "safety-key-1": ed25519.public_key(SAFETY_SEED),
-}
-SIGNERS = {"human:site-supervisor": (SUPERVISOR_SEED, "supervisor-key-1"),
-           "human:safety-officer": (SAFETY_SEED, "safety-key-1")}
+class Adapter:
+    """What every adapter does, whatever the vendor: verify, then translate."""
+    def __init__(self, adapter_id, kid, robot_id, vendor_call):
+        self.adapter_id, self.kid, self.robot_id, self.vendor_call = adapter_id, kid, robot_id, vendor_call
+        self.consumed, self.dispatched = [], []
 
-REVOKED = set()    # what the revocation endpoint would report
-CONSUMED = set()   # mandates already dispatched: single use
+    def context(self, **over):
+        return w.context(robot=self.robot_id, consumed_mandates=list(self.consumed),
+                         dispatched_missions=list(self.dispatched), **over)
 
-def iso(dt): return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    def dispatch(self, bundle, telemetry=(), **ctx_over):
+        codes = pam.edge_verify(bundle, self.context(**ctx_over))
+        if codes:
+            return {"moved": False, "codes": codes}
+        mission, mandate = bundle["mission"], bundle["mandate"]
+        self.dispatched.append(mission["id"])
+        if mandate and mandate["binding"] == "mission":
+            self.consumed.append(mandate["id"])
+        self.vendor_call(mission)
+        for sample in telemetry:
+            violations = pam.envelope_violations(mandate, sample, sample.get("revocations"))
+            if violations:
+                return {"moved": True, "paused": True, "violations": violations}
+        return {"moved": True, "paused": False, "evidence": self.capture(mission, mandate)}
 
-def canonical(mandate):
-    payload = {k: v for k, v in mandate.items() if k != "signers"}
-    return json.dumps(payload, sort_keys=True, separators=(",", ":"),
-                      ensure_ascii=False).encode()
+    def capture(self, mission, mandate, kinds=("photo", "thermal")):
+        raw = {f"media/{mission['id']}/{self.robot_id}-{k}": f"raw {k} of {mission['target_asset']}".encode()
+               for k in kinds}
+        arts = [{"ref": ref, "kind": ref.rsplit("-", 1)[1], "digest": pam.sha256_digest(data),
+                 "size_bytes": len(data)} for ref, data in raw.items()]
+        ev = {"id": f"ev-{mission['id'][4:]}-{self.robot_id}", "pam_version": w.V,
+              "mission_id": mission["id"], "mandate_id": mandate["id"], "robot_id": self.robot_id,
+              "kind": "inspection_capture_set", "media_refs": list(raw), "artifacts": arts,
+              "readings": [{"name": "surface_temperature_c", "value": 61.4, "unit": "celsius"}],
+              "claims": [],
+              "provenance": {"sensor": "inspection gimbal",
+                             "skill_release": f"{mission['skill_id']}@{mission['skill_version']}",
+                             "adapter_id": self.adapter_id, "timestamp": w.at(minutes=9),
+                             "artifact_hash": pam.sha256_digest(pam.jcs(arts))}}
+        ev["signature"] = w.sign("evidence", ev, self.kid, w.at(minutes=9))
+        return ev, raw
 
-def sign_mandate(m, identities):
-    m["signers"] = []
-    for ident in identities:
-        seed, kid = SIGNERS[ident]
-        sig, _ = ed25519.sign(seed, canonical(m))
-        m["signers"].append({"identity": ident, "kid": kid,
-                             "signature": sig.hex(), "signed_at": iso(NOW)})
-    return m
+def orbit_call(m):      # Boston Dynamics: fleet-first, a pre-recorded Autowalk mission in Orbit
+    print(f"     [simulated] Orbit REST: run Autowalk mission '{m['skill_id']}/{m['target_asset']}'")
 
-_counter = [0]
-
-def make_mandate(robot_id, expires, tier="T2", signers=("human:site-supervisor",)):
-    _counter[0] += 1
-    m = {
-        "id": f"mdt-{robot_id}-{_counter[0]:03d}",
-        "issuer": "op-arananet-demo",
-        "authorized_agent": "agent:planner-1", "robot_id": robot_id,
-        "skill_id": "inspect_asset", "skill_version": "1.2.0",
-        "site": "plant-demo", "zone": "bay-3", "target_asset": "PUMP-104",
-        "limits": {"max_speed_mps": 1.0, "max_payload_kg": 0,
-                   "no_go_zones": ["bay-3/hot-loop"],
-                   "window": {"starts_at": iso(NOW - timedelta(minutes=5)),
-                              "ends_at": iso(expires)}},
-        "evidence_required": ["photo", "thermal"], "tier": tier,
-        "expires_at": iso(expires),
-        "revocation_endpoint": "https://pam.arananet.net/demo/revoke",
-        "status": "active",
-    }
-    return sign_mandate(m, signers)
-
-def policy_engine(skill):
-    if skill["risk_class"] == "prohibited":
-        return "deny", "prohibited"
-    if skill["implementation_type"] == "deterministic" and skill["risk_class"] == "medium":
-        return "allow_with_mandate", "T2"
-    if skill["risk_class"] == "read_only":
-        return "allow", "none"
-    return "allow_with_mandate", "T3"
-
-def edge_verify(mandate, robot_id, at_time):
-    """Runs at the adapter or robot, before movement. Fail-closed."""
-    failed = []
-    if semantic_errors(mandate):
-        failed.append("semantic checks")
-    need = TIER_MIN_SIGNERS.get(mandate["tier"], 0)
-    sigs_ok = len(mandate.get("signers", [])) >= need and all(
-        s.get("kid") in OPERATOR_KEYS and
-        ed25519.verify(OPERATOR_KEYS[s["kid"]], canonical(mandate),
-                       bytes.fromhex(s["signature"]))
-        for s in mandate.get("signers", []))
-    if not sigs_ok:
-        failed.append("signatures valid and tier signer count met")
-    if mandate["robot_id"] != robot_id:
-        failed.append("robot matches mandate")
-    if mandate["status"] != "active":
-        failed.append("mandate active")
-    if mandate["id"] in REVOKED:
-        failed.append("not revoked")
-    if mandate["id"] in CONSUMED:
-        failed.append("not consumed (single use)")
-    if datetime.fromisoformat(mandate["expires_at"].replace("Z", "+00:00")) <= at_time:
-        failed.append("not expired")
-    return (not failed), failed
-
-def run_adapter(name, mandate, robot, telemetry_speeds):
-    ok, failed = edge_verify(mandate, robot["id"], NOW)
-    if not ok:
-        return {"adapter": name, "moved": False, "blocked_reason": failed}
-    CONSUMED.add(mandate["id"])  # dispatch consumes the mandate
-    for v in telemetry_speeds:
-        if v > mandate["limits"]["max_speed_mps"]:
-            return {"adapter": name, "moved": True, "paused": True,
-                    "events": [f"ENVELOPE VIOLATION at {v} m/s: paused to safe state"]}
-    ev = {
-        "id": f"ev-{robot['id']}-1", "mission_id": "msn-demo-1", "robot_id": robot["id"],
-        "kind": "inspection_capture_set",
-        "media_refs": [f"media/msn-demo-1/{robot['id']}-photo.jpg",
-                       f"media/msn-demo-1/{robot['id']}-thermal.png"],
-        "readings": [{"name": "surface_temperature_c", "value": 61.4, "unit": "celsius"}],
-        "claims": [],
-        "provenance": {"sensor": "thermal camera", "skill_release": "inspect_asset@1.2.0",
-                       "timestamp": iso(NOW + timedelta(minutes=9)),
-                       "artifact_hash": f"sha256:demo-{robot['id']}"},
-    }
-    schema = json.loads((ROOT / "schemas" / "evidence.schema.json").read_text())
-    assert not list(Draft202012Validator(schema).iter_errors(ev))
-    return {"adapter": name, "moved": True, "paused": False, "evidence": ev}
+def unitree_call(m):    # Unitree: robot-first, the edge agent composes SDK2 primitives locally
+    print(f"     [simulated] SDK2 edge agent: execute local routine '{m['skill_id']}/{m['target_asset']}'")
 
 def main():
     results = []
     def check(label, cond, detail=""):
         results.append(bool(cond))
         print(("PASS " if cond else "FAIL ") + label + (f"  ({detail})" if detail else ""))
+    def rejected(out, code):
+        return (not out["moved"]) and code in out["codes"]
 
-    # 0. The signature primitive itself.
-    pub = ed25519.public_key(SUPERVISOR_SEED)
-    sig, _ = ed25519.sign(SUPERVISOR_SEED, b"pam")
-    check("Ed25519 self-test: verifies, and tampering fails",
+    spot = Adapter("adapter-orbit-demo", "adapter-orbit-1", "spot-01", orbit_call)
+    go2 = Adapter("adapter-unitree-edge-demo", "adapter-unitree-1", "go2-01", unitree_call)
+    profile, rl = w.operator_profile(), w.revocation_list()
+
+    print("-- primitives")
+    pub = ed25519.public_key(w.seed("supervisor-1"))
+    sig, _ = ed25519.sign(w.seed("supervisor-1"), b"pam")
+    check("Ed25519: verifies, and tampering fails",
           ed25519.verify(pub, b"pam", sig) and not ed25519.verify(pub, b"pam!", sig))
+    check("canonical form is RFC 8785: 1.0 is 1, 1e21 is 1e+21, keys sorted",
+          pam.jcs({"b": 1e21, "a": 1.0}) == b'{"a":1,"b":1e+21}')
 
-    skill = json.loads((ROOT / "examples" / "skill-inspect-asset.json").read_text())
-    spot = json.loads((ROOT / "examples" / "robot-spot.json").read_text())
-    go2 = json.loads((ROOT / "examples" / "robot-unitree.json").read_text())
-    mandate_schema = json.loads((ROOT / "schemas" / "mandate.schema.json").read_text())
+    print("-- policy gate")
+    floors = {s: pam.tier_floor(w.SKILLS[s]) for s in w.SKILLS}
+    check("policy floor is deterministic: read-only none, low T1, perception T2, medium T2, high T3",
+          floors == {"report_status": "none", "return_to_dock": "T1", "read_gauge": "T2",
+                     "inspect_asset": "T2", "transfer_component": "T3"})
 
-    decision, tier = policy_engine(skill)
-    check("policy gate: medium deterministic skill requires a T2 mandate",
-          decision == "allow_with_mandate" and tier == "T2")
+    print("-- one skill, two vendors")
+    evidence = {}
+    for adapter, mid in [(spot, "msn-demo-spot"), (go2, "msn-demo-go2")]:
+        b = w.bundle(mid=mid, robot=adapter.robot_id)
+        out = adapter.dispatch(b, telemetry=[{"at": w.at(minutes=m), "speed_mps": v, "zone": "bay-3"}
+                                             for m, v in [(1, 0.6), (4, 0.8)]])
+        ok = out["moved"] and not out["paused"]
+        ev, raw = out["evidence"] if ok else (None, None)
+        check(f"{adapter.adapter_id}: request, decision and mandate verified at the edge, executed", ok)
+        check(f"{adapter.adapter_id}: evidence signed, every artifact digest matches the raw bytes",
+              ok and not pam.evidence_errors(ev, profile, rl, w.at(minutes=10), raw)
+              and not pam.closure_errors(b["mandate"], [ev]))
+        evidence[adapter.robot_id] = (b, ev)
+    check("both vendors return the same Evidence shape",
+          set(evidence["spot-01"][1]) == set(evidence["go2-01"][1]))
+    spot_bundle = evidence["spot-01"][0]
 
-    # Positive path, both vendors.
-    spot_mandate = None
-    for robot, adapter in [(spot, "adapter-orbit-demo"), (go2, "adapter-unitree-edge-demo")]:
-        m = make_mandate(robot["id"], NOW + timedelta(hours=2))
-        errs = list(Draft202012Validator(mandate_schema).iter_errors(m)) + semantic_errors(m)
-        check(f"mandate for {robot['id']}: schema and semantics valid", not errs)
-        out = run_adapter(adapter, m, robot, telemetry_speeds=[0.6, 0.8])
-        check(f"{adapter}: verified at edge, executed, same Evidence shape",
-              out["moved"] and not out["paused"])
-        if robot is spot:
-            spot_mandate = m
+    print("-- the mandate cannot be stretched")
+    check("replay of a consumed mandate: rejected", rejected(spot.dispatch(spot_bundle), "replayed"))
+    check("expired mandate: no movement",
+          rejected(spot.dispatch(w.bundle(mid="msn-demo-exp"), now=w.at(minutes=41),
+                                 revocation_list=w.revocation_list(issued=w.at(minutes=40),
+                                                                   next_update=w.at(minutes=55))), "expired"))
+    check("bundle for Spot presented to the Unitree robot: rejected",
+          rejected(go2.dispatch(w.bundle(mid="msn-demo-wrong")), "scope_mismatch"))
+    b = w.bundle(mid="msn-demo-tamper"); b["mandate"]["limits"]["max_speed_mps"] = 3.0
+    check("speed limit raised after signing: signature fails", rejected(spot.dispatch(b), "signature_invalid"))
+    a, c = w.bundle(mid="msn-demo-a"), w.bundle(mid="msn-demo-c")
+    c["mandate"] = a["mandate"]
+    check("mandate signed for one mission presented with another: rejected",
+          rejected(spot.dispatch(c), "binding_mismatch"))
+    m = w.mission(mid="msn-demo-low"); pd = w.decide(m, tier="none")
+    check("policy engine goes below the floor (no mandate for a medium risk skill): edge refuses",
+          rejected(spot.dispatch({"mission": m, "policy_decision": pd, "mandate": None}), "tier_insufficient"))
 
-    # Replay: the consumed Spot mandate must not move anything again.
-    out = run_adapter("adapter-orbit-demo", spot_mandate, spot, [0.5])
-    check("replay of a consumed mandate: rejected at the edge",
-          not out["moved"] and "not consumed (single use)" in out["blocked_reason"])
+    print("-- separation of duties")
+    def t3(mid, signers):
+        mm = w.mission(mid=mid, skill="transfer_component", asset="FIXTURE-7")
+        pd_ = w.decide(mm)
+        return {"mission": mm, "policy_decision": pd_, "mandate": w.mandate(mm, pd_, signers=signers)}
+    check("T3 with one signer: rejected", rejected(spot.dispatch(t3("msn-demo-t3a", BOTH[:1])), "signer_count"))
+    check("T3 signed twice by the same human: rejected (accepted by the 0.1.1 verifier)",
+          rejected(spot.dispatch(t3("msn-demo-t3b", (BOTH[0], BOTH[0]))), "signer_count"))
+    check("T3 with two distinct humans and a named supervisor: accepted",
+          spot.dispatch(t3("msn-demo-t3c", BOTH))["moved"])
+    m = w.mission(mid="msn-demo-self"); pd = w.decide(m)
+    check("agent signs its own mandate: rejected",
+          rejected(spot.dispatch({"mission": m, "policy_decision": pd,
+                                  "mandate": w.mandate(m, pd, signers=("agent:planner-1",))}), "self_approval"))
 
-    # Expired mandate.
-    m = make_mandate(spot["id"], NOW - timedelta(minutes=1))
-    out = run_adapter("adapter-orbit-demo", m, spot, [0.5])
-    check("expired mandate: no movement, fail-closed",
-          not out["moved"] and "not expired" in out["blocked_reason"])
+    print("-- revocation and loss of the control plane")
+    b = w.bundle(mid="msn-demo-rev", robot="go2-01")
+    revoked = w.revocation_list(sequence=42, mandates=[b["mandate"]["id"]])
+    check("mandate on the signed revocation list: rejected",
+          rejected(go2.dispatch(b, revocation_list=revoked), "revoked"))
+    check("older revocation list replayed to hide the revocation: rejected",
+          rejected(go2.dispatch(b, revocation_list=w.revocation_list(sequence=41),
+                                min_revocation_sequence=42), "revocation_unavailable"))
+    check("edge offline past the revocation freshness bound: fail closed, no movement",
+          rejected(go2.dispatch(b, now=w.at(minutes=11)), "revocation_unavailable"))
 
-    # Wrong robot.
-    m = make_mandate(spot["id"], NOW + timedelta(hours=2))
-    out = run_adapter("adapter-unitree-edge-demo", m, go2, [0.5])
-    check("mandate for another robot: rejected at the edge",
-          not out["moved"] and "robot matches mandate" in out["blocked_reason"])
+    print("-- continuous enforcement")
+    def run(mid, samples):
+        return spot.dispatch(w.bundle(mid=mid), telemetry=samples)
+    out = run("msn-demo-speed", [{"at": w.at(minutes=1), "speed_mps": 0.7}, {"at": w.at(minutes=2), "speed_mps": 1.4}])
+    check("speed above the mandate limit: pause to safe state", out.get("violations") == ["speed_limit"])
+    out = run("msn-demo-zone", [{"at": w.at(minutes=1), "speed_mps": 0.5, "zone": "bay-3/hot-loop/valve-2"}])
+    check("robot enters a no-go zone: pause to safe state", out.get("violations") == ["no_go_zone"])
+    b = w.bundle(mid="msn-demo-midrev")
+    mid_rl = w.revocation_list(sequence=43, mandates=[b["mandate"]["id"]])
+    out = spot.dispatch(b, telemetry=[{"at": w.at(minutes=1), "speed_mps": 0.5, "revocations": mid_rl}])
+    check("mandate revoked mid-mission: pause to safe state", out.get("violations") == ["revoked"])
 
-    # Tampered mandate: speed limit raised after signing.
-    m = make_mandate(spot["id"], NOW + timedelta(hours=2))
-    m["limits"]["max_speed_mps"] = 3.0
-    out = run_adapter("adapter-orbit-demo", m, spot, [0.5])
-    check("tampered mandate (limit raised after signing): signature fails, no movement",
-          not out["moved"] and "signatures valid and tier signer count met" in out["blocked_reason"])
+    print("-- models are claims, releases are pinned")
+    skills = copy.deepcopy(list(w.SKILLS.values()))
+    next(s for s in skills if s["id"] == "read_gauge")["model_manifests"][0]["digest"] = \
+        pam.sha256_digest(b"a different model")
+    check("model swapped without a new Skill Release: rejected at the edge",
+          rejected(spot.dispatch(w.bundle(mid="msn-demo-swap", skill="read_gauge", asset="GAUGE-12"),
+                                 installed_skills=skills), "skill_release_mismatch"))
+    threshold = w.SKILLS["read_gauge"]["confidence_threshold"]
+    check("VLM claim at 0.82 against a 0.90 threshold: stays unverified, escalated",
+          pam.claim_status(0.82, threshold) == "unverified" and pam.claim_status(0.93, threshold) == "accepted")
+    b, ev = evidence["spot-01"]
+    forged = copy.deepcopy(ev)
+    forged["claims"] = [{"claim": "gauge reads 4.2 bar", "confidence": 0.82, "threshold": threshold, "status": "accepted"}]
+    forged["signature"] = w.sign("evidence", forged, "adapter-orbit-1", w.at(minutes=9))
+    reviewed = copy.deepcopy(forged)
+    reviewed["claims"][0]["review"] = {"reviewer": "human:site-supervisor", "reviewed_at": w.at(minutes=20),
+                                       "decision": "accepted"}
+    reviewed["signature"] = w.sign("evidence", reviewed, "adapter-orbit-1", w.at(minutes=9))
+    check("a claim below threshold recorded as accepted is an error unless a human reviewed it",
+          "claim_accepted_below_threshold" in pam.evidence_errors(forged, profile, rl, w.at(minutes=10))
+          and not pam.evidence_errors(reviewed, profile, rl, w.at(minutes=21)))
 
-    # Revoked mandate: revocation is consulted at verification time.
-    m = make_mandate(go2["id"], NOW + timedelta(hours=2))
-    REVOKED.add(m["id"])
-    out = run_adapter("adapter-unitree-edge-demo", m, go2, [0.5])
-    check("revoked mandate: rejected at the edge",
-          not out["moved"] and "not revoked" in out["blocked_reason"])
+    print("-- closing and recovery")
+    partial, _ = spot.capture(b["mission"], b["mandate"], kinds=("photo",))
+    check("required evidence missing: the mission cannot close as completed",
+          pam.closure_errors(b["mandate"], [partial]) == ["missing evidence: thermal"])
+    check("needs_recovery and failed are terminal: no transition back to running, a retry is a new mission",
+          not pam.transition_allowed("needs_recovery", "running")
+          and not pam.transition_allowed("failed", "dispatched")
+          and pam.transition_allowed("running", "needs_recovery")
+          and not pam.transition_allowed("proposed", "dispatched"))
 
-    # T3 with a single signer: semantic and edge rejection.
-    m = make_mandate(spot["id"], NOW + timedelta(hours=2), tier="T3")
-    errs = semantic_errors(m)
-    out = run_adapter("adapter-orbit-demo", m, spot, [0.5])
-    check("T3 mandate with one signer: rejected (dual signature required)",
-          bool(errs) and not out["moved"])
-
-    # Envelope violation mid-mission.
-    m = make_mandate(spot["id"], NOW + timedelta(hours=2))
-    out = run_adapter("adapter-orbit-demo", m, spot, [0.7, 1.4])
-    check("speed above mandate limit: pause to safe state", out["moved"] and out["paused"])
-
-    # Perception claim below threshold stays unverified.
-    claim = {"claim": "gauge reads 4.2 bar", "confidence": 0.82, "status": "unverified",
-             "model_id": "gauge-reader", "model_version": "2.3.1"}
-    check("VLM claim at 0.82 against a 0.90 threshold: kept unverified, escalated",
-          claim["confidence"] < 0.90 and claim["status"] == "unverified")
+    print("-- audit")
+    log = []
+    for minute, type_, actor, kind, doc in [
+            (-12, "mission.proposed", "agent:planner-1", "mission-request", b["mission"]),
+            (-11, "policy.decided", "service:policy-engine", "policy-decision", b["policy_decision"]),
+            (-9, "mandate.signed", "human:site-supervisor", "mandate", b["mandate"]),
+            (0, "mandate.verified", "adapter:adapter-orbit-demo", "mandate", b["mandate"]),
+            (9, "evidence.recorded", "adapter:adapter-orbit-demo", "evidence", ev)]:
+        pam.audit_append(log, w.seed("audit-log-1"), "audit-log-1", "service:audit-log", w.at(minutes=minute),
+                         type_, actor, {"kind": kind, "id": doc["id"], "digest": pam.digest(kind, doc)})
+    edited = copy.deepcopy(log); edited[2]["actor"] = "human:safety-officer"
+    removed = log[:3] + log[4:]
+    check("audit log: chain verifies; an edited event and a removed event are both detected",
+          pam.audit_errors(log, profile, w.at(minutes=30)) == []
+          and pam.audit_errors(edited, profile, w.at(minutes=30)) == [2, 3]
+          and pam.audit_errors(removed, profile, w.at(minutes=30)) == [3])
 
     print(f"\n{sum(results)}/{len(results)} checks passed")
     return 0 if all(results) else 1

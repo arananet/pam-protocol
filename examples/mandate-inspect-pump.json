@@ -1,17 +1,12 @@
 {
   "id": "mdt-2026-0001",
+  "pam_version": "0.2.0",
   "issuer": "op-arananet-demo",
-  "signers": [
-    {
-      "identity": "human:site-supervisor",
-      "signature": "demo-signature",
-      "signed_at": "2026-11-29T14:00:00Z"
-    }
-  ],
-  "authorized_agent": "agent:claude-planner-1",
+  "authorized_agent": "agent:planner-1",
   "robot_id": "spot-01",
   "skill_id": "inspect_asset",
   "skill_version": "1.2.0",
+  "skill_digest": "sha256:b842999b9509edd9c9f5c7f9155600cef70c179671361141b0a283db8ad892cc",
   "site": "plant-demo",
   "zone": "bay-3",
   "target_asset": "PUMP-104",
@@ -23,7 +18,7 @@
     ],
     "window": {
       "starts_at": "2026-11-29T14:05:00Z",
-      "ends_at": "2026-11-29T16:00:00Z"
+      "ends_at": "2026-11-29T14:50:00Z"
     }
   },
   "evidence_required": [
@@ -31,7 +26,21 @@
     "thermal"
   ],
   "tier": "T2",
-  "expires_at": "2026-11-29T16:00:00Z",
-  "revocation_endpoint": "https://pam.arananet.net/demo/mandates/mdt-2026-0001/revoke",
-  "status": "active"
+  "binding": "mission",
+  "issued_at": "2026-11-29T14:00:00Z",
+  "expires_at": "2026-11-29T14:50:00Z",
+  "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+  "status": "consumed",
+  "mission_id": "msn-2026-0001",
+  "mission_digest": "sha256:3090e61f6e02d22a0111b7c9583dc518d5aa6df0dc4de714ecffb492053b0bce",
+  "policy_decision_id": "pd-2026-0001",
+  "policy_decision_digest": "sha256:85cb1761f53ec342e8c455298fd1f4b479a696f70e27850a6770fefe10b62c8c",
+  "signers": [
+    {
+      "identity": "human:site-supervisor",
+      "kid": "supervisor-1",
+      "signed_at": "2026-11-29T14:01:00Z",
+      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..UVYona7x5St61JUEZAa58zB7pFV1lDvBDv8YAgi9ndbEAbTio4w7Pj6WuYHAhjsvBaHwr39YTSyt6lA1ZnUDAA"
+    }
+  ]
 }

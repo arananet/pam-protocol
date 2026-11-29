@@ -1,13 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://pam.arananet.net/schemas/v0.1/model-manifest.schema.json",
+  "$id": "https://pam.arananet.net/schemas/v0.2/model-manifest.schema.json",
   "title": "PAM Model Manifest",
+  "description": "Binds one model to a Skill Release.",
   "type": "object",
   "required": [
     "model_id",
     "version",
     "type",
     "provider",
+    "artifact_digest",
     "runtime_placement",
     "data_classes",
     "input_modalities",
@@ -17,6 +19,9 @@
   "properties": {
     "model_id": {
       "type": "string"
+    },
+    "pam_version": {
+      "$ref": "#/$defs/version"
     },
     "version": {
       "type": "string"
@@ -32,6 +37,10 @@
     },
     "provider": {
       "type": "string"
+    },
+    "artifact_digest": {
+      "$ref": "#/$defs/digest",
+      "description": "Digest of the deployed model artifact (weights and configuration). A different artifact is a different release."
     },
     "runtime_placement": {
       "type": "string",
@@ -90,5 +99,17 @@
       "type": "string"
     }
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+:[0-9a-f]{64,}$",
+      "description": "Algorithm name, colon, lowercase hex. sha256 is mandatory to implement."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic version of the PAM protocol this document was produced under."
+    }
+  }
 }

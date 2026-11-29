@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pam.arananet.net/schemas/v0.2/evidence.schema.json",
+  "title": "PAM Evidence",
+  "description": "One evidence format for all vendors. Signed by the adapter that produced it.",
+  "type": "object",
+  "required": [
+    "id",
+    "pam_version",
+    "mission_id",
+    "robot_id",
+    "kind",
+    "provenance",
+    "signature"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "pam_version": {
+      "$ref": "#/$defs/version"
+    },
+    "mission_id": {
+      "type": "string"
+    },
+    "mandate_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "robot_id": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "media_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ref",
+          "kind",
+          "digest"
+        ],
+        "properties": {
+          "ref": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "digest": {
+            "$ref": "#/$defs/digest"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": true
+      },
+      "description": "Every raw artifact, each with the digest of its exact bytes."
+    },
+    "readings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "value"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {},
+          "unit": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim",
+          "confidence",
+          "threshold",
+          "status"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "threshold": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "unverified",
+              "accepted",
+              "rejected"
+            ]
+          },
+          "model_id": {
+            "type": "string"
+          },
+          "model_version": {
+            "type": "string"
+          },
+          "review": {
+            "type": "object",
+            "required": [
+              "reviewer",
+              "reviewed_at",
+              "decision"
+            ],
+            "properties": {
+              "reviewer": {
+                "$ref": "#/$defs/identity"
+              },
+              "reviewed_at": {
+                "$ref": "#/$defs/timestamp"
+              },
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "accepted",
+                  "rejected"
+                ]
+              }
+            },
+            "additionalProperties": true,
+            "description": "Human review. The only way a claim below its threshold becomes accepted."
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "sensor",
+        "skill_release",
+        "adapter_id",
+        "timestamp",
+        "artifact_hash"
+      ],
+      "properties": {
+        "sensor": {
+          "type": "string"
+        },
+        "skill_release": {
+          "type": "string"
+        },
+        "adapter_id": {
+          "type": "string"
+        },
+        "timestamp": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "artifact_hash": {
+          "$ref": "#/$defs/digest",
+          "description": "Digest of the canonical form of the artifacts array."
+        }
+      },
+      "additionalProperties": true
+    },
+    "signature": {
+      "$ref": "#/$defs/signature"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$",
+      "description": "RFC 3339 timestamp in UTC, with the Z suffix."
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+:[0-9a-f]{64,}$",
+      "description": "Algorithm name, colon, lowercase hex. sha256 is mandatory to implement."
+    },
+    "identity": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*:[A-Za-z0-9._@/-]+$",
+      "description": "Identity kind, colon, name. Kinds: human, agent, service, adapter, robot, operator."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic version of the PAM protocol this document was produced under."
+    },
+    "signature": {
+      "type": "object",
+      "required": [
+        "identity",
+        "kid",
+        "signed_at",
+        "signature"
+      ],
+      "properties": {
+        "identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "kid": {
+          "type": "string"
+        },
+        "signed_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+\\.\\.[A-Za-z0-9_-]+$",
+          "description": "Detached compact JWS (RFC 7515) over the RFC 8785 canonical form of the signed view."
+        }
+      },
+      "additionalProperties": true,
+      "description": "One signature. See SPEC.md section 8."
+    }
+  }
+}

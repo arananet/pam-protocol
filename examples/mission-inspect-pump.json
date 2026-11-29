@@ -1,17 +1,60 @@
 {
   "id": "msn-2026-0001",
+  "pam_version": "0.2.0",
   "skill_id": "inspect_asset",
   "skill_version": "1.2.0",
   "robot_id": "spot-01",
   "site": "plant-demo",
   "zone": "bay-3",
   "target_asset": "PUMP-104",
+  "inputs": {
+    "asset_id": "PUMP-104"
+  },
   "state": "completed",
+  "policy_decision_id": "pd-2026-0001",
   "mandate_id": "mdt-2026-0001",
-  "requested_by": "agent:claude-planner-1",
+  "requested_by": "agent:planner-1",
   "created_at": "2026-11-29T13:58:00Z",
   "closed_at": "2026-11-29T14:21:00Z",
   "evidence_refs": [
     "ev-2026-0001"
+  ],
+  "request_signature": {
+    "identity": "agent:planner-1",
+    "kid": "agent-planner-1",
+    "signed_at": "2026-11-29T13:58:00Z",
+    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiYWdlbnQ6cGxhbm5lci0xIiwia2lkIjoiYWdlbnQtcGxhbm5lci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxMzo1ODowMFoiLCJ0eXAiOiJwYW0tbWlzc2lvbi1yZXF1ZXN0K2p3cyJ9..BjTcOYQ-IUQD9ibLpWY6TUCcq_xfnVsnrtF4wz1sh46Q--V3Ymqz7jOg98flbGtZtHXNrZ4yZy_IknImgr3bAg"
+  },
+  "state_history": [
+    {
+      "state": "proposed",
+      "at": "2026-11-29T13:58:00Z",
+      "actor": "agent:planner-1",
+      "reason": "mission proposed"
+    },
+    {
+      "state": "approved",
+      "at": "2026-11-29T14:01:00Z",
+      "actor": "service:policy-engine",
+      "reason": "policy decision allow_with_mandate, T2 mandate signed"
+    },
+    {
+      "state": "dispatched",
+      "at": "2026-11-29T14:10:00Z",
+      "actor": "adapter:adapter-orbit-demo",
+      "reason": "edge verification passed"
+    },
+    {
+      "state": "running",
+      "at": "2026-11-29T14:11:00Z",
+      "actor": "adapter:adapter-orbit-demo",
+      "reason": "robot left dock"
+    },
+    {
+      "state": "completed",
+      "at": "2026-11-29T14:21:00Z",
+      "actor": "adapter:adapter-orbit-demo",
+      "reason": "all required evidence recorded"
+    }
   ]
 }

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pam.arananet.net/schemas/v0.2/revocation-list.schema.json",
+  "title": "PAM Revocation List",
+  "description": "Signed, sequence-numbered list of revoked mandates and keys. Its next_update bounds how long an edge may act without the control plane.",
+  "type": "object",
+  "required": [
+    "pam_version",
+    "operator_id",
+    "sequence",
+    "issued_at",
+    "next_update",
+    "revoked_mandates",
+    "revoked_keys",
+    "signature"
+  ],
+  "properties": {
+    "pam_version": {
+      "$ref": "#/$defs/version"
+    },
+    "operator_id": {
+      "type": "string"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "issued_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "next_update": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "revoked_mandates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "mandate_id",
+          "revoked_at"
+        ],
+        "properties": {
+          "mandate_id": {
+            "type": "string"
+          },
+          "revoked_at": {
+            "$ref": "#/$defs/timestamp"
+          },
+          "revoked_by": {
+            "$ref": "#/$defs/identity"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "revoked_keys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kid",
+          "revoked_at"
+        ],
+        "properties": {
+          "kid": {
+            "type": "string"
+          },
+          "revoked_at": {
+            "$ref": "#/$defs/timestamp"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "signature": {
+      "$ref": "#/$defs/signature"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$",
+      "description": "RFC 3339 timestamp in UTC, with the Z suffix."
+    },
+    "identity": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*:[A-Za-z0-9._@/-]+$",
+      "description": "Identity kind, colon, name. Kinds: human, agent, service, adapter, robot, operator."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic version of the PAM protocol this document was produced under."
+    },
+    "signature": {
+      "type": "object",
+      "required": [
+        "identity",
+        "kid",
+        "signed_at",
+        "signature"
+      ],
+      "properties": {
+        "identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "kid": {
+          "type": "string"
+        },
+        "signed_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+\\.\\.[A-Za-z0-9_-]+$",
+          "description": "Detached compact JWS (RFC 7515) over the RFC 8785 canonical form of the signed view."
+        }
+      },
+      "additionalProperties": true,
+      "description": "One signature. See SPEC.md section 8."
+    }
+  }
+}

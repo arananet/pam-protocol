@@ -1,0 +1,557 @@
+openapi: 3.1.0
+info:
+  title: PAM REST binding
+  version: 0.2.0
+  summary: HTTP binding of the Physical Action Mandate Protocol, SPEC.md section 14.1.
+  description: |
+    Intent, state and evidence travel over this API. Never a control loop.
+
+    Transport authentication identifies the caller. It never replaces an
+    object signature: requests, policy decisions, mandates, evidence,
+    revocation lists and audit events are verified by their own signatures.
+
+    No operation creates a mandate signature. A mandate is signed on the
+    device of the human and submitted already signed.
+  license:
+    name: CC BY 4.0
+    identifier: CC-BY-4.0
+servers:
+  - url: https://{host}/pam/v0.2
+    variables:
+      host:
+        default: operator.example
+security:
+  - mutualTLS: []
+  - bearer: []
+tags:
+  - name: Discovery
+  - name: Fleet
+  - name: Missions
+  - name: Mandates
+  - name: Adapters
+  - name: Audit
+paths:
+  /.well-known/pam/operator-profile.json:
+    get:
+      tags: [Discovery]
+      operationId: getOperatorProfile
+      summary: The signed Operator Profile. Served from the host root.
+      security: []
+      servers:
+        - url: https://{host}
+          variables:
+            host:
+              default: operator.example
+      responses:
+        "200":
+          description: The current profile.
+          content:
+            application/json:
+              schema:
+                $ref: https://pam.arananet.net/schemas/v0.2/operator-profile.schema.json
+  /revocations:
+    get:
+      tags: [Discovery]
+      operationId: getRevocationList
+      summary: The current signed Revocation List.
+      security: []
+      responses:
+        "200":
+          description: The list with the highest sequence.
+          content:
+            application/json:
+              schema:
+                $ref: https://pam.arananet.net/schemas/v0.2/revocation-list.schema.json
+  /robots:
+    get:
+      tags: [Fleet]
+      operationId: listRobots
+      summary: Robots, filtered by site, zone, state or skill.
+      parameters:
+        - {name: site, in: query, schema: {type: string}}
+        - {name: zone, in: query, schema: {type: string}}
+        - {name: state, in: query, schema: {type: string}}
+        - {name: skill_id, in: query, schema: {type: string}}
+        - $ref: "#/components/parameters/cursor"
+        - $ref: "#/components/parameters/limit"
+      responses:
+        "200":
+          description: One page of robots.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RobotPage"
+        default:
+          $ref: "#/components/responses/Problem"
+  /robots/{robot_id}:
+    get:
+      tags: [Fleet]
+      operationId: getRobot
+      summary: One robot.
+      parameters:
+        - $ref: "#/components/parameters/robot_id"
+      responses:
+        "200":
+          description: The robot.
+          content:
+            application/json:
+              schema:
+                $ref: https://pam.arananet.net/schemas/v0.2/robot.schema.json
+        default:
+          $ref: "#/components/responses/Problem"
+  /robots/{robot_id}/capabilities:
+    get:
+      tags: [Fleet]
+      operationId: getRobotCapabilities
+      summary: What the robot is declared and qualified to do.
+      parameters:
+        - $ref: "#/components/parameters/robot_id"
+      responses:
+        "200":
+          description: The capability document.
+          content:
+            application/json:
+              schema:
+                $ref: https://pam.arananet.net/schemas/v0.2/capability.schema.json
+        default:
+          $ref: "#/components/responses/Problem"
+  /skills:
+    get:
+      tags: [Fleet]
+      operationId: listSkills
+      summary: Skill Releases offered by this operator.
+      parameters:
+        - $ref: "#/components/parameters/cursor"
+        - $ref: "#/components/parameters/limit"
+      responses:
+        "200":
+          description: One page of skills.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SkillPage"
+        default:
+          $ref: "#/components/responses/Problem"
+  /skills/{skill_id}/versions/{version}:
+    get:
+      tags: [Fleet]
+      operationId: getSkillRelease
+      summary: One Skill Release. Its digest is the skill_digest.
+      parameters:
+        - {name: skill_id, in: path, required: true, schema: {type: string}}
+        - {name: version, in: path, required: true, schema: {type: string}}
+      responses:
+        "200":
+          description: The Skill document.
+          content:
+            application/json:
+              schema:
+                $ref: https://pam.arananet.net/schemas/v0.2/skill.schema.json
+        default:
+          $ref: "#/components/responses/Problem"
+  /missions:
+    post:
+      tags: [Missions]
+      operationId: proposeMission
+      summary: Propose a mission. The body is a signed request.
+      description: |
+        The caller sends the request view with request_signature. The
+        service assigns robot_id, sets state to proposed and triggers the
+        policy evaluation. Idempotent on the mission id: repeating the same
+        signed request returns the existing mission; a different request
+        under the same id is a 409.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MissionRequest"
+      responses:
+        "201":
+          description: The mission, in state proposed.
+          content:
+            application/json:
+              schema:
+                $ref: https://pam.arananet.net/schemas/v0.2/mission.schema.json
+        "200":
+          description: The same request was already accepted. The existing mission.
+          content:
+            application/json:
+              schema:
+                $ref: https://pam.arananet.net/schemas/v0.2/mission.schema.json
+        default:
+          $ref: "#/components/responses/Problem"
+    get:
+      tags: [Missions]
+      operationId: listMissions
+      summary: Missions, filtered by state, robot or requester.
+      parameters:
+        - {name: state, in: query, schema: {type: string}}
+        - {name: robot_id, in: query, schema: {type: string}}
+        - {name: requested_by, in: query, schema: {type: string}}
+        - $ref: "#/components/parameters/cursor"
+        - $ref: "#/components/parameters/limit"
+      responses:
+        "200":
+          description: One page of missions.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MissionPage"
+        default:
+          $ref: "#/components/responses/Problem"
+  /missions/{mission_id}:
+    get:
+      tags: [Missions]
+      operationId: getMission
+      summary: One mission with its current state.
+      parameters:
+        - $ref: "#/components/parameters/mission_id"
+      responses:
+        "200":
+          description: The mission.
+          content:
+            application/json:
+              schema:
+                $ref: https://pam.arananet.net/schemas/v0.2/mission.schema.json
+        default:
+          $ref: "#/components/responses/Problem"
+  /missions/{mission_id}/cancel:
+    post:
+      tags: [Missions]
+      operationId: cancelMission
+      summary: Withdraw a mission before dispatch.
+      description: Valid from proposed, approved and dispatched without movement. A running mission is paused by revoking its mandate, not cancelled.
+      parameters:
+        - $ref: "#/components/parameters/mission_id"
+      responses:
+        "200":
+          description: The mission, in state cancelled.
+          content:
+            application/json:
+              schema:
+                $ref: https://pam.arananet.net/schemas/v0.2/mission.schema.json
+        default:
+          $ref: "#/components/responses/Problem"
+  /missions/{mission_id}/policy-decision:
+    get:
+      tags: [Missions]
+      operationId: getPolicyDecision
+      summary: The signed PolicyDecision for this mission.
+      parameters:
+        - $ref: "#/components/parameters/mission_id"
+      responses:
+        "200":
+          description: The decision.
+          content:
+            application/json:
+              schema:
+                $ref: https://pam.arananet.net/schemas/v0.2/policy-decision.schema.json
+        default:
+          $ref: "#/components/responses/Problem"
+  /missions/{mission_id}/bundle:
+    get:
+      tags: [Adapters]
+      operationId: getDispatchBundle
+      summary: The dispatch bundle the edge verifies before movement.
+      parameters:
+        - $ref: "#/components/parameters/mission_id"
+      responses:
+        "200":
+          description: Mission, PolicyDecision and, unless the tier is none, the Mandate.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DispatchBundle"
+        default:
+          $ref: "#/components/responses/Problem"
+  /missions/{mission_id}/transitions:
+    post:
+      tags: [Adapters]
+      operationId: reportTransition
+      summary: An adapter reports a state transition.
+      description: The service refuses any transition outside the table of SPEC.md section 5.2. A failed edge verification is reported as approved to rejected with its codes.
+      parameters:
+        - $ref: "#/components/parameters/mission_id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Transition"
+      responses:
+        "200":
+          description: The mission after the transition.
+          content:
+            application/json:
+              schema:
+                $ref: https://pam.arananet.net/schemas/v0.2/mission.schema.json
+        default:
+          $ref: "#/components/responses/Problem"
+  /missions/{mission_id}/evidence:
+    post:
+      tags: [Adapters]
+      operationId: submitEvidence
+      summary: An adapter submits one signed Evidence item.
+      parameters:
+        - $ref: "#/components/parameters/mission_id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: https://pam.arananet.net/schemas/v0.2/evidence.schema.json
+      responses:
+        "201":
+          description: Recorded.
+        default:
+          $ref: "#/components/responses/Problem"
+    get:
+      tags: [Missions]
+      operationId: listEvidence
+      summary: Evidence recorded for this mission.
+      parameters:
+        - $ref: "#/components/parameters/mission_id"
+      responses:
+        "200":
+          description: The evidence items.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: https://pam.arananet.net/schemas/v0.2/evidence.schema.json
+        default:
+          $ref: "#/components/responses/Problem"
+  /mandates:
+    post:
+      tags: [Mandates]
+      operationId: submitMandate
+      summary: Submit a mandate that is already signed.
+      description: |
+        The service verifies every signature and every binding exactly as
+        the edge will (SPEC.md section 9) and stores the mandate. It never
+        signs. A caller authenticated as an agent is refused with 403.
+        T3 co-signers add their signature with the co-sign operation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: https://pam.arananet.net/schemas/v0.2/mandate.schema.json
+      responses:
+        "201":
+          description: Stored.
+          content:
+            application/json:
+              schema:
+                $ref: https://pam.arananet.net/schemas/v0.2/mandate.schema.json
+        default:
+          $ref: "#/components/responses/Problem"
+  /mandates/{mandate_id}:
+    get:
+      tags: [Mandates]
+      operationId: getMandate
+      summary: One mandate.
+      parameters:
+        - $ref: "#/components/parameters/mandate_id"
+      responses:
+        "200":
+          description: The mandate.
+          content:
+            application/json:
+              schema:
+                $ref: https://pam.arananet.net/schemas/v0.2/mandate.schema.json
+        default:
+          $ref: "#/components/responses/Problem"
+  /mandates/{mandate_id}/signers:
+    post:
+      tags: [Mandates]
+      operationId: coSignMandate
+      summary: Add one signature entry made on the device of another human.
+      parameters:
+        - $ref: "#/components/parameters/mandate_id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SignatureEntry"
+      responses:
+        "200":
+          description: The mandate with the added signer.
+          content:
+            application/json:
+              schema:
+                $ref: https://pam.arananet.net/schemas/v0.2/mandate.schema.json
+        default:
+          $ref: "#/components/responses/Problem"
+  /mandates/{mandate_id}/revoke:
+    post:
+      tags: [Mandates]
+      operationId: revokeMandate
+      summary: Revoke a mandate. Human callers only.
+      description: The service issues a new Revocation List with the next sequence. Edges pause a running mission when they receive it.
+      parameters:
+        - $ref: "#/components/parameters/mandate_id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: {type: string}
+      responses:
+        "200":
+          description: The Revocation List that now contains the mandate.
+          content:
+            application/json:
+              schema:
+                $ref: https://pam.arananet.net/schemas/v0.2/revocation-list.schema.json
+        default:
+          $ref: "#/components/responses/Problem"
+  /audit/events:
+    get:
+      tags: [Audit]
+      operationId: listAuditEvents
+      summary: Audit events in sequence order.
+      parameters:
+        - name: after_seq
+          in: query
+          description: Return events with a higher sequence number. Omit to start at 0.
+          schema: {type: integer, minimum: 0}
+        - $ref: "#/components/parameters/limit"
+      responses:
+        "200":
+          description: Consecutive events. The chain is verifiable from the response alone plus the previous event.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: https://pam.arananet.net/schemas/v0.2/audit-event.schema.json
+        default:
+          $ref: "#/components/responses/Problem"
+components:
+  securitySchemes:
+    mutualTLS:
+      type: mutualTLS
+      description: Client certificate bound to one PAM identity. Suited to adapters and services.
+    bearer:
+      type: http
+      scheme: bearer
+      description: Token from the identity provider of the operator, bound to one PAM identity. No provider is mandated.
+  parameters:
+    robot_id: {name: robot_id, in: path, required: true, schema: {type: string}}
+    mission_id: {name: mission_id, in: path, required: true, schema: {type: string}}
+    mandate_id: {name: mandate_id, in: path, required: true, schema: {type: string}}
+    cursor:
+      name: cursor
+      in: query
+      description: Opaque cursor from next_cursor of the previous page.
+      schema: {type: string}
+    limit:
+      name: limit
+      in: query
+      schema: {type: integer, minimum: 1, maximum: 200, default: 50}
+  responses:
+    Problem:
+      description: Any error, as RFC 9457 problem details.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+  schemas:
+    Problem:
+      type: object
+      required: [type, title, status]
+      properties:
+        type: {type: string, format: uri-reference}
+        title: {type: string}
+        status: {type: integer}
+        detail: {type: string}
+        instance: {type: string}
+        code:
+          type: string
+          description: A failure code from the registry of SPEC.md section 9, when one applies.
+        codes:
+          type: array
+          items: {type: string}
+    SignatureEntry:
+      type: object
+      required: [identity, kid, signed_at, signature]
+      properties:
+        identity: {type: string}
+        kid: {type: string}
+        signed_at: {type: string, format: date-time}
+        signature: {type: string, description: Detached compact JWS over the canonical signed view.}
+    MissionRequest:
+      type: object
+      description: The request view of a Mission, SPEC.md section 5.1, with the signature of the requester.
+      required: [pam_version, id, skill_id, skill_version, site, zone, requested_by, created_at, request_signature]
+      properties:
+        pam_version: {type: string}
+        id: {type: string, description: Chosen by the requester. Unique. Also the idempotency key.}
+        skill_id: {type: string}
+        skill_version: {type: string}
+        site: {type: string}
+        zone: {type: string}
+        target_asset: {type: string}
+        inputs: {type: object}
+        requested_by: {type: string}
+        created_at: {type: string, format: date-time}
+        request_signature:
+          $ref: "#/components/schemas/SignatureEntry"
+    DispatchBundle:
+      type: object
+      required: [mission, policy_decision, mandate]
+      properties:
+        mission:
+          $ref: https://pam.arananet.net/schemas/v0.2/mission.schema.json
+        policy_decision:
+          $ref: https://pam.arananet.net/schemas/v0.2/policy-decision.schema.json
+        mandate:
+          oneOf:
+            - $ref: https://pam.arananet.net/schemas/v0.2/mandate.schema.json
+            - type: "null"
+    Transition:
+      type: object
+      required: [to, at, actor]
+      properties:
+        to: {type: string, description: The new mission state.}
+        at: {type: string, format: date-time}
+        actor: {type: string}
+        reason: {type: string}
+        codes:
+          type: array
+          description: Failure or violation codes, SPEC.md sections 9 and 10.1.
+          items: {type: string}
+    RobotPage:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: https://pam.arananet.net/schemas/v0.2/robot.schema.json
+        next_cursor: {type: [string, "null"]}
+    SkillPage:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: https://pam.arananet.net/schemas/v0.2/skill.schema.json
+        next_cursor: {type: [string, "null"]}
+    MissionPage:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: https://pam.arananet.net/schemas/v0.2/mission.schema.json
+        next_cursor: {type: [string, "null"]}

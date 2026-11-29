@@ -1,16 +1,30 @@
 {
   "id": "pd-2026-0001",
+  "pam_version": "0.2.0",
   "mission_id": "msn-2026-0001",
+  "mission_digest": "sha256:3090e61f6e02d22a0111b7c9583dc518d5aa6df0dc4de714ecffb492053b0bce",
+  "robot_id": "spot-01",
+  "skill_digest": "sha256:b842999b9509edd9c9f5c7f9155600cef70c179671361141b0a283db8ad892cc",
   "risk_class": "medium",
   "mandate_tier_required": "T2",
   "rules_matched": [
-    "indoor quadruped inspection",
-    "thermal capture near hot equipment"
+    "floor: deterministic skill, risk class medium"
   ],
   "decision": "allow_with_mandate",
   "reasons": [
-    "Deterministic skill, qualified robot, medium risk: one human signature required."
+    "Tier T2 is the floor for this skill; site policy adds nothing."
   ],
+  "policy": {
+    "id": "site-policy-plant-demo",
+    "version": "2026.11.2",
+    "digest": "sha256:3a47d6951366da5ae3477b4be9ec822e878058355779bb5d82244a76440c4037"
+  },
   "evaluated_at": "2026-11-29T13:59:00Z",
-  "evaluator": "policy-engine-demo v0.1"
+  "evaluator": "service:policy-engine",
+  "signature": {
+    "identity": "service:policy-engine",
+    "kid": "policy-engine-1",
+    "signed_at": "2026-11-29T13:59:00Z",
+    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTpwb2xpY3ktZW5naW5lIiwia2lkIjoicG9saWN5LWVuZ2luZS0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxMzo1OTowMFoiLCJ0eXAiOiJwYW0tcG9saWN5LWRlY2lzaW9uK2p3cyJ9..s07eaPoGrxJucABtCbHYZhhByuXi7qT6gr_IZaiRKTpjD8mqTHEL4qBlVH1WtZj3CJM2FcrInH5IYzZXywDXDA"
+  }
 }

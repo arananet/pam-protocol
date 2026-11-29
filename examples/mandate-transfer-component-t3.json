@@ -1,0 +1,54 @@
+{
+  "id": "mdt-2026-0003",
+  "pam_version": "0.2.0",
+  "issuer": "op-arananet-demo",
+  "authorized_agent": "agent:planner-1",
+  "robot_id": "spot-01",
+  "skill_id": "transfer_component",
+  "skill_version": "0.9.0",
+  "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+  "site": "plant-demo",
+  "zone": "bay-3",
+  "target_asset": "FIXTURE-7",
+  "limits": {
+    "max_speed_mps": 1.0,
+    "max_payload_kg": 0,
+    "no_go_zones": [
+      "bay-3/hot-loop"
+    ],
+    "window": {
+      "starts_at": "2026-11-29T14:05:00Z",
+      "ends_at": "2026-11-29T14:50:00Z"
+    }
+  },
+  "evidence_required": [
+    "photo"
+  ],
+  "tier": "T3",
+  "binding": "mission",
+  "issued_at": "2026-11-29T14:00:00Z",
+  "expires_at": "2026-11-29T14:50:00Z",
+  "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0003/revoke",
+  "status": "active",
+  "mission_id": "msn-2026-0003",
+  "mission_digest": "sha256:b7da2d3895e10f03821f28cd571f45479923d96db31d5e8e291a70bcf3d41787",
+  "policy_decision_id": "pd-2026-0003",
+  "policy_decision_digest": "sha256:82598670050b4a722a3cc10b6db5a3c489374d7961c48fb1a2e73e3050958d09",
+  "supervision": {
+    "supervisor": "human:safety-officer"
+  },
+  "signers": [
+    {
+      "identity": "human:site-supervisor",
+      "kid": "supervisor-1",
+      "signed_at": "2026-11-29T14:01:00Z",
+      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..kGbS6dTLmgESH74n4QCLth6uXu9jlMtf5mTyoLLCAI4-0CGSqc-dfVM1ceJMkVAL206or-vQKfH1ATrZ7zPkCA"
+    },
+    {
+      "identity": "human:safety-officer",
+      "kid": "safety-officer-1",
+      "signed_at": "2026-11-29T14:01:00Z",
+      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..hAMwpN1Q_oeSyMOyrTQBDddrfrD5ooZilowe9eknoFd9UbO5K7_KTwNNuK83pt7-f5X-jQF8Q8cEx1oN7FI_Dg"
+    }
+  ]
+}
