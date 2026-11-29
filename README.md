@@ -34,7 +34,7 @@ python3 tools/validate.py    # every example against its JSON Schema
 python3 tools/demo_flow.py   # one skill, two vendors, one mandate, fail-closed tests
 ```
 
-The demo runs the reference flow end to end: policy gate, human-signed mandate, edge verification at each vendor adapter, execution, identical Evidence from a Boston Dynamics style adapter and a Unitree style adapter, plus negative tests (expired mandate, wrong robot, envelope violation, low-confidence perception claim). 9 of 9 checks pass.
+The demo runs the reference flow end to end: policy gate, human-signed mandate, edge verification at each vendor adapter, execution, identical Evidence from a Boston Dynamics style adapter and a Unitree style adapter, plus negative tests: expired, wrong robot, tampered, revoked and replayed mandates, a T3 mandate with one signer, an envelope violation and a low-confidence perception claim. Mandates are signed with Ed25519 and verified at the edge. 14 of 14 checks pass.
 
 ## Specification
 

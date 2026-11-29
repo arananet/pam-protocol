@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.1, 2026-11-29 (draft hardening)
+
+- Reference flow signatures upgraded from HMAC demo to Ed25519
+  (tools/ed25519.py, pure Python, RFC 8032) over canonical JSON.
+- Edge verification now also checks: tier signer counts, revocation
+  status at verification time, and single-use consumption (replay is
+  rejected).
+- Semantic validation added (tools/mandate_checks.py): mandate window
+  order, expiry against window, tier signer minimums, positive speed
+  limit. Wired into tools/validate.py and the reference flow.
+- New negative tests: tampered mandate, revoked mandate, replayed
+  mandate, T3 with a single signer. Reference flow: 14 of 14 checks.
+- SPEC.md section 8: mandate integrity rules made normative.
+
 ## 0.1.0, 2026-11-29
 
 Initial draft.

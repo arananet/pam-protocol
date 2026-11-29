@@ -39,6 +39,18 @@ def main():
         else:
             print(f"OK   {ex_name} against {sch_name}")
     print(f"\n{len(MAP) - failures}/{len(MAP)} examples valid")
+
+    sys.path.insert(0, str(ROOT / "tools"))
+    from mandate_checks import semantic_errors
+    mandate = json.loads((ROOT / "examples" / "mandate-inspect-pump.json").read_text())
+    errs = semantic_errors(mandate)
+    if errs:
+        failures += 1
+        print("FAIL mandate-inspect-pump.json semantic checks")
+        for e in errs:
+            print("   ", e)
+    else:
+        print("OK   mandate-inspect-pump.json semantic checks")
     return 1 if failures else 0
 
 if __name__ == "__main__":

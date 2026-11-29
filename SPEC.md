@@ -196,6 +196,17 @@ and robot identities are distinct and delegable with scoped, expiring
 credentials. Every PolicyDecision and mandate event is appended to a
 tamper-evident audit log.
 
+Mandate integrity rules (normative):
+- Signatures are Ed25519 over the canonical JSON form of the mandate
+  (production profiles pin RFC 8785, JCS). Any change to a signed field
+  invalidates every signature.
+- Verification at the edge checks, in order: semantic validity, every
+  signature and the signer count the tier requires, robot and skill
+  match, expiry, revocation status, and single-use consumption.
+- Revocation is consulted at verification time, not only at issuance.
+- A mandate is consumed on dispatch. Presenting the same mandate again
+  is a replay and is rejected.
+
 ## 9. Publication and governance model
 
 Published as a community JSON standard: a vendor-neutral JSON format,

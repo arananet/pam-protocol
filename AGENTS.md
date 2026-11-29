@@ -42,9 +42,12 @@ policy engine, or treat a model output as authorization.
 - Schemas are the normative source of truth. They live in `schemas/` and
   resolve at https://pam.arananet.net/schemas/v0.1/<object>.schema.json
 - Validate before you send, sign or execute:
-  `python3 tools/validate.py`
+  `python3 tools/validate.py` (schema plus semantic checks;
+  tools/mandate_checks.py is the shared semantic rule set)
+- Mandate signatures are Ed25519 over canonical JSON. Verification
+  checks revocation and single-use consumption, not just the signature.
 - Run the reference flow before changing protocol behavior:
-  `python3 tools/demo_flow.py` must print 9/9 checks passed.
+  `python3 tools/demo_flow.py` must print 14/14 checks passed.
 - Unknown fields and unknown registry values are ignored, never an error
   (must-ignore rule). Extensions use reverse-domain namespaced keys and
   never redefine core fields.

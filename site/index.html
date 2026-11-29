@@ -242,7 +242,7 @@ under the same mandate and audit trail.</p>
 <p>Signed mission requests and signed evidence provenance. Operator, agent
 and robot identities are distinct and delegable with scoped, expiring
 credentials. Every PolicyDecision and mandate event is appended to a
-tamper-evident audit log.</p>
+tamper-evident audit log. Mandate integrity is normative: Ed25519 signatures over canonical JSON, revocation consulted at verification time, and single-use mandates, consumed on dispatch so a replay is rejected.</p>
 <h2>9. Publication and governance model</h2>
 <p>Published as a community JSON standard: a vendor-neutral JSON format,
 developed in public, with JSON Schemas as the canonical source of truth.
