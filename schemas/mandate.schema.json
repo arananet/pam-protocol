@@ -141,15 +141,22 @@
     "supervision": {
       "type": "object",
       "required": [
-        "supervisor"
+        "supervisor",
+        "heartbeat_max_age_s"
       ],
       "properties": {
         "supervisor": {
           "$ref": "#/$defs/identity"
+        },
+        "heartbeat_max_age_s": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60,
+          "description": "Longest age of the latest supervision heartbeat before the edge pauses."
         }
       },
       "additionalProperties": true,
-      "description": "The human who actively supervises a T3 mission."
+      "description": "The human who actively supervises a T3 mission, and how often they must show they are present."
     },
     "issued_at": {
       "$ref": "#/$defs/timestamp"

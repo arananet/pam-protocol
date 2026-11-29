@@ -323,6 +323,41 @@ paths:
                   $ref: https://pam.arananet.net/schemas/v0.2/evidence.schema.json
         default:
           $ref: "#/components/responses/Problem"
+  /missions/{mission_id}/heartbeats:
+    post:
+      tags: [Mandates]
+      operationId: submitHeartbeat
+      summary: The supervisor of a T3 mission shows they are present.
+      description: The body is a signed Supervision Heartbeat. The caller must be the supervisor named in the mandate. A heartbeat is not a command.
+      parameters:
+        - $ref: "#/components/parameters/mission_id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: https://pam.arananet.net/schemas/v0.2/supervision-heartbeat.schema.json
+      responses:
+        "201":
+          description: Recorded.
+        default:
+          $ref: "#/components/responses/Problem"
+  /missions/{mission_id}/heartbeats/latest:
+    get:
+      tags: [Adapters]
+      operationId: getLatestHeartbeat
+      summary: The most recent heartbeat, for the edge to verify.
+      parameters:
+        - $ref: "#/components/parameters/mission_id"
+      responses:
+        "200":
+          description: The latest heartbeat.
+          content:
+            application/json:
+              schema:
+                $ref: https://pam.arananet.net/schemas/v0.2/supervision-heartbeat.schema.json
+        default:
+          $ref: "#/components/responses/Problem"
   /mandates:
     post:
       tags: [Mandates]

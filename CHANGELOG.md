@@ -48,14 +48,24 @@ Specification
   threshold, a claim below threshold needs a human review record to be
   accepted.
 - Audit log: hash-chained, signed Audit Events.
+- T3 active supervision is now enforceable: signed Supervision
+  Heartbeats, a maximum age of 1 to 60 seconds set in the mandate, and
+  the code supervision_lost before and during movement.
+- Adapter rules: no stop, no start; vendor unreachable before dispatch
+  consumes nothing; contact lost after dispatch ends in needs_recovery.
+- Section 2 re-checked on 2026-11-29. Corrected: Boston Dynamics has
+  announced an MCP layer with Spot 5.2 (none found to install); VDA
+  5050 3.0 is not limited to wheeled AMRs. Each claim now says whether
+  it was re-checked.
 - REST binding defined (bindings/rest/openapi.yaml, OpenAPI 3.1). MCP
   binding rules: no tool signs, approves, revokes or overrides policy.
 
 Schemas
-- New: revocation-list, audit-event.
+- New: revocation-list, audit-event, supervision-heartbeat.
 - New required members. mandate: pam_version, skill_digest, binding,
   issued_at (and the mission and policy decision bindings when binding
-  is mission; supervision and two signers for T3); status is optional.
+  is mission; supervision with heartbeat_max_age_s and two signers for
+  T3); status is optional.
   mission: pam_version, request_signature. policy-decision:
   pam_version, mission_digest, robot_id, skill_digest, policy,
   signature. evidence: pam_version, signature, claims.threshold,
@@ -68,20 +78,29 @@ Schemas
 
 Code
 - tools/pam.py: reference library for sections 8 to 12.
-- conformance/: 69 language-neutral vectors (canonical form, edge
-  verification, audit chain) and a second verifier in Node.js with no
-  shared code. Both implementations report identical failure codes on
-  every vector.
+- conformance/: 99 language-neutral vectors (canonical form, edge
+  verification, continuous enforcement, audit chain) and a second
+  verifier in Node.js with no shared code. Both implementations report
+  identical failure codes on every vector.
+- reference/server.py: a server for the REST binding, all 23
+  operations. reference/test_rest.py plays every role over HTTP and
+  checks that the server and the OpenAPI document describe the same
+  API: 57 of 57 checks.
+- adapters/orbit/: an adapter for Boston Dynamics Orbit that sends
+  real requests through the vendor's client library (bosdyn-orbit
+  5.2.0). Tested against a local stand-in for Orbit: 19 of 19 checks.
+  Not tested against a real Orbit instance or a robot.
 - tools/validate.py verifies every signature and digest binding of the
-  worked example, not only shapes. tools/demo_flow.py: 30 of 30 checks.
+  worked example, not only shapes. tools/demo_flow.py: 31 of 31 checks.
 - tools/make_fixtures.py generates examples and vectors reproducibly;
   tools/build_site.py builds site/index.html from SPEC.md.
 - CI workflow runs all of the above.
-- SECURITY.md added.
+- SECURITY.md and LICENSE-SPEC.md added.
 
-Not done, stated in SPEC.md section 19: no real vendor adapter, no
-independent third-party implementation, no liveness signal for T3
-supervision, no spatial model, no confidentiality profile.
+Not done, stated in SPEC.md section 19: no field test against a real
+Orbit or robot, no speed or zone enforcement in the Orbit adapter, no
+independent third-party implementation, no spatial model, no
+confidentiality profile.
 
 ## 0.1.1, 2026-11-29 (draft hardening)
 

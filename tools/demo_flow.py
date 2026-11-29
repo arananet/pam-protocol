@@ -42,7 +42,10 @@ class Adapter:
             self.consumed.append(mandate["id"])
         self.vendor_call(mission)
         for sample in telemetry:
-            violations = pam.envelope_violations(mandate, sample, sample.get("revocations"))
+            violations = pam.envelope_violations(mandate, sample, {
+                "operator_profile": w.operator_profile(),
+                "revocation_list": sample.get("revocations"),
+                "supervision_heartbeat": sample.get("heartbeat")})
             if violations:
                 return {"moved": True, "paused": True, "violations": violations}
         return {"moved": True, "paused": False, "evidence": self.capture(mission, mandate)}
@@ -139,8 +142,15 @@ def main():
     check("T3 with one signer: rejected", rejected(spot.dispatch(t3("msn-demo-t3a", BOTH[:1])), "signer_count"))
     check("T3 signed twice by the same human: rejected (accepted by the 0.1.1 verifier)",
           rejected(spot.dispatch(t3("msn-demo-t3b", (BOTH[0], BOTH[0]))), "signer_count"))
-    check("T3 with two distinct humans and a named supervisor: accepted",
-          spot.dispatch(t3("msn-demo-t3c", BOTH))["moved"])
+    b3 = t3("msn-demo-t3c", BOTH)
+    check("T3 with two humans but no sign of life from the supervisor: rejected",
+          rejected(spot.dispatch(b3), "supervision_lost"))
+    md3 = b3["mandate"]
+    out = spot.dispatch(b3, supervision_heartbeat=w.heartbeat(md3), telemetry=[
+        {"at": w.at(seconds=10), "speed_mps": 0.3, "heartbeat": w.heartbeat(md3, seconds=5)},
+        {"at": w.at(seconds=40), "speed_mps": 0.3, "heartbeat": w.heartbeat(md3, seconds=5)}])
+    check("T3 with two distinct humans and a live supervisor: accepted, then paused when heartbeats stop",
+          out["moved"] and out.get("violations") == ["supervision_lost"])
     m = w.mission(mid="msn-demo-self"); pd = w.decide(m)
     check("agent signs its own mandate: rejected",
           rejected(spot.dispatch({"mission": m, "policy_decision": pd,

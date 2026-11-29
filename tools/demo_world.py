@@ -29,9 +29,9 @@ KEYS = {
     "op-root-2026": ("operator:" + OPERATOR, ["profile_signing", "revocation_signing"], {}),
     "agent-planner-1": ("agent:planner-1", ["mission_request_signing"], {}),
     "policy-engine-1": ("service:policy-engine", ["policy_decision_signing"], {}),
-    "supervisor-1": ("human:site-supervisor", ["mandate_signing", "mission_request_signing"],
+    "supervisor-1": ("human:site-supervisor", ["mandate_signing", "mission_request_signing", "supervision"],
                      {"max_tier": "T3", "sites": ["plant-demo"]}),
-    "safety-officer-1": ("human:safety-officer", ["mandate_signing"], {"max_tier": "T3"}),
+    "safety-officer-1": ("human:safety-officer", ["mandate_signing", "supervision"], {"max_tier": "T3"}),
     "shift-lead-1": ("human:shift-lead", ["mandate_signing"], {"max_tier": "T2"}),
     "contractor-2025": ("human:contractor", ["mandate_signing"], {"max_tier": "T2"}),
     "adapter-orbit-1": ("adapter:adapter-orbit-demo", ["evidence_signing"], {}),
@@ -46,7 +46,7 @@ def sign(kind, doc, kid, signed_at=None, identity=None):
 def trust_anchor():
     return {"kid": "op-root-2026", "public_key_jwk": pam.jwk(seed("op-root-2026"))}
 
-def operator_profile():
+def operator_profile(issued="2026-11-28T00:00:00Z", expires="2026-12-28T00:00:00Z"):
     keys = []
     for kid, (identity, purposes, extra) in KEYS.items():
         key = {"kid": kid, "alg": "EdDSA", "identity": identity, "purposes": purposes,
@@ -57,7 +57,7 @@ def operator_profile():
             key.update(not_before="2025-01-01T00:00:00Z", not_after="2026-01-01T00:00:00Z")
         keys.append(key)
     p = {"operator_id": OPERATOR, "pam_version": V, "supported_versions": [V], "sequence": 7,
-         "issued_at": "2026-11-28T00:00:00Z", "expires_at": "2026-12-28T00:00:00Z",
+         "issued_at": issued, "expires_at": expires,
          "services": [{"name": n, "endpoint": f"https://pam.arananet.net/demo/v0.2/{p_}"}
                       for n, p_ in [("Fleet", "robots"), ("Mission", "missions"),
                                     ("Evidence", "evidence"), ("Audit", "audit/events")]],
@@ -69,7 +69,7 @@ def operator_profile():
          "signing_keys": keys,
          "revocation": {"list_endpoint": "https://pam.arananet.net/demo/v0.2/revocations",
                         "max_age_s": 900}}
-    p["signature"] = sign("operator-profile", p, "op-root-2026", "2026-11-28T00:00:00Z")
+    p["signature"] = sign("operator-profile", p, "op-root-2026", issued)
     return p
 
 def revocation_list(sequence=41, mandates=(), keys=(), issued=None, next_update=None):
@@ -205,12 +205,21 @@ def mandate(m, pd, tier=None, signers=("human:site-supervisor",), binding="missi
     else:
         del md["target_asset"]
     if tier == "T3":
-        md["supervision"] = {"supervisor": "human:safety-officer"}
+        md["supervision"] = {"supervisor": "human:safety-officer", "heartbeat_max_age_s": 15}
     md.update(over)
     if mutate:
         mutate(md)
     md["signers"] = [sign("mandate", md, KID_OF[s], at(minutes=-9)) for s in signers]
     return md
+
+def heartbeat(md, seconds=-5, supervisor=None, kid=None, **over):
+    """A sign of life from the supervisor of a T3 mandate."""
+    supervisor = supervisor or md["supervision"]["supervisor"]
+    hb = {"pam_version": V, "mandate_id": md["id"], "mission_id": md.get("mission_id"),
+          "supervisor": supervisor, "at": at(seconds=seconds)}
+    hb.update(over)
+    hb["signature"] = sign("supervision-heartbeat", hb, kid or KID_OF[supervisor], hb["at"], supervisor)
+    return hb
 
 def bundle(tier_signers=None, **kw):
     """A complete, valid dispatch bundle: request, decision, mandate."""

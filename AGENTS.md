@@ -37,7 +37,8 @@ policy_decision_signing purpose.
 - T1 low risk, deterministic: standing mandate, signed once by a human
   policy owner.
 - T2 medium: one human signature, bound to one mission, single use.
-- T3 high: two distinct humans, at most one hour, a named supervisor.
+- T3 high: two distinct humans, at most one hour, and a named supervisor
+  who sends signed heartbeats. An agent never sends a heartbeat.
 - Prohibited: an agent never initiates these actions.
 
 Policy may raise a tier above the floor of SPEC.md section 6.2, never
@@ -59,10 +60,14 @@ lower it. The edge enforces the floor on its own.
 - Edge verification is the algorithm of SPEC.md section 9, all nine
   steps: trust material, versions, the signed request, the signed
   PolicyDecision, the pinned Skill Release and tier floor, the mandate
-  and its bindings, the signers, time, revocation and single use. Never
-  move on a partial check, and never trust the mandate `status` member.
+  and its bindings, the signers, time and T3 supervision, revocation and
+  single use. Never move on a partial check, and never trust the mandate
+  `status` member.
+- A change to the REST binding changes `bindings/rest/openapi.yaml` and
+  `reference/server.py` together: `python3 reference/test_rest.py`
+  fails when they differ.
 - Run the reference flow before changing protocol behavior:
-  `python3 tools/demo_flow.py` must print 30/30 checks passed.
+  `python3 tools/demo_flow.py` must print 31/31 checks passed.
 - Run the conformance vectors in both implementations. They must agree:
   `python3 tools/conformance.py` and `node conformance/node/verify.mjs`
 - Examples and vectors are generated, never edited by hand:
@@ -120,3 +125,8 @@ new PolicyDecision and a new mandate.
 An adapter declares its level and never exposes vendor low-level
 primitives (joint commands, raw velocity) to agents through PAM. It
 composes them into qualified skills locally.
+
+An adapter that cannot stop its robot must not start it. In adapter code,
+take vendor endpoints and field names only from the vendor's own client
+or documentation, name the version, and mark anything inferred as an
+assumption. Never claim a field test that did not happen.

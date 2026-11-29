@@ -35,20 +35,21 @@
   "policy_decision_id": "pd-2026-0003",
   "policy_decision_digest": "sha256:82598670050b4a722a3cc10b6db5a3c489374d7961c48fb1a2e73e3050958d09",
   "supervision": {
-    "supervisor": "human:safety-officer"
+    "supervisor": "human:safety-officer",
+    "heartbeat_max_age_s": 15
   },
   "signers": [
     {
       "identity": "human:site-supervisor",
       "kid": "supervisor-1",
       "signed_at": "2026-11-29T14:01:00Z",
-      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..kGbS6dTLmgESH74n4QCLth6uXu9jlMtf5mTyoLLCAI4-0CGSqc-dfVM1ceJMkVAL206or-vQKfH1ATrZ7zPkCA"
+      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..owlS-J5JGYHHSCzo4BakqLf2TEPSBmXcca_VKxqtuDCVQ-PXZyaw8qUzwl6a18nIj9TbCQ2u-HDYE-O-R4mWDg"
     },
     {
       "identity": "human:safety-officer",
       "kid": "safety-officer-1",
       "signed_at": "2026-11-29T14:01:00Z",
-      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..hAMwpN1Q_oeSyMOyrTQBDddrfrD5ooZilowe9eknoFd9UbO5K7_KTwNNuK83pt7-f5X-jQF8Q8cEx1oN7FI_Dg"
+      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..zh3NP-dzpUm2sVr92hy9PvOpsfSABwEGgT8Mzk95TiY_Pov1dWQ5P3CZEZf8n3uXq9izoVH4UtbG3eHRKC0XCw"
     }
   ]
 }

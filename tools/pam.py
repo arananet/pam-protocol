@@ -29,6 +29,7 @@ UNSIGNED = {
     "operator-profile": ("signature",),
     "revocation-list": ("signature",),
     "audit-event": ("signature",),
+    "supervision-heartbeat": ("signature",),
 }
 # A mission is mutable state. What the requester signs is the request view.
 MISSION_REQUEST_MEMBERS = ("pam_version", "id", "skill_id", "skill_version", "site",
@@ -347,6 +348,10 @@ def _edge_verify(bundle, ctx):
     if now >= ts(mandate["expires_at"]) or now >= ts(mandate["limits"]["window"]["ends_at"]):
         codes.append("expired")
 
+    # Step 8, T3 only. The named supervisor is present right now.
+    if tier == "T3" and not heartbeat_valid(ctx.get("supervision_heartbeat"), mandate, trust, now):
+        codes.append("supervision_lost")
+
     # Step 9. Revocation and single use.
     if mandate["id"] in trust.revoked_mandates:
         codes.append("revoked")
@@ -356,10 +361,32 @@ def _edge_verify(bundle, ctx):
 
 # ---------------------------------------------------------------- during and after
 
-def envelope_violations(mandate, sample, revocation_list=None):
-    """SPEC.md section 10.1. Any returned code means pause to a safe state."""
+def heartbeat_valid(hb, mandate, trust, now):
+    """SPEC.md section 10.3. A fresh, signed sign of life from the named supervisor."""
+    try:
+        sup = mandate["supervision"]
+        return (hb is not None
+                and hb["mandate_id"] == mandate["id"]
+                and hb["supervisor"] == sup["supervisor"]
+                and hb["signature"]["identity"] == sup["supervisor"]
+                and hb["signature"]["signed_at"] == hb["at"]
+                and not trust.check("supervision-heartbeat", hb, hb["signature"], "supervision", now)
+                and 0 <= now - ts(hb["at"]) <= sup["heartbeat_max_age_s"])
+    except Exception:
+        return False
+
+def envelope_violations(mandate, sample, state=None):
+    """SPEC.md section 10.1. Any returned code means pause to a safe state.
+    state is what the edge holds: the Operator Profile, the latest Revocation List it
+    accepted and, for T3, the latest supervision heartbeat it received."""
+    state = state or {}
+    revocation_list = state.get("revocation_list")
     limits, out = mandate["limits"], []
     now = ts(sample["at"])
+    if mandate["tier"] == "T3" and not heartbeat_valid(
+            state.get("supervision_heartbeat"), mandate,
+            _Trust(state["operator_profile"], revocation_list), now):
+        out.append("supervision_lost")
     if sample.get("speed_mps", 0) > limits["max_speed_mps"]:
         out.append("speed_limit")
     if "max_payload_kg" in limits and sample.get("payload_kg", 0) > limits["max_payload_kg"]:
@@ -377,7 +404,7 @@ def envelope_violations(mandate, sample, revocation_list=None):
             out.append("revocation_unavailable")
         if any(r["mandate_id"] == mandate["id"] for r in revocation_list["revoked_mandates"]):
             out.append("revoked")
-    return out
+    return sorted(out)
 
 def claim_status(confidence, threshold, human_review=None):
     """SPEC.md section 11.2. A model output is a claim, not a fact."""

@@ -25,26 +25,42 @@ safety functions. Those remain local to the robot, its controller and
 independent safety systems. Over this protocol travel intent, state and
 evidence. Never a control loop.
 
-## 2. Landscape basis (verified 2026-11-29)
+## 2. Landscape basis (checked 2026-11-29)
 
-- No vendor-agnostic, MCP-native enterprise control plane with a canonical
-  robot skill model and governance exists as of late 2026.
-- Closest platform, InOrbit (30+ brands, federated 8 vendors in June 2026),
-  exposes no MCP in public docs and has no canonical skill model or agent
-  governance.
-- Boston Dynamics Orbit is REST only. No vendor-official MCP server was
-  found for Boston Dynamics, Unitree, Agility, Figure or AMR OEMs.
-- Standards (VDA 5050 3.0, MassRobotics, ISO 21423:2026, Open-RMF) cover
-  wheeled AMRs only, exclude safety and navigation, and say nothing about
-  legged/humanoid/inspection robots or agent access.
+Re-checked by web search on 2026-11-29. Statements that something does
+not exist mean that none was found, not that none exists. Items marked
+(not re-checked) are carried over from v0.1.
+
+- No vendor-agnostic enterprise control plane with a canonical robot
+  skill model, agent access and a human-signed authorization object was
+  found.
+- Closest platform, InOrbit: more than 30 robot brands in its Connect
+  ecosystem, and a live federated demonstration of eight vendors on one
+  floor at Automate, June 2026. No MCP interface, canonical skill model
+  or agent governance was found in its public material.
+- Boston Dynamics Orbit exposes a REST API; the official bosdyn-orbit
+  client, version 5.2.0, was read for the adapter in this repository.
+  With Spot 5.2 (September 2026) Boston Dynamics announced the
+  foundation for an MCP layer. No installable vendor MCP server was
+  found. The announcement is known here from search coverage only: the
+  original post could not be retrieved.
+- No vendor-official MCP server was found for Unitree, Agility, Figure
+  or AMR OEMs (not re-checked).
+- Standards: VDA 5050 3.0 (released 2026, adds freely navigating
+  robots), ISO 21423:2026 (first edition), MassRobotics and Open-RMF
+  address communication between mobile robots, fleet managers and other
+  systems. VDA 5050 and ISO 21423 state that safety is out of their
+  scope; ISO 21423 also excludes navigation. None defines agent access
+  or an authorization object signed by a human.
 - Robot MCP servers are fragmented community wrappers (17 catalogued on
-  2026-11-25) with no common tool schema.
-- Anthropic's Model Hardware Standard (research preview, August 2026)
-  standardizes per-device drivers for lab and manufacturing instruments:
-  a device layer, not a fleet layer. It has no fleet convergence, no
-  mission lifecycle across vendors and no human-signed authorization
-  object. This protocol sits above device layers; a standardized device
-  driver is one possible adapter endpoint.
+  2026-11-25) with no common tool schema (not re-checked).
+- Anthropic's Model Hardware Standard (gated research preview, opened
+  2026-08-27) standardizes per-device drivers for lab and manufacturing
+  instruments: a device layer, not a fleet layer. It has no fleet
+  convergence, no mission lifecycle across vendors and no human-signed
+  authorization object. This protocol sits above device layers; a
+  standardized device driver is one possible adapter endpoint. Known
+  here from secondary coverage.
 
 ## 3. Conventions
 
@@ -129,8 +145,8 @@ requires requalification.
 ### 4.6 Mission, PolicyDecision, Physical Action Mandate, Evidence
 Sections 5, 6, 7 and 11.
 
-### 4.7 Revocation List and Audit Event
-Sections 8.5 and 12.
+### 4.7 Revocation List, Supervision Heartbeat and Audit Event
+Sections 8.5, 10.3 and 12.
 
 ## 5. Missions
 
@@ -221,7 +237,7 @@ tier, binding, issued_at, expires_at, supervision, signers.
 | T0 | Read-only | No mandate. A signed PolicyDecision is still required | none |
 | T1 | Low risk, deterministic | One human, once: the policy owner signs a standing mandate | standing |
 | T2 | Medium | One human, per mission | mission |
-| T3 | High | Two distinct humans, per mission, named active supervisor, validity of at most 3600 seconds | mission |
+| T3 | High | Two distinct humans, per mission, validity of at most 3600 seconds, and a named supervisor who proves presence at least every 60 seconds (section 10.3) | mission |
 | Prohibited | An agent never initiates these actions | Not applicable | Not applicable |
 
 ### 7.2 Binding
@@ -266,6 +282,7 @@ without its unsigned members:
 | Operator Profile | signature | pam-operator-profile+jws |
 | Revocation List | signature | pam-revocation-list+jws |
 | Audit Event | signature | pam-audit-event+jws |
+| Supervision Heartbeat | signature | pam-supervision-heartbeat+jws |
 
 Extension members (section 16) are part of the signed view, except on a
 Mission, where only the request view is signed.
@@ -305,7 +322,7 @@ sign, and MAY be restricted to a list of sites.
 
 Purposes: profile_signing, revocation_signing, mission_request_signing,
 policy_decision_signing, mandate_signing, evidence_signing,
-audit_signing. A verifier MUST reject a signature made with a key that
+audit_signing, supervision. A verifier MUST reject a signature made with a key that
 does not hold the purpose the signature needs, that is outside its
 validity period at signed_at, or that is revoked.
 
@@ -364,7 +381,8 @@ processing the bundle is a failure (malformed).
    ends here.
 6. Mandate. It is semantically valid (mandate_invalid): window ordered,
    expiry not before the window ends, T3 validity within 3600 seconds
-   and a supervisor named, standing only for T1. Its tier is not below
+   with a supervisor and a heartbeat age of 1 to 60 seconds, standing
+   only for T1. Its tier is not below
    the required tier (tier_insufficient). A mission-bound mandate
    matches mission_id, mission_digest, policy_decision_id and
    policy_decision_digest (binding_mismatch). issuer, robot, skill,
@@ -381,6 +399,8 @@ processing the bundle is a failure (malformed).
 8. Time. issued_at and the window start are not in the future
    (not_yet_valid). now is before expires_at and before the window end
    (expired). There is no tolerance: the edge clock is authoritative.
+   For T3, the edge holds a valid Supervision Heartbeat no older than
+   the mandate allows (supervision_lost, section 10.3).
 9. Revocation and single use. The mandate is not on the revocation list
    (revoked). A mission-bound mandate has not been consumed (replayed).
 
@@ -394,8 +414,8 @@ clock_untrusted, profile_untrusted, revocation_unavailable,
 unsupported_version, malformed, key_unknown, key_revoked,
 key_not_authorized, signature_invalid, self_approval, signer_count,
 binding_mismatch, policy_denied, tier_insufficient, mandate_invalid,
-scope_mismatch, skill_release_mismatch, not_yet_valid, expired, revoked,
-replayed.
+scope_mismatch, skill_release_mismatch, not_yet_valid, expired,
+supervision_lost, revoked, replayed.
 
 ## 10. During and after the mission
 
@@ -410,6 +430,7 @@ these holds, and report the code:
 - revoked: a newer Revocation List revokes the mandate.
 - revocation_unavailable: the list held by the edge passed next_update
   and no newer one arrived.
+- supervision_lost: T3 only, no valid heartbeat within the allowed age.
 
 A pause moves the mission to blocked. Resuming after any of these codes
 requires a human decision. The safe state itself is defined by the
@@ -419,6 +440,24 @@ robot and its independent safety systems, outside this protocol.
 A mission MUST NOT move to completed unless evidence of every kind in
 the mandate evidence_required list is recorded. Otherwise it closes as
 failed or needs_recovery.
+
+### 10.3 Active supervision (T3)
+A T3 mandate names a supervisor and heartbeat_max_age_s, between 1 and
+60. While the mission may move, the supervisor sends Supervision
+Heartbeats: mandate_id, supervisor, at, signed with a key that holds the
+supervision purpose.
+
+A heartbeat is valid when its signature verifies, its supervisor is the
+one named in the mandate, its mandate_id is this mandate, its signed_at
+equals at, and at is not in the future. The edge MUST hold a valid
+heartbeat no older than heartbeat_max_age_s before it starts movement
+and at every moment while it moves. Otherwise: supervision_lost, and a
+pause to a safe state.
+
+A heartbeat is evidence that a human is present. It is not a command
+and carries nothing the robot acts on, so it does not bring a control
+loop into the protocol. The supervisor MAY be one of the signers. It
+MUST NOT be the authorized agent.
 
 ## 11. Evidence and models
 
@@ -494,9 +533,23 @@ declares which conformance level it meets.
 
 An adapter at L1 or above MUST implement sections 8 to 12 and MUST pass
 every vector in conformance/vectors/ (canonical form, edge verification,
-audit chain). The vectors are language-neutral JSON. Two verifiers in
-this repository pass them: tools/pam.py (Python) and
-conformance/node/verify.mjs (Node.js), with no shared code.
+continuous enforcement, audit chain). The vectors are language-neutral
+JSON. Two verifiers in this repository pass them: tools/pam.py (Python)
+and conformance/node/verify.mjs (Node.js), with no shared code.
+
+An adapter that cannot bring its robot to a safe state MUST NOT start
+it. If the vendor interface offers no stop, the adapter obtains one
+below it (for example at the robot SDK) or stays at L0.
+
+If the vendor system cannot be reached before dispatch, nothing is
+consumed and the mission stays approved. If contact is lost after the
+dispatch request was sent, the outcome is unknown and the mission ends
+in needs_recovery.
+
+In this repository: adapters/orbit/ drives Boston Dynamics Orbit
+through the vendor's own client library and is tested against a local
+stand-in for Orbit, not a real instance. reference/server.py implements
+the REST binding of section 14.1.
 
 An adapter MUST NOT expose vendor low-level primitives (joint commands,
 raw velocity) to agents through this protocol. It composes them into
@@ -532,15 +585,21 @@ Defined in bindings/rest/openapi.yaml (OpenAPI 3.1). Summary:
 - Mandates: submit a mandate that was signed on the device of the
   human, read, revoke.
 - Adapters: report state transitions with verification codes, submit
-  signed evidence.
+  signed evidence, read the latest supervision heartbeat.
+- Supervision: the named supervisor of a T3 mission posts heartbeats.
 - Audit: read events in sequence.
 
 Errors use application/problem+json (RFC 9457) with a code member from
 the registry of section 9 where one applies.
 
 A service MUST NOT offer an operation that creates a mandate signature
-on behalf of a human, and MUST reject a mandate, a revocation or a
-review submitted with an agent credential.
+on behalf of a human, and MUST reject a mandate, a revocation, a
+heartbeat, a review or the resumption of a blocked mission submitted
+with an agent credential.
+
+reference/server.py implements every operation of the document, and
+reference/test_rest.py checks, over HTTP, that the server and the
+document describe the same API.
 
 ### 14.2 MCP (agents)
 An MCP server that exposes this protocol to agents offers tools for
@@ -644,14 +703,22 @@ into the canonical schema, and each consumer integrates once against it.
 
 Stated plainly, so that nobody mistakes this draft for more than it is.
 
-- No real adapter. Both adapters in the reference flow are simulated.
-  Nothing here has driven a vendor API or a robot.
-- One author. The second verifier covers sections 8, 9 and 12 only, and
+- No field test. The Orbit adapter sends real requests through the
+  vendor's client library, but only a local stand-in has answered them.
+  Nothing here has driven a real Orbit instance or a robot. The Unitree
+  adapter is still simulated.
+- The Orbit web API, as far as the vendor client shows, offers neither
+  telemetry during a run nor a stop. The Orbit adapter therefore
+  enforces the time, revocation and supervision limits only, delegates
+  the stop to the integrator, and is below L1 until speed and zone are
+  enforced at the robot.
+- One author. The second verifier covers sections 8, 9, 10 and 12, and
   was written by the same author from the same text. It removes
   ambiguity from the specification; it is not independent adoption.
-- Active supervision of T3 names a supervisor but defines no liveness
-  signal. That needs the streaming telemetry binding, which does not
-  exist yet.
+- The reference server keeps everything in memory and uses a static
+  token table in place of an identity provider.
+- Heartbeats and revocation lists are polled. There is no push or
+  streaming binding yet.
 - Spatial model: zones are opaque strings with a slash hierarchy. No
   coordinate frames, no geometry.
 - Confidentiality: evidence is signed, not encrypted. Access control,

@@ -124,7 +124,7 @@
               "type": "string"
             },
             "minItems": 1,
-            "description": "Registry: profile_signing, revocation_signing, mission_request_signing, policy_decision_signing, mandate_signing, evidence_signing, audit_signing."
+            "description": "Registry: profile_signing, revocation_signing, mission_request_signing, policy_decision_signing, mandate_signing, evidence_signing, audit_signing, supervision."
           },
           "public_key_jwk": {
             "type": "object",

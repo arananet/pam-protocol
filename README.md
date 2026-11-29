@@ -27,6 +27,7 @@ No vendor-agnostic enterprise control plane with a canonical robot skill model a
 | PolicyDecision | The deterministic policy gate record, signed by the policy engine |
 | Physical Action Mandate | The signed authorization object for physical action |
 | Revocation List | Signed, sequence-numbered revocations; bounds how long an edge may act offline |
+| Supervision Heartbeat | Signed proof that the supervisor of a T3 mission is present |
 | Audit Event | One entry of the hash-chained audit log |
 
 ## Quickstart
@@ -35,11 +36,14 @@ No vendor-agnostic enterprise control plane with a canonical robot skill model a
 pip install jsonschema                 # the only dependency, used by the validator
 python3 tools/validate.py              # examples: schemas, signatures, digest bindings
 python3 tools/demo_flow.py             # one skill, two vendors, one chain of authority
-python3 tools/conformance.py           # 69 conformance vectors, Python reference
+python3 tools/conformance.py           # 99 conformance vectors, Python reference
 node conformance/node/verify.mjs       # the same vectors, second implementation
+python3 reference/test_rest.py         # the REST binding end to end over HTTP (needs pyyaml)
+python3 adapters/orbit/test_orbit_adapter.py   # needs bosdyn-orbit and cryptography
+python3 reference/server.py --port 8080        # a server to try the API against
 ```
 
-The reference flow runs end to end: an agent signs a request, the policy engine signs a decision bound to it, a human signs a mandate bound to both, and each vendor adapter verifies the whole chain at the edge before it moves. Then the negative tests: replayed, expired, tampered, revoked and misdirected mandates, a T3 mandate signed twice by the same person, an agent signing its own mandate, a policy engine going below the tier floor, an edge that has been offline too long, envelope violations, a silently swapped model, a low-confidence claim, missing evidence and a tampered audit log. 30 of 30 checks pass.
+The reference flow runs end to end: an agent signs a request, the policy engine signs a decision bound to it, a human signs a mandate bound to both, and each vendor adapter verifies the whole chain at the edge before it moves. Then the negative tests: replayed, expired, tampered, revoked and misdirected mandates, a T3 mandate signed twice by the same person, an agent signing its own mandate, a policy engine going below the tier floor, an edge that has been offline too long, envelope violations, a T3 supervisor who stops responding, a silently swapped model, a low-confidence claim, missing evidence and a tampered audit log. 31 of 31 checks pass.
 
 ## How authority is enforced
 
@@ -54,7 +58,16 @@ Signatures are standard detached JWS with EdDSA over RFC 8785 canonical JSON, so
 
 ## Status
 
-Draft v0.2, one author. The two adapters are simulated: nothing here has driven a vendor API or a robot. The second verifier covers the authorization decision (canonical form, signatures, edge verification, audit chain), not an adapter. SPEC.md section 19 lists every known limitation.
+Draft v0.2, one author.
+
+| Piece | State |
+| --- | --- |
+| Authorization decision | Two implementations, Python and Node.js, agree on 99 vectors |
+| REST binding | Reference server implements all 23 operations; tested over HTTP against the OpenAPI document |
+| Boston Dynamics Orbit adapter | Real requests through the vendor's own client; answered by a local stand-in, never by a real Orbit or a robot |
+| Unitree adapter | Simulated |
+
+The Orbit adapter needs a field test that only someone with an Orbit instance can run. See [adapters/orbit/README.md](adapters/orbit/README.md). SPEC.md section 19 lists every known limitation.
 
 ## Specification
 
@@ -79,13 +92,15 @@ This project follows OpenSpec: specs are written before implementation changes. 
 - [examples/](examples/): valid, signed example documents for every core object
 - [bindings/rest/openapi.yaml](bindings/rest/openapi.yaml): the REST binding, OpenAPI 3.1
 - [conformance/](conformance/): language-neutral test vectors and the second verifier
+- [reference/](reference/): reference server for the REST binding and its end-to-end test
+- [adapters/orbit/](adapters/orbit/): Boston Dynamics Orbit adapter
 - [tools/](tools/): reference library, validator, reference flow, fixture and site builders
 - [SECURITY.md](SECURITY.md): how to report a vulnerability
 - [CHANGELOG.md](CHANGELOG.md): release history
 
 ## License
 
-Reference code is licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE). The specification text is published under CC BY 4.0.
+Reference code is licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE). The specification text is published under CC BY 4.0. See [LICENSE-SPEC.md](LICENSE-SPEC.md).
 
 Copyright Eduardo Arana
 

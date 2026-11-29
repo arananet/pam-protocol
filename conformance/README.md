@@ -8,6 +8,7 @@ level L1 or above passes all of them (SPEC.md section 13).
 | --- | --- | --- |
 | vectors/jcs.json | Canonical form and digests | 8.1, 8.3 |
 | vectors/edge-verification.json | The decision to move or not, with failure codes | 8, 9 |
+| vectors/envelope.json | Continuous enforcement and T3 supervision heartbeats | 10.1, 10.3 |
 | vectors/audit-chain.json | Audit log chain verification | 12 |
 
 ## Running
@@ -37,6 +38,10 @@ For each case:
      may report additional codes, or stop at the first failure, as long
      as that one is among them.
 
+envelope.json: merge case.state over the top-level state, evaluate
+case.sample against case.mandate, and compare the sorted list of codes
+with expect.violations, exactly.
+
 jcs.json: canonicalize input, compare the text with canonical and its
 sha256 with the digest. audit-chain.json: report the positions that
 break the chain and compare with expect.broken.
@@ -51,6 +56,6 @@ real Ed25519.
 They test verification, not a robot. Passing them shows that an
 implementation makes the same authorization decisions as the
 specification. It says nothing about how an adapter drives its vendor
-stack, which is still untested here: see SPEC.md section 19.
+stack: see adapters/orbit/ and SPEC.md section 19.
 
 The keys are public test keys. Never reuse them.

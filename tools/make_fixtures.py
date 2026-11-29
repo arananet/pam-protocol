@@ -85,6 +85,7 @@ def examples():
     # A T3 mandate: two distinct humans, a named supervisor, validity under one hour.
     b3 = w.bundle(mid="msn-2026-0003", skill="transfer_component", asset="FIXTURE-7")
     write(ex / "mandate-transfer-component-t3.json", b3["mandate"])
+    write(ex / "supervision-heartbeat.json", w.heartbeat(b3["mandate"]))
 
     # A perception claim below its threshold: recorded, unverified, raw photo kept.
     g = w.bundle(mid="msn-2026-0002", skill="read_gauge", asset="GAUGE-12")
@@ -139,8 +140,10 @@ def edge_vectors():
     # ---- accepted
     case("EV-001", "T2 mandate, one human signer, Boston Dynamics style adapter", w.bundle())
     case("EV-002", "T2 mandate, same skill, Unitree style adapter", w.bundle(robot="go2-01"), robot_id="go2-01")
-    case("EV-003", "T3 mandate, two distinct human signers, named supervisor",
-         w.bundle(skill="transfer_component", asset="FIXTURE-7"))
+    t3 = w.bundle(skill="transfer_component", asset="FIXTURE-7")
+    hb = w.heartbeat(t3["mandate"])
+    case("EV-003", "T3 mandate, two distinct human signers, supervisor heartbeat 5 seconds old", t3,
+         supervision_heartbeat=hb)
     case("EV-004", "T1 standing mandate for a low risk deterministic skill", w.bundle(skill="return_to_dock"))
     case("EV-005", "T0 read-only skill: signed policy decision, no mandate", w.bundle(skill="report_status"))
     case("EV-006", "perception skill with a pinned Model Manifest, T2", w.bundle(skill="read_gauge", asset="GAUGE-12"))
@@ -266,6 +269,24 @@ def edge_vectors():
     case("EV-158", "mission already dispatched once, standing mandate", b, "replayed",
          dispatched_missions=[b["mission"]["id"]])
 
+    # ---- T3 supervision
+    md3 = t3["mandate"]
+    case("EV-170", "T3 with no supervision heartbeat", t3, "supervision_lost")
+    case("EV-171", "T3 heartbeat older than the mandate allows", t3, "supervision_lost",
+         supervision_heartbeat=w.heartbeat(md3, seconds=-16))
+    case("EV-172", "T3 heartbeat signed by a human who is not the named supervisor", t3, "supervision_lost",
+         supervision_heartbeat=w.heartbeat(md3, supervisor="human:site-supervisor"))
+    case("EV-173", "T3 heartbeat issued for another mandate", t3, "supervision_lost",
+         supervision_heartbeat=w.heartbeat(md3, mandate_id="mdt-2026-9999"))
+    case("EV-174", "T3 heartbeat claims the supervisor but is signed with another key", t3, "supervision_lost",
+         supervision_heartbeat=w.heartbeat(md3, kid="supervisor-1"))
+    case("EV-175", "T3 heartbeat dated in the future", t3, "supervision_lost",
+         supervision_heartbeat=w.heartbeat(md3, seconds=20))
+    case("EV-176", "T3 mandate that allows a heartbeat age above 60 seconds",
+         custom(skill="transfer_component", signers=both,
+                mutate=lambda md: md["supervision"].update(heartbeat_max_age_s=600)),
+         "mandate_invalid")
+
     # ---- environment
     case("EV-160", "edge clock is not synchronized", w.bundle(), "clock_untrusted", clock_trusted=False)
     forged = copy.deepcopy(w.operator_profile())
@@ -287,6 +308,63 @@ def edge_vectors():
                            "expect.allowed true means no failure code. Otherwise the reported "
                            "codes must include expect.code.",
             "context": w.context(), "cases": cases}
+
+def envelope_vectors():
+    t2 = w.bundle()["mandate"]
+    t3 = w.bundle(skill="transfer_component", asset="FIXTURE-7")["mandate"]
+    cases = []
+    def case(cid, title, md, sample, violations, **state):
+        cases.append({"id": cid, "title": title, "mandate": md,
+                      "sample": {"at": w.at(minutes=2), **sample}, "state": state,
+                      "expect": {"violations": sorted(violations)}})
+    ok = {"speed_mps": 0.6, "payload_kg": 0, "zone": "bay-3"}
+    case("ENV-001", "inside every limit", t2, ok, [])
+    case("ENV-002", "speed exactly at the limit is allowed", t2, {**ok, "speed_mps": 1.0}, [])
+    case("ENV-003", "speed above the limit", t2, {**ok, "speed_mps": 1.4}, ["speed_limit"])
+    case("ENV-004", "payload above the limit", t2, {**ok, "payload_kg": 2.5}, ["payload_limit"])
+    case("ENV-005", "inside a sub-zone of the mandate zone", t2, {**ok, "zone": "bay-3/aisle-2"}, [])
+    case("ENV-006", "inside a no-go zone", t2, {**ok, "zone": "bay-3/hot-loop"}, ["no_go_zone"])
+    case("ENV-007", "inside a sub-zone of a no-go zone", t2, {**ok, "zone": "bay-3/hot-loop/valve-2"}, ["no_go_zone"])
+    case("ENV-008", "outside the mandate zone", t2, {**ok, "zone": "bay-4"}, ["zone_left"])
+    case("ENV-009", "a zone that only shares a name prefix is outside", t2, {**ok, "zone": "bay-30"}, ["zone_left"])
+    case("ENV-014", "a zone that only shares a name prefix with a no-go zone is allowed", t2,
+         {**ok, "zone": "bay-3/hot-loop-annex"}, [])
+    case("ENV-010", "mandate window ended during the mission", t2, {**ok, "at": w.at(minutes=40)}, ["expired"],
+         revocation_list=w.revocation_list(issued=w.at(minutes=35), next_update=w.at(minutes=50)))
+    case("ENV-011", "a newer revocation list revokes the mandate", t2, ok, ["revoked"],
+         revocation_list=w.revocation_list(sequence=42, mandates=[t2["id"]]))
+    case("ENV-012", "no newer revocation list arrived before next_update", t2, {**ok, "at": w.at(minutes=10)},
+         ["revocation_unavailable"])
+    case("ENV-013", "two limits broken at once", t2, {**ok, "speed_mps": 2.0, "zone": "bay-4"},
+         ["speed_limit", "zone_left"])
+    fresh = {"at": w.at(seconds=30)}
+    case("ENV-020", "T3 with a heartbeat 10 seconds old", t3, {**ok, **fresh}, [],
+         supervision_heartbeat=w.heartbeat(t3, seconds=20))
+    case("ENV-021", "T3 heartbeat exactly at the allowed age", t3, {**ok, **fresh}, [],
+         supervision_heartbeat=w.heartbeat(t3, seconds=15))
+    case("ENV-022", "T3 heartbeat one second too old: supervisor lost", t3, {**ok, **fresh}, ["supervision_lost"],
+         supervision_heartbeat=w.heartbeat(t3, seconds=14))
+    case("ENV-023", "T3 with no heartbeat at all", t3, {**ok, **fresh}, ["supervision_lost"])
+    case("ENV-024", "T3 heartbeat from a human who is not the named supervisor", t3, {**ok, **fresh},
+         ["supervision_lost"], supervision_heartbeat=w.heartbeat(t3, seconds=20, supervisor="human:site-supervisor"))
+    case("ENV-025", "T3 heartbeat altered after signing", t3, {**ok, **fresh}, ["supervision_lost"],
+         supervision_heartbeat={**w.heartbeat(t3, seconds=-60), "at": w.at(seconds=25)})
+    case("ENV-026", "T2 needs no heartbeat", t2, {**ok, **fresh}, [])
+    late = w.heartbeat(t3, seconds=20)
+    late["signature"] = w.sign("supervision-heartbeat", late, "safety-officer-1", w.at(seconds=-60))
+    case("ENV-027", "T3 heartbeat whose signature time differs from its own time", t3, {**ok, **fresh},
+         ["supervision_lost"], supervision_heartbeat=late)
+    other = w.heartbeat(t3, seconds=20)
+    other["supervisor"] = "human:site-supervisor"
+    other["signature"] = w.sign("supervision-heartbeat", other, "safety-officer-1", other["at"])
+    case("ENV-028", "T3 heartbeat signed by the supervisor but naming another human", t3, {**ok, **fresh},
+         ["supervision_lost"], supervision_heartbeat=other)
+    return {"description": "Continuous enforcement vectors, SPEC.md sections 10.1 and 10.3. Merge "
+                           "case.state over the top-level state: that is what the edge holds. "
+                           "expect.violations is the exact sorted list of codes. Any code means "
+                           "pause to a safe state.",
+            "state": {"operator_profile": w.operator_profile(), "revocation_list": w.revocation_list()},
+            "cases": cases}
 
 def jcs_vectors():
     samples = [
@@ -329,6 +407,7 @@ def main():
     profile, log = examples()
     vec = ROOT / "conformance" / "vectors"
     write(vec / "edge-verification.json", edge_vectors())
+    write(vec / "envelope.json", envelope_vectors())
     write(vec / "jcs.json", jcs_vectors())
     write(vec / "audit-chain.json", audit_vectors(profile, log))
     print("examples/ and conformance/vectors/ regenerated")

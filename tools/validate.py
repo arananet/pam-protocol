@@ -32,6 +32,7 @@ MAP = {
     "policy-decision-inspect-pump.json": "policy-decision",
     "mandate-inspect-pump.json": "mandate",
     "mandate-transfer-component-t3.json": "mandate",
+    "supervision-heartbeat.json": "supervision-heartbeat",
     "evidence-inspect-pump.json": "evidence",
     "evidence-read-gauge.json": "evidence",
     "audit-log-inspect-pump.json": "audit-event",   # an array: every item is validated

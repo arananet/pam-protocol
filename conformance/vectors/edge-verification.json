@@ -116,7 +116,8 @@
           "identity": "human:site-supervisor",
           "purposes": [
             "mandate_signing",
-            "mission_request_signing"
+            "mission_request_signing",
+            "supervision"
           ],
           "public_key_jwk": {
             "kty": "OKP",
@@ -136,7 +137,8 @@
           "alg": "EdDSA",
           "identity": "human:safety-officer",
           "purposes": [
-            "mandate_signing"
+            "mandate_signing",
+            "supervision"
           ],
           "public_key_jwk": {
             "kty": "OKP",
@@ -239,7 +241,7 @@
         "identity": "operator:op-arananet-demo",
         "kid": "op-root-2026",
         "signed_at": "2026-11-28T00:00:00Z",
-        "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNiIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjhUMDA6MDA6MDBaIiwidHlwIjoicGFtLW9wZXJhdG9yLXByb2ZpbGUrandzIn0..AS6knsuXVADk0TfEMk9kQTRM_ny7FWA4-2Q5aWnaN9yi50LXo85ilwO-QOHZg69jnGX_jghJSUOfUwGx-jJsCA"
+        "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNiIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjhUMDA6MDA6MDBaIiwidHlwIjoicGFtLW9wZXJhdG9yLXByb2ZpbGUrandzIn0.._Cj7V4BU5y1DqWsORMi7Lr9rqza62rBaKIPF7j6TyQ6tEayRgss4wJGTJeNWual9-Y03FHp1U2srtpiFIIQgAQ"
       }
     },
     "revocation_list": {
@@ -579,7 +581,7 @@
     },
     {
       "id": "EV-003",
-      "title": "T3 mandate, two distinct human signers, named supervisor",
+      "title": "T3 mandate, two distinct human signers, supervisor heartbeat 5 seconds old",
       "mission": {
         "id": "msn-2026-0001",
         "pam_version": "0.2.0",
@@ -673,24 +675,39 @@
         "policy_decision_id": "pd-2026-0001",
         "policy_decision_digest": "sha256:c6283430a65bec7a2f92c269ad3f0b02be1fec02a5a7174d3ae0f2f7b5fe6f5c",
         "supervision": {
-          "supervisor": "human:safety-officer"
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
         },
         "signers": [
           {
             "identity": "human:site-supervisor",
             "kid": "supervisor-1",
             "signed_at": "2026-11-29T14:01:00Z",
-            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..x7kXaHLuHDu41fmIUh5ZOsgYxuN5zG40Nt9wGHG6RkdBJtS8HVecZyuoJCMwQfEQw3WhXyb1qbQDyMJbyAoGCw"
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..5kHmUqyoSdIUCzRUCgDZpCKw5SmUuBQ4j0D_L-GgZtTYvPG273Q2hJam3b_mjdekPyq05OAylTA8ZG5nKROGCA"
           },
           {
             "identity": "human:safety-officer",
             "kid": "safety-officer-1",
             "signed_at": "2026-11-29T14:01:00Z",
-            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..6buA7V6vFJsUWeITruHjHnCZxT8EmIrbZ7JIAVb4ToE1wsPNTHmj93ZF6JgVwZzuRQNtWFdazoxJfVvq2mH6Cw"
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..Nlnl9556ZzL1xVyVVCDVNO2o-ysB_eulCnRUNhgf6dkNqo0CiqPF47VLi2O73wnH_bCsxp2ZFqKZ72UCi0YpBQ"
           }
         ]
       },
-      "context": {},
+      "context": {
+        "supervision_heartbeat": {
+          "pam_version": "0.2.0",
+          "mandate_id": "mdt-2026-0001",
+          "mission_id": "msn-2026-0001",
+          "supervisor": "human:safety-officer",
+          "at": "2026-11-29T14:09:55Z",
+          "signature": {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:09:55Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowOTo1NVoiLCJ0eXAiOiJwYW0tc3VwZXJ2aXNpb24taGVhcnRiZWF0K2p3cyJ9..SjV_lRBL-P4mgoi4wX8pX6x25afd5L1p3LYeJ5Wzr6UepUHdOCHuumMOzvXAiRSHRjdk04iCAqxPTzeNtqebCQ"
+          }
+        }
+      },
       "expect": {
         "allowed": true
       }
@@ -1626,20 +1643,21 @@
         "policy_decision_id": "pd-2026-0001",
         "policy_decision_digest": "sha256:bc8701fc835bb67ca87ae61889cd5d18c7be16b9bc1f4746f1fe863414353974",
         "supervision": {
-          "supervisor": "human:safety-officer"
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
         },
         "signers": [
           {
             "identity": "human:site-supervisor",
             "kid": "supervisor-1",
             "signed_at": "2026-11-29T14:01:00Z",
-            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..bs5Pww4gEuBv-pn4yKldQyk4P2rU3ldlZaX23J0Sgg7o5ADKt0KQKJzkxQWkPXnNWSiUTHifc5wIf_WOW7LIBw"
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ.._RhwQMnhRH-GLItywd_-5ETMrZPLBbm4YkrRMVdL0ryI0hSDG9u3sW1Q274HkhTIZ2BZ0xxEfWq8ahztwtgcDg"
           },
           {
             "identity": "human:safety-officer",
             "kid": "supervisor-1",
             "signed_at": "2026-11-29T14:01:00Z",
-            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..bs5Pww4gEuBv-pn4yKldQyk4P2rU3ldlZaX23J0Sgg7o5ADKt0KQKJzkxQWkPXnNWSiUTHifc5wIf_WOW7LIBw"
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ.._RhwQMnhRH-GLItywd_-5ETMrZPLBbm4YkrRMVdL0ryI0hSDG9u3sW1Q274HkhTIZ2BZ0xxEfWq8ahztwtgcDg"
           }
         ]
       },
@@ -1745,20 +1763,21 @@
         "policy_decision_id": "pd-2026-0001",
         "policy_decision_digest": "sha256:bc8701fc835bb67ca87ae61889cd5d18c7be16b9bc1f4746f1fe863414353974",
         "supervision": {
-          "supervisor": "human:safety-officer"
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
         },
         "signers": [
           {
             "identity": "human:site-supervisor",
             "kid": "supervisor-1",
             "signed_at": "2026-11-29T14:01:00Z",
-            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..bs5Pww4gEuBv-pn4yKldQyk4P2rU3ldlZaX23J0Sgg7o5ADKt0KQKJzkxQWkPXnNWSiUTHifc5wIf_WOW7LIBw"
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ.._RhwQMnhRH-GLItywd_-5ETMrZPLBbm4YkrRMVdL0ryI0hSDG9u3sW1Q274HkhTIZ2BZ0xxEfWq8ahztwtgcDg"
           },
           {
             "identity": "human:safety-officer",
             "kid": "supervisor-1",
             "signed_at": "2026-11-29T14:01:00Z",
-            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzdXBlcnZpc29yLTEiLCJzaWduZWRfYXQiOiIyMDI2LTExLTI5VDE0OjAxOjAwWiIsInR5cCI6InBhbS1tYW5kYXRlK2p3cyJ9..s83dFSNmfZmRLG3_KovX6hRBRGQQ_-r1NOuA7qDxav9B7ZmFGfkAB_2e8lRnYdGluzqGCWs3jW637o3tN9S6Bg"
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzdXBlcnZpc29yLTEiLCJzaWduZWRfYXQiOiIyMDI2LTExLTI5VDE0OjAxOjAwWiIsInR5cCI6InBhbS1tYW5kYXRlK2p3cyJ9..zRqvtoO84pMrBmE5jzOj30ameSAjMsU2IHJXQTi2PgEzx8xURWNtocXQrW0CLXfiW-xiM2XZ7DV9R-gfw5-0DQ"
           }
         ]
       },
@@ -2075,14 +2094,15 @@
         "policy_decision_id": "pd-2026-0001",
         "policy_decision_digest": "sha256:bc8701fc835bb67ca87ae61889cd5d18c7be16b9bc1f4746f1fe863414353974",
         "supervision": {
-          "supervisor": "human:safety-officer"
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
         },
         "signers": [
           {
             "identity": "human:site-supervisor",
             "kid": "supervisor-1",
             "signed_at": "2026-11-29T14:01:00Z",
-            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..bs5Pww4gEuBv-pn4yKldQyk4P2rU3ldlZaX23J0Sgg7o5ADKt0KQKJzkxQWkPXnNWSiUTHifc5wIf_WOW7LIBw"
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ.._RhwQMnhRH-GLItywd_-5ETMrZPLBbm4YkrRMVdL0ryI0hSDG9u3sW1Q274HkhTIZ2BZ0xxEfWq8ahztwtgcDg"
           }
         ]
       },
@@ -2188,20 +2208,21 @@
         "policy_decision_id": "pd-2026-0001",
         "policy_decision_digest": "sha256:bc8701fc835bb67ca87ae61889cd5d18c7be16b9bc1f4746f1fe863414353974",
         "supervision": {
-          "supervisor": "human:safety-officer"
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
         },
         "signers": [
           {
             "identity": "human:site-supervisor",
             "kid": "supervisor-1",
             "signed_at": "2026-11-29T14:01:00Z",
-            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..bs5Pww4gEuBv-pn4yKldQyk4P2rU3ldlZaX23J0Sgg7o5ADKt0KQKJzkxQWkPXnNWSiUTHifc5wIf_WOW7LIBw"
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ.._RhwQMnhRH-GLItywd_-5ETMrZPLBbm4YkrRMVdL0ryI0hSDG9u3sW1Q274HkhTIZ2BZ0xxEfWq8ahztwtgcDg"
           },
           {
             "identity": "human:site-supervisor",
             "kid": "supervisor-1",
             "signed_at": "2026-11-29T14:01:00Z",
-            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..bs5Pww4gEuBv-pn4yKldQyk4P2rU3ldlZaX23J0Sgg7o5ADKt0KQKJzkxQWkPXnNWSiUTHifc5wIf_WOW7LIBw"
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ.._RhwQMnhRH-GLItywd_-5ETMrZPLBbm4YkrRMVdL0ryI0hSDG9u3sW1Q274HkhTIZ2BZ0xxEfWq8ahztwtgcDg"
           }
         ]
       },
@@ -2751,20 +2772,21 @@
         "policy_decision_id": "pd-2026-0001",
         "policy_decision_digest": "sha256:bc8701fc835bb67ca87ae61889cd5d18c7be16b9bc1f4746f1fe863414353974",
         "supervision": {
-          "supervisor": "human:safety-officer"
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
         },
         "signers": [
           {
             "identity": "human:site-supervisor",
             "kid": "supervisor-1",
             "signed_at": "2026-11-29T14:01:00Z",
-            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..bs5Pww4gEuBv-pn4yKldQyk4P2rU3ldlZaX23J0Sgg7o5ADKt0KQKJzkxQWkPXnNWSiUTHifc5wIf_WOW7LIBw"
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ.._RhwQMnhRH-GLItywd_-5ETMrZPLBbm4YkrRMVdL0ryI0hSDG9u3sW1Q274HkhTIZ2BZ0xxEfWq8ahztwtgcDg"
           },
           {
             "identity": "human:shift-lead",
             "kid": "shift-lead-1",
             "signed_at": "2026-11-29T14:01:00Z",
-            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2hpZnQtbGVhZCIsImtpZCI6InNoaWZ0LWxlYWQtMSIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTQ6MDE6MDBaIiwidHlwIjoicGFtLW1hbmRhdGUrandzIn0..Cglqe8vsc7Cocmj4fXlmLJkkBuxVLRbu0tD-XGpeySquj2dY3rMq-eIGXXztXl0_-VS6MLudOVHkTl6zebr-AA"
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2hpZnQtbGVhZCIsImtpZCI6InNoaWZ0LWxlYWQtMSIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTQ6MDE6MDBaIiwidHlwIjoicGFtLW1hbmRhdGUrandzIn0..vIsUg5m0vaBW_7v5kkCKcCAY-DJhb_hEEovqayyYpP6ffc_LkX6HnMyfA_QXz4xoe5mFH1IuwfrnqNa03uOFCA"
           }
         ]
       },
@@ -4242,20 +4264,21 @@
         "policy_decision_id": "pd-2026-0001",
         "policy_decision_digest": "sha256:bc8701fc835bb67ca87ae61889cd5d18c7be16b9bc1f4746f1fe863414353974",
         "supervision": {
-          "supervisor": "human:safety-officer"
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
         },
         "signers": [
           {
             "identity": "human:site-supervisor",
             "kid": "supervisor-1",
             "signed_at": "2026-11-29T14:01:00Z",
-            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..Bg5gKJLpQxiIrQE08ywYk00aqP93iuOiyWyI1_dfLBy9AxVfjsZ5CRictY-3g-pOzkXNeXNgyhHW1cXpPWnrCw"
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..PCWuhFxm5M5xfgi-A61L9gmuFFmL4XJKbPzhKXDmELXG-C2S6FuSKOlOsxqEBebp3Eq5XV5jrvsUSdRlx77mDA"
           },
           {
             "identity": "human:safety-officer",
             "kid": "safety-officer-1",
             "signed_at": "2026-11-29T14:01:00Z",
-            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..xw34PH4S82o7iO8g_15GEQOePM8gge1pwHdtv3ZBCa-ItwR3BBx61MVl8TtMoCqlE1QCsK_bG1voD79Hmdy2Cg"
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..6U3fjWwSCmNZ48LxjyYfkFxMJ2Crws0BnGWYK0fob1i6XCB6sFrK9RdmVZWjKu7jeOgmmyDsX-PDy2NyBh42Cw"
           }
         ]
       },
@@ -6464,6 +6487,916 @@
       }
     },
     {
+      "id": "EV-170",
+      "title": "T3 with no supervision heartbeat",
+      "mission": {
+        "id": "msn-2026-0001",
+        "pam_version": "0.2.0",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "robot_id": "spot-01",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "inputs": {
+          "asset_id": "FIXTURE-7"
+        },
+        "state": "approved",
+        "policy_decision_id": null,
+        "mandate_id": null,
+        "requested_by": "agent:planner-1",
+        "created_at": "2026-11-29T13:58:00Z",
+        "closed_at": null,
+        "evidence_refs": [],
+        "request_signature": {
+          "identity": "agent:planner-1",
+          "kid": "agent-planner-1",
+          "signed_at": "2026-11-29T13:58:00Z",
+          "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiYWdlbnQ6cGxhbm5lci0xIiwia2lkIjoiYWdlbnQtcGxhbm5lci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxMzo1ODowMFoiLCJ0eXAiOiJwYW0tbWlzc2lvbi1yZXF1ZXN0K2p3cyJ9..2i2xVjZj9oBc3GF7ksZ7YYtL_5MSyS3FFU53HV-zL11GOPEhaCqYPW1_hT9PTeKG_JRHf5sF8OSsow4-aL-tDQ"
+        }
+      },
+      "policy_decision": {
+        "id": "pd-2026-0001",
+        "pam_version": "0.2.0",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "robot_id": "spot-01",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "risk_class": "high",
+        "mandate_tier_required": "T3",
+        "rules_matched": [
+          "floor: deterministic skill, risk class high"
+        ],
+        "decision": "allow_with_mandate",
+        "reasons": [
+          "Tier T3 is the floor for this skill; site policy adds nothing."
+        ],
+        "policy": {
+          "id": "site-policy-plant-demo",
+          "version": "2026.11.2",
+          "digest": "sha256:3a47d6951366da5ae3477b4be9ec822e878058355779bb5d82244a76440c4037"
+        },
+        "evaluated_at": "2026-11-29T13:59:00Z",
+        "evaluator": "service:policy-engine",
+        "signature": {
+          "identity": "service:policy-engine",
+          "kid": "policy-engine-1",
+          "signed_at": "2026-11-29T13:59:00Z",
+          "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTpwb2xpY3ktZW5naW5lIiwia2lkIjoicG9saWN5LWVuZ2luZS0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxMzo1OTowMFoiLCJ0eXAiOiJwYW0tcG9saWN5LWRlY2lzaW9uK2p3cyJ9..4m2Qc-u7hEUvulGehQ7uvPCzBKgxnYeQjA9pqXg8BbS5KNitYp1FYf6sXmNIdjXRIn5J6qDNzzZ-5e4DKqByBw"
+        }
+      },
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo"
+        ],
+        "tier": "T3",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:c6283430a65bec7a2f92c269ad3f0b02be1fec02a5a7174d3ae0f2f7b5fe6f5c",
+        "supervision": {
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
+        },
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..5kHmUqyoSdIUCzRUCgDZpCKw5SmUuBQ4j0D_L-GgZtTYvPG273Q2hJam3b_mjdekPyq05OAylTA8ZG5nKROGCA"
+          },
+          {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..Nlnl9556ZzL1xVyVVCDVNO2o-ysB_eulCnRUNhgf6dkNqo0CiqPF47VLi2O73wnH_bCsxp2ZFqKZ72UCi0YpBQ"
+          }
+        ]
+      },
+      "context": {},
+      "expect": {
+        "allowed": false,
+        "code": "supervision_lost"
+      }
+    },
+    {
+      "id": "EV-171",
+      "title": "T3 heartbeat older than the mandate allows",
+      "mission": {
+        "id": "msn-2026-0001",
+        "pam_version": "0.2.0",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "robot_id": "spot-01",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "inputs": {
+          "asset_id": "FIXTURE-7"
+        },
+        "state": "approved",
+        "policy_decision_id": null,
+        "mandate_id": null,
+        "requested_by": "agent:planner-1",
+        "created_at": "2026-11-29T13:58:00Z",
+        "closed_at": null,
+        "evidence_refs": [],
+        "request_signature": {
+          "identity": "agent:planner-1",
+          "kid": "agent-planner-1",
+          "signed_at": "2026-11-29T13:58:00Z",
+          "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiYWdlbnQ6cGxhbm5lci0xIiwia2lkIjoiYWdlbnQtcGxhbm5lci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxMzo1ODowMFoiLCJ0eXAiOiJwYW0tbWlzc2lvbi1yZXF1ZXN0K2p3cyJ9..2i2xVjZj9oBc3GF7ksZ7YYtL_5MSyS3FFU53HV-zL11GOPEhaCqYPW1_hT9PTeKG_JRHf5sF8OSsow4-aL-tDQ"
+        }
+      },
+      "policy_decision": {
+        "id": "pd-2026-0001",
+        "pam_version": "0.2.0",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "robot_id": "spot-01",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "risk_class": "high",
+        "mandate_tier_required": "T3",
+        "rules_matched": [
+          "floor: deterministic skill, risk class high"
+        ],
+        "decision": "allow_with_mandate",
+        "reasons": [
+          "Tier T3 is the floor for this skill; site policy adds nothing."
+        ],
+        "policy": {
+          "id": "site-policy-plant-demo",
+          "version": "2026.11.2",
+          "digest": "sha256:3a47d6951366da5ae3477b4be9ec822e878058355779bb5d82244a76440c4037"
+        },
+        "evaluated_at": "2026-11-29T13:59:00Z",
+        "evaluator": "service:policy-engine",
+        "signature": {
+          "identity": "service:policy-engine",
+          "kid": "policy-engine-1",
+          "signed_at": "2026-11-29T13:59:00Z",
+          "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTpwb2xpY3ktZW5naW5lIiwia2lkIjoicG9saWN5LWVuZ2luZS0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxMzo1OTowMFoiLCJ0eXAiOiJwYW0tcG9saWN5LWRlY2lzaW9uK2p3cyJ9..4m2Qc-u7hEUvulGehQ7uvPCzBKgxnYeQjA9pqXg8BbS5KNitYp1FYf6sXmNIdjXRIn5J6qDNzzZ-5e4DKqByBw"
+        }
+      },
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo"
+        ],
+        "tier": "T3",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:c6283430a65bec7a2f92c269ad3f0b02be1fec02a5a7174d3ae0f2f7b5fe6f5c",
+        "supervision": {
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
+        },
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..5kHmUqyoSdIUCzRUCgDZpCKw5SmUuBQ4j0D_L-GgZtTYvPG273Q2hJam3b_mjdekPyq05OAylTA8ZG5nKROGCA"
+          },
+          {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..Nlnl9556ZzL1xVyVVCDVNO2o-ysB_eulCnRUNhgf6dkNqo0CiqPF47VLi2O73wnH_bCsxp2ZFqKZ72UCi0YpBQ"
+          }
+        ]
+      },
+      "context": {
+        "supervision_heartbeat": {
+          "pam_version": "0.2.0",
+          "mandate_id": "mdt-2026-0001",
+          "mission_id": "msn-2026-0001",
+          "supervisor": "human:safety-officer",
+          "at": "2026-11-29T14:09:44Z",
+          "signature": {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:09:44Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowOTo0NFoiLCJ0eXAiOiJwYW0tc3VwZXJ2aXNpb24taGVhcnRiZWF0K2p3cyJ9..b7XRn56BwJB9KpKFv1IC2KgV_qLMpeeKcfekeO-qNAuVBJj6Rwx34GdJq6hlBfwNdi28djFSS6mgf-ARb5OfBg"
+          }
+        }
+      },
+      "expect": {
+        "allowed": false,
+        "code": "supervision_lost"
+      }
+    },
+    {
+      "id": "EV-172",
+      "title": "T3 heartbeat signed by a human who is not the named supervisor",
+      "mission": {
+        "id": "msn-2026-0001",
+        "pam_version": "0.2.0",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "robot_id": "spot-01",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "inputs": {
+          "asset_id": "FIXTURE-7"
+        },
+        "state": "approved",
+        "policy_decision_id": null,
+        "mandate_id": null,
+        "requested_by": "agent:planner-1",
+        "created_at": "2026-11-29T13:58:00Z",
+        "closed_at": null,
+        "evidence_refs": [],
+        "request_signature": {
+          "identity": "agent:planner-1",
+          "kid": "agent-planner-1",
+          "signed_at": "2026-11-29T13:58:00Z",
+          "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiYWdlbnQ6cGxhbm5lci0xIiwia2lkIjoiYWdlbnQtcGxhbm5lci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxMzo1ODowMFoiLCJ0eXAiOiJwYW0tbWlzc2lvbi1yZXF1ZXN0K2p3cyJ9..2i2xVjZj9oBc3GF7ksZ7YYtL_5MSyS3FFU53HV-zL11GOPEhaCqYPW1_hT9PTeKG_JRHf5sF8OSsow4-aL-tDQ"
+        }
+      },
+      "policy_decision": {
+        "id": "pd-2026-0001",
+        "pam_version": "0.2.0",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "robot_id": "spot-01",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "risk_class": "high",
+        "mandate_tier_required": "T3",
+        "rules_matched": [
+          "floor: deterministic skill, risk class high"
+        ],
+        "decision": "allow_with_mandate",
+        "reasons": [
+          "Tier T3 is the floor for this skill; site policy adds nothing."
+        ],
+        "policy": {
+          "id": "site-policy-plant-demo",
+          "version": "2026.11.2",
+          "digest": "sha256:3a47d6951366da5ae3477b4be9ec822e878058355779bb5d82244a76440c4037"
+        },
+        "evaluated_at": "2026-11-29T13:59:00Z",
+        "evaluator": "service:policy-engine",
+        "signature": {
+          "identity": "service:policy-engine",
+          "kid": "policy-engine-1",
+          "signed_at": "2026-11-29T13:59:00Z",
+          "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTpwb2xpY3ktZW5naW5lIiwia2lkIjoicG9saWN5LWVuZ2luZS0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxMzo1OTowMFoiLCJ0eXAiOiJwYW0tcG9saWN5LWRlY2lzaW9uK2p3cyJ9..4m2Qc-u7hEUvulGehQ7uvPCzBKgxnYeQjA9pqXg8BbS5KNitYp1FYf6sXmNIdjXRIn5J6qDNzzZ-5e4DKqByBw"
+        }
+      },
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo"
+        ],
+        "tier": "T3",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:c6283430a65bec7a2f92c269ad3f0b02be1fec02a5a7174d3ae0f2f7b5fe6f5c",
+        "supervision": {
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
+        },
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..5kHmUqyoSdIUCzRUCgDZpCKw5SmUuBQ4j0D_L-GgZtTYvPG273Q2hJam3b_mjdekPyq05OAylTA8ZG5nKROGCA"
+          },
+          {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..Nlnl9556ZzL1xVyVVCDVNO2o-ysB_eulCnRUNhgf6dkNqo0CiqPF47VLi2O73wnH_bCsxp2ZFqKZ72UCi0YpBQ"
+          }
+        ]
+      },
+      "context": {
+        "supervision_heartbeat": {
+          "pam_version": "0.2.0",
+          "mandate_id": "mdt-2026-0001",
+          "mission_id": "msn-2026-0001",
+          "supervisor": "human:site-supervisor",
+          "at": "2026-11-29T14:09:55Z",
+          "signature": {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:09:55Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowOTo1NVoiLCJ0eXAiOiJwYW0tc3VwZXJ2aXNpb24taGVhcnRiZWF0K2p3cyJ9..CDsiOtj9arehpXCEuQpL2rhY7cl2kLOHLwsG2YM-1m4g2ZSUdWhv86LBCy56G5ig-c4IgyMcEMaiqgpx9HnRDA"
+          }
+        }
+      },
+      "expect": {
+        "allowed": false,
+        "code": "supervision_lost"
+      }
+    },
+    {
+      "id": "EV-173",
+      "title": "T3 heartbeat issued for another mandate",
+      "mission": {
+        "id": "msn-2026-0001",
+        "pam_version": "0.2.0",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "robot_id": "spot-01",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "inputs": {
+          "asset_id": "FIXTURE-7"
+        },
+        "state": "approved",
+        "policy_decision_id": null,
+        "mandate_id": null,
+        "requested_by": "agent:planner-1",
+        "created_at": "2026-11-29T13:58:00Z",
+        "closed_at": null,
+        "evidence_refs": [],
+        "request_signature": {
+          "identity": "agent:planner-1",
+          "kid": "agent-planner-1",
+          "signed_at": "2026-11-29T13:58:00Z",
+          "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiYWdlbnQ6cGxhbm5lci0xIiwia2lkIjoiYWdlbnQtcGxhbm5lci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxMzo1ODowMFoiLCJ0eXAiOiJwYW0tbWlzc2lvbi1yZXF1ZXN0K2p3cyJ9..2i2xVjZj9oBc3GF7ksZ7YYtL_5MSyS3FFU53HV-zL11GOPEhaCqYPW1_hT9PTeKG_JRHf5sF8OSsow4-aL-tDQ"
+        }
+      },
+      "policy_decision": {
+        "id": "pd-2026-0001",
+        "pam_version": "0.2.0",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "robot_id": "spot-01",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "risk_class": "high",
+        "mandate_tier_required": "T3",
+        "rules_matched": [
+          "floor: deterministic skill, risk class high"
+        ],
+        "decision": "allow_with_mandate",
+        "reasons": [
+          "Tier T3 is the floor for this skill; site policy adds nothing."
+        ],
+        "policy": {
+          "id": "site-policy-plant-demo",
+          "version": "2026.11.2",
+          "digest": "sha256:3a47d6951366da5ae3477b4be9ec822e878058355779bb5d82244a76440c4037"
+        },
+        "evaluated_at": "2026-11-29T13:59:00Z",
+        "evaluator": "service:policy-engine",
+        "signature": {
+          "identity": "service:policy-engine",
+          "kid": "policy-engine-1",
+          "signed_at": "2026-11-29T13:59:00Z",
+          "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTpwb2xpY3ktZW5naW5lIiwia2lkIjoicG9saWN5LWVuZ2luZS0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxMzo1OTowMFoiLCJ0eXAiOiJwYW0tcG9saWN5LWRlY2lzaW9uK2p3cyJ9..4m2Qc-u7hEUvulGehQ7uvPCzBKgxnYeQjA9pqXg8BbS5KNitYp1FYf6sXmNIdjXRIn5J6qDNzzZ-5e4DKqByBw"
+        }
+      },
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo"
+        ],
+        "tier": "T3",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:c6283430a65bec7a2f92c269ad3f0b02be1fec02a5a7174d3ae0f2f7b5fe6f5c",
+        "supervision": {
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
+        },
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..5kHmUqyoSdIUCzRUCgDZpCKw5SmUuBQ4j0D_L-GgZtTYvPG273Q2hJam3b_mjdekPyq05OAylTA8ZG5nKROGCA"
+          },
+          {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..Nlnl9556ZzL1xVyVVCDVNO2o-ysB_eulCnRUNhgf6dkNqo0CiqPF47VLi2O73wnH_bCsxp2ZFqKZ72UCi0YpBQ"
+          }
+        ]
+      },
+      "context": {
+        "supervision_heartbeat": {
+          "pam_version": "0.2.0",
+          "mandate_id": "mdt-2026-9999",
+          "mission_id": "msn-2026-0001",
+          "supervisor": "human:safety-officer",
+          "at": "2026-11-29T14:09:55Z",
+          "signature": {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:09:55Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowOTo1NVoiLCJ0eXAiOiJwYW0tc3VwZXJ2aXNpb24taGVhcnRiZWF0K2p3cyJ9..kSyeK5CGpVjrHsfUnOkv5n9YKoil68F2kZSyn0Xf_3TtvfTjUjLZAvSH_Xbi3vrqCbn0OWqFD51fZrRVc_1NDQ"
+          }
+        }
+      },
+      "expect": {
+        "allowed": false,
+        "code": "supervision_lost"
+      }
+    },
+    {
+      "id": "EV-174",
+      "title": "T3 heartbeat claims the supervisor but is signed with another key",
+      "mission": {
+        "id": "msn-2026-0001",
+        "pam_version": "0.2.0",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "robot_id": "spot-01",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "inputs": {
+          "asset_id": "FIXTURE-7"
+        },
+        "state": "approved",
+        "policy_decision_id": null,
+        "mandate_id": null,
+        "requested_by": "agent:planner-1",
+        "created_at": "2026-11-29T13:58:00Z",
+        "closed_at": null,
+        "evidence_refs": [],
+        "request_signature": {
+          "identity": "agent:planner-1",
+          "kid": "agent-planner-1",
+          "signed_at": "2026-11-29T13:58:00Z",
+          "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiYWdlbnQ6cGxhbm5lci0xIiwia2lkIjoiYWdlbnQtcGxhbm5lci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxMzo1ODowMFoiLCJ0eXAiOiJwYW0tbWlzc2lvbi1yZXF1ZXN0K2p3cyJ9..2i2xVjZj9oBc3GF7ksZ7YYtL_5MSyS3FFU53HV-zL11GOPEhaCqYPW1_hT9PTeKG_JRHf5sF8OSsow4-aL-tDQ"
+        }
+      },
+      "policy_decision": {
+        "id": "pd-2026-0001",
+        "pam_version": "0.2.0",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "robot_id": "spot-01",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "risk_class": "high",
+        "mandate_tier_required": "T3",
+        "rules_matched": [
+          "floor: deterministic skill, risk class high"
+        ],
+        "decision": "allow_with_mandate",
+        "reasons": [
+          "Tier T3 is the floor for this skill; site policy adds nothing."
+        ],
+        "policy": {
+          "id": "site-policy-plant-demo",
+          "version": "2026.11.2",
+          "digest": "sha256:3a47d6951366da5ae3477b4be9ec822e878058355779bb5d82244a76440c4037"
+        },
+        "evaluated_at": "2026-11-29T13:59:00Z",
+        "evaluator": "service:policy-engine",
+        "signature": {
+          "identity": "service:policy-engine",
+          "kid": "policy-engine-1",
+          "signed_at": "2026-11-29T13:59:00Z",
+          "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTpwb2xpY3ktZW5naW5lIiwia2lkIjoicG9saWN5LWVuZ2luZS0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxMzo1OTowMFoiLCJ0eXAiOiJwYW0tcG9saWN5LWRlY2lzaW9uK2p3cyJ9..4m2Qc-u7hEUvulGehQ7uvPCzBKgxnYeQjA9pqXg8BbS5KNitYp1FYf6sXmNIdjXRIn5J6qDNzzZ-5e4DKqByBw"
+        }
+      },
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo"
+        ],
+        "tier": "T3",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:c6283430a65bec7a2f92c269ad3f0b02be1fec02a5a7174d3ae0f2f7b5fe6f5c",
+        "supervision": {
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
+        },
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..5kHmUqyoSdIUCzRUCgDZpCKw5SmUuBQ4j0D_L-GgZtTYvPG273Q2hJam3b_mjdekPyq05OAylTA8ZG5nKROGCA"
+          },
+          {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..Nlnl9556ZzL1xVyVVCDVNO2o-ysB_eulCnRUNhgf6dkNqo0CiqPF47VLi2O73wnH_bCsxp2ZFqKZ72UCi0YpBQ"
+          }
+        ]
+      },
+      "context": {
+        "supervision_heartbeat": {
+          "pam_version": "0.2.0",
+          "mandate_id": "mdt-2026-0001",
+          "mission_id": "msn-2026-0001",
+          "supervisor": "human:safety-officer",
+          "at": "2026-11-29T14:09:55Z",
+          "signature": {
+            "identity": "human:safety-officer",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:09:55Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzdXBlcnZpc29yLTEiLCJzaWduZWRfYXQiOiIyMDI2LTExLTI5VDE0OjA5OjU1WiIsInR5cCI6InBhbS1zdXBlcnZpc2lvbi1oZWFydGJlYXQrandzIn0..2YqnoayC0ldGFGyrTdnYMFdsDtpitIh_XVeFzfGb6sPB3OlaGlP8L1esEu7H3qIVbn_igphk0kdmzvEHij5FCw"
+          }
+        }
+      },
+      "expect": {
+        "allowed": false,
+        "code": "supervision_lost"
+      }
+    },
+    {
+      "id": "EV-175",
+      "title": "T3 heartbeat dated in the future",
+      "mission": {
+        "id": "msn-2026-0001",
+        "pam_version": "0.2.0",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "robot_id": "spot-01",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "inputs": {
+          "asset_id": "FIXTURE-7"
+        },
+        "state": "approved",
+        "policy_decision_id": null,
+        "mandate_id": null,
+        "requested_by": "agent:planner-1",
+        "created_at": "2026-11-29T13:58:00Z",
+        "closed_at": null,
+        "evidence_refs": [],
+        "request_signature": {
+          "identity": "agent:planner-1",
+          "kid": "agent-planner-1",
+          "signed_at": "2026-11-29T13:58:00Z",
+          "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiYWdlbnQ6cGxhbm5lci0xIiwia2lkIjoiYWdlbnQtcGxhbm5lci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxMzo1ODowMFoiLCJ0eXAiOiJwYW0tbWlzc2lvbi1yZXF1ZXN0K2p3cyJ9..2i2xVjZj9oBc3GF7ksZ7YYtL_5MSyS3FFU53HV-zL11GOPEhaCqYPW1_hT9PTeKG_JRHf5sF8OSsow4-aL-tDQ"
+        }
+      },
+      "policy_decision": {
+        "id": "pd-2026-0001",
+        "pam_version": "0.2.0",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "robot_id": "spot-01",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "risk_class": "high",
+        "mandate_tier_required": "T3",
+        "rules_matched": [
+          "floor: deterministic skill, risk class high"
+        ],
+        "decision": "allow_with_mandate",
+        "reasons": [
+          "Tier T3 is the floor for this skill; site policy adds nothing."
+        ],
+        "policy": {
+          "id": "site-policy-plant-demo",
+          "version": "2026.11.2",
+          "digest": "sha256:3a47d6951366da5ae3477b4be9ec822e878058355779bb5d82244a76440c4037"
+        },
+        "evaluated_at": "2026-11-29T13:59:00Z",
+        "evaluator": "service:policy-engine",
+        "signature": {
+          "identity": "service:policy-engine",
+          "kid": "policy-engine-1",
+          "signed_at": "2026-11-29T13:59:00Z",
+          "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTpwb2xpY3ktZW5naW5lIiwia2lkIjoicG9saWN5LWVuZ2luZS0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxMzo1OTowMFoiLCJ0eXAiOiJwYW0tcG9saWN5LWRlY2lzaW9uK2p3cyJ9..4m2Qc-u7hEUvulGehQ7uvPCzBKgxnYeQjA9pqXg8BbS5KNitYp1FYf6sXmNIdjXRIn5J6qDNzzZ-5e4DKqByBw"
+        }
+      },
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "FIXTURE-7",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo"
+        ],
+        "tier": "T3",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:c29b75d2adea04eb42ec6b43a2773125abd9b2218a19d7160c7bf01a6f497efb",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:c6283430a65bec7a2f92c269ad3f0b02be1fec02a5a7174d3ae0f2f7b5fe6f5c",
+        "supervision": {
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 15
+        },
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..5kHmUqyoSdIUCzRUCgDZpCKw5SmUuBQ4j0D_L-GgZtTYvPG273Q2hJam3b_mjdekPyq05OAylTA8ZG5nKROGCA"
+          },
+          {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..Nlnl9556ZzL1xVyVVCDVNO2o-ysB_eulCnRUNhgf6dkNqo0CiqPF47VLi2O73wnH_bCsxp2ZFqKZ72UCi0YpBQ"
+          }
+        ]
+      },
+      "context": {
+        "supervision_heartbeat": {
+          "pam_version": "0.2.0",
+          "mandate_id": "mdt-2026-0001",
+          "mission_id": "msn-2026-0001",
+          "supervisor": "human:safety-officer",
+          "at": "2026-11-29T14:10:20Z",
+          "signature": {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:10:20Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDoxMDoyMFoiLCJ0eXAiOiJwYW0tc3VwZXJ2aXNpb24taGVhcnRiZWF0K2p3cyJ9..uN0U3L0zioSIHzVyswEdZbeDfJoQpN6cb-4FW-zpoUPy0Lr4gX4bIWklrcebXqC23QJS4pbdhErO-tY-qgRcAA"
+          }
+        }
+      },
+      "expect": {
+        "allowed": false,
+        "code": "supervision_lost"
+      }
+    },
+    {
+      "id": "EV-176",
+      "title": "T3 mandate that allows a heartbeat age above 60 seconds",
+      "mission": {
+        "id": "msn-2026-0001",
+        "pam_version": "0.2.0",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "robot_id": "spot-01",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "PUMP-104",
+        "inputs": {
+          "asset_id": "PUMP-104"
+        },
+        "state": "approved",
+        "policy_decision_id": null,
+        "mandate_id": null,
+        "requested_by": "agent:planner-1",
+        "created_at": "2026-11-29T13:58:00Z",
+        "closed_at": null,
+        "evidence_refs": [],
+        "request_signature": {
+          "identity": "agent:planner-1",
+          "kid": "agent-planner-1",
+          "signed_at": "2026-11-29T13:58:00Z",
+          "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiYWdlbnQ6cGxhbm5lci0xIiwia2lkIjoiYWdlbnQtcGxhbm5lci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxMzo1ODowMFoiLCJ0eXAiOiJwYW0tbWlzc2lvbi1yZXF1ZXN0K2p3cyJ9..Q9UqH1vdwtvOh6Qyxy-Tr3xino5ATUlY6eybLtODi8w1U_-zt2dcJbFNdOxydiNvwZ0Be-MgjhYGZL0zc5g2Bg"
+        }
+      },
+      "policy_decision": {
+        "id": "pd-2026-0001",
+        "pam_version": "0.2.0",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:97163672d4fc25c80a552d666f373870c35aa7d1f9aaf5dbcb700cd62bfea12a",
+        "robot_id": "spot-01",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "risk_class": "high",
+        "mandate_tier_required": "T3",
+        "rules_matched": [
+          "floor: deterministic skill, risk class high"
+        ],
+        "decision": "allow_with_mandate",
+        "reasons": [
+          "Tier T3 is the floor for this skill; site policy adds nothing."
+        ],
+        "policy": {
+          "id": "site-policy-plant-demo",
+          "version": "2026.11.2",
+          "digest": "sha256:3a47d6951366da5ae3477b4be9ec822e878058355779bb5d82244a76440c4037"
+        },
+        "evaluated_at": "2026-11-29T13:59:00Z",
+        "evaluator": "service:policy-engine",
+        "signature": {
+          "identity": "service:policy-engine",
+          "kid": "policy-engine-1",
+          "signed_at": "2026-11-29T13:59:00Z",
+          "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTpwb2xpY3ktZW5naW5lIiwia2lkIjoicG9saWN5LWVuZ2luZS0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxMzo1OTowMFoiLCJ0eXAiOiJwYW0tcG9saWN5LWRlY2lzaW9uK2p3cyJ9..xouqivdm-blAFGIbydUmsjn36dBdMwRDFJHL6nE_NQkixKGvE87hGd3nBZ4YCpkNgrl53t_SWltH5tCOquyLCw"
+        }
+      },
+      "mandate": {
+        "id": "mdt-2026-0001",
+        "pam_version": "0.2.0",
+        "issuer": "op-arananet-demo",
+        "authorized_agent": "agent:planner-1",
+        "robot_id": "spot-01",
+        "skill_id": "transfer_component",
+        "skill_version": "0.9.0",
+        "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+        "site": "plant-demo",
+        "zone": "bay-3",
+        "target_asset": "PUMP-104",
+        "limits": {
+          "max_speed_mps": 1.0,
+          "max_payload_kg": 0,
+          "no_go_zones": [
+            "bay-3/hot-loop"
+          ],
+          "window": {
+            "starts_at": "2026-11-29T14:05:00Z",
+            "ends_at": "2026-11-29T14:50:00Z"
+          }
+        },
+        "evidence_required": [
+          "photo"
+        ],
+        "tier": "T3",
+        "binding": "mission",
+        "issued_at": "2026-11-29T14:00:00Z",
+        "expires_at": "2026-11-29T14:50:00Z",
+        "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
+        "status": "active",
+        "mission_id": "msn-2026-0001",
+        "mission_digest": "sha256:97163672d4fc25c80a552d666f373870c35aa7d1f9aaf5dbcb700cd62bfea12a",
+        "policy_decision_id": "pd-2026-0001",
+        "policy_decision_digest": "sha256:bc8701fc835bb67ca87ae61889cd5d18c7be16b9bc1f4746f1fe863414353974",
+        "supervision": {
+          "supervisor": "human:safety-officer",
+          "heartbeat_max_age_s": 600
+        },
+        "signers": [
+          {
+            "identity": "human:site-supervisor",
+            "kid": "supervisor-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..U59qeFZz3HpZgNlVhjI37u4hfw_HHih4xwMr1VGzZ2d9zxpGkBdKHa2WsUSFbacvuSghfZ3fRCl5ffbd_KZdDg"
+          },
+          {
+            "identity": "human:safety-officer",
+            "kid": "safety-officer-1",
+            "signed_at": "2026-11-29T14:01:00Z",
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..4J7DjWuNoqKZDfDqpvTJuNWUlPPSPDsBQwikYFoycH_X-xyLvu9ups1rAsLOdxNbI1khcqhsR1TLo7Hw-U_1Cw"
+          }
+        ]
+      },
+      "context": {},
+      "expect": {
+        "allowed": false,
+        "code": "mandate_invalid"
+      }
+    },
+    {
       "id": "EV-160",
       "title": "edge clock is not synchronized",
       "mission": {
@@ -6781,7 +7714,8 @@
               "identity": "human:site-supervisor",
               "purposes": [
                 "mandate_signing",
-                "mission_request_signing"
+                "mission_request_signing",
+                "supervision"
               ],
               "public_key_jwk": {
                 "kty": "OKP",
@@ -6801,7 +7735,8 @@
               "alg": "EdDSA",
               "identity": "human:safety-officer",
               "purposes": [
-                "mandate_signing"
+                "mandate_signing",
+                "supervision"
               ],
               "public_key_jwk": {
                 "kty": "OKP",
@@ -6920,7 +7855,7 @@
             "identity": "operator:op-arananet-demo",
             "kid": "op-root-2026",
             "signed_at": "2026-11-28T00:00:00Z",
-            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNiIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjhUMDA6MDA6MDBaIiwidHlwIjoicGFtLW9wZXJhdG9yLXByb2ZpbGUrandzIn0..AS6knsuXVADk0TfEMk9kQTRM_ny7FWA4-2Q5aWnaN9yi50LXo85ilwO-QOHZg69jnGX_jghJSUOfUwGx-jJsCA"
+            "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNiIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjhUMDA6MDA6MDBaIiwidHlwIjoicGFtLW9wZXJhdG9yLXByb2ZpbGUrandzIn0.._Cj7V4BU5y1DqWsORMi7Lr9rqza62rBaKIPF7j6TyQ6tEayRgss4wJGTJeNWual9-Y03FHp1U2srtpiFIIQgAQ"
           }
         }
       },

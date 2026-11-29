@@ -36,6 +36,11 @@ def main():
         broken = pam.audit_errors(c["log"], audit["operator_profile"], audit["now"])
         check(c["id"], broken == c["expect"]["broken"], f"{c['title']} -> broken {broken}")
 
+    env = json.loads((VEC / "envelope.json").read_text())
+    for c in env["cases"]:
+        got = pam.envelope_violations(c["mandate"], c["sample"], {**env["state"], **c["state"]})
+        check(c["id"], got == c["expect"]["violations"], f"{c['title']} -> {got or 'within envelope'}")
+
     print(f"python reference: {passed}/{total} conformance vectors passed")
     return 0 if passed == total else 1
 

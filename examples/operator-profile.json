@@ -97,7 +97,8 @@
       "identity": "human:site-supervisor",
       "purposes": [
         "mandate_signing",
-        "mission_request_signing"
+        "mission_request_signing",
+        "supervision"
       ],
       "public_key_jwk": {
         "kty": "OKP",
@@ -117,7 +118,8 @@
       "alg": "EdDSA",
       "identity": "human:safety-officer",
       "purposes": [
-        "mandate_signing"
+        "mandate_signing",
+        "supervision"
       ],
       "public_key_jwk": {
         "kty": "OKP",
@@ -220,6 +222,6 @@
     "identity": "operator:op-arananet-demo",
     "kid": "op-root-2026",
     "signed_at": "2026-11-28T00:00:00Z",
-    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNiIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjhUMDA6MDA6MDBaIiwidHlwIjoicGFtLW9wZXJhdG9yLXByb2ZpbGUrandzIn0..AS6knsuXVADk0TfEMk9kQTRM_ny7FWA4-2Q5aWnaN9yi50LXo85ilwO-QOHZg69jnGX_jghJSUOfUwGx-jJsCA"
+    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNiIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjhUMDA6MDA6MDBaIiwidHlwIjoicGFtLW9wZXJhdG9yLXByb2ZpbGUrandzIn0.._Cj7V4BU5y1DqWsORMi7Lr9rqza62rBaKIPF7j6TyQ6tEayRgss4wJGTJeNWual9-Y03FHp1U2srtpiFIIQgAQ"
   }
 }

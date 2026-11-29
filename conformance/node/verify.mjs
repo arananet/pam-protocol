@@ -13,10 +13,12 @@ import { fileURLToPath } from "node:url";
 const RANK = { none: 0, T1: 1, T2: 2, T3: 3 };
 const MIN_SIGNERS = { T1: 1, T2: 1, T3: 2 };
 const T3_MAX_VALIDITY_MS = 3600 * 1000;
+const T3_MAX_HEARTBEAT_AGE_S = 60;
 const ZERO = "sha256:" + "0".repeat(64);
 const UNSIGNED = {
   "mandate": ["signers", "status"], "policy-decision": ["signature"], "evidence": ["signature"],
   "operator-profile": ["signature"], "revocation-list": ["signature"], "audit-event": ["signature"],
+  "supervision-heartbeat": ["signature"],
 };
 const REQUEST_VIEW = ["pam_version", "id", "skill_id", "skill_version", "site", "zone",
   "target_asset", "inputs", "requested_by", "created_at"];
@@ -106,6 +108,8 @@ function mandateSemanticsOk(m) {
   if (m.tier === "T3") {
     const supervisor = m.supervision?.supervisor;
     if (!supervisor || supervisor === m.authorized_agent) return false;
+    const age = m.supervision.heartbeat_max_age_s;
+    if (!Number.isInteger(age) || age < 1 || age > T3_MAX_HEARTBEAT_AGE_S) return false;
   }
   return m.limits.max_speed_mps > 0;
 }
@@ -222,10 +226,51 @@ function run({ mission, policy_decision: pd, mandate }, ctx) {
   if (time(mandate.issued_at) > now || time(mandate.limits.window.starts_at) > now) codes.push("not_yet_valid");
   if (now >= time(mandate.expires_at) || now >= time(mandate.limits.window.ends_at)) codes.push("expired");
 
+  if (tier === "T3" && !heartbeatValid(ctx.supervision_heartbeat, mandate, trust, now)) codes.push("supervision_lost");
+
   // 9. Revocation and single use.
   if (revokedMandates.has(mandate.id)) codes.push("revoked");
   if (binding === "mission" && (ctx.consumed_mandates ?? []).includes(mandate.id)) codes.push("replayed");
   return codes;
+}
+
+// ---- Section 10.3: a fresh, signed sign of life from the named supervisor.
+function heartbeatValid(hb, mandate, trust, now) {
+  try {
+    const sup = mandate.supervision;
+    if (!hb || hb.mandate_id !== mandate.id || hb.supervisor !== sup.supervisor) return false;
+    if (hb.signature.identity !== sup.supervisor || hb.signature.signed_at !== hb.at) return false;
+    if (checkEntry(trust, "supervision-heartbeat", hb, hb.signature, "supervision", now).length) return false;
+    const age = now - time(hb.at);
+    return age >= 0 && age <= sup.heartbeat_max_age_s * 1000;
+  } catch {
+    return false;
+  }
+}
+
+// ---- Section 10.1: continuous enforcement. Any code means pause to a safe state.
+export function envelopeViolations(mandate, sample, state = {}) {
+  const out = [], limits = mandate.limits, now = time(sample.at), rl = state.revocation_list;
+  if (mandate.tier === "T3") {
+    const trust = {
+      keys: new Map(state.operator_profile.signing_keys.map((k) => [k.kid, k])),
+      revokedKeys: new Set((rl?.revoked_keys ?? []).map((r) => r.kid)),
+    };
+    if (!heartbeatValid(state.supervision_heartbeat, mandate, trust, now)) out.push("supervision_lost");
+  }
+  if ((sample.speed_mps ?? 0) > limits.max_speed_mps) out.push("speed_limit");
+  if ("max_payload_kg" in limits && (sample.payload_kg ?? 0) > limits.max_payload_kg) out.push("payload_limit");
+  const inside = (zone, parent) => zone === parent || zone.startsWith(parent + "/");
+  if (sample.zone != null) {
+    if ((limits.no_go_zones ?? []).some((z) => inside(sample.zone, z))) out.push("no_go_zone");
+    else if (!inside(sample.zone, mandate.zone)) out.push("zone_left");
+  }
+  if (now >= time(mandate.expires_at) || now >= time(limits.window.ends_at)) out.push("expired");
+  if (rl) {
+    if (now >= time(rl.next_update)) out.push("revocation_unavailable");
+    if (rl.revoked_mandates.some((r) => r.mandate_id === mandate.id)) out.push("revoked");
+  }
+  return out.sort();
 }
 
 export function auditBroken(log, profile, nowText) {
@@ -268,6 +313,12 @@ function main() {
   for (const c of audit.cases) {
     const broken = auditBroken(c.log, audit.operator_profile, audit.now);
     check(c.id, JSON.stringify(broken) === JSON.stringify(c.expect.broken), `${c.title} -> broken ${JSON.stringify(broken)}`);
+  }
+  const env = load("envelope.json");
+  for (const c of env.cases) {
+    const got = envelopeViolations(c.mandate, c.sample, { ...env.state, ...c.state });
+    check(c.id, JSON.stringify(got) === JSON.stringify(c.expect.violations),
+      `${c.title} -> ${got.length ? JSON.stringify(got) : "within envelope"}`);
   }
   console.log(`node implementation: ${passed}/${total} conformance vectors passed`);
   process.exit(passed === total ? 0 : 1);
