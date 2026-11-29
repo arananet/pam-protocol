@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pam.arananet.net/schemas/v0.1/model-manifest.schema.json",
+  "title": "PAM Model Manifest",
+  "type": "object",
+  "required": [
+    "model_id",
+    "version",
+    "type",
+    "provider",
+    "runtime_placement",
+    "data_classes",
+    "input_modalities",
+    "output_modalities",
+    "fallback_on_abstention"
+  ],
+  "properties": {
+    "model_id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "vlm",
+        "vla",
+        "detector",
+        "classical"
+      ]
+    },
+    "provider": {
+      "type": "string"
+    },
+    "runtime_placement": {
+      "type": "string",
+      "enum": [
+        "robot",
+        "edge",
+        "cloud"
+      ]
+    },
+    "data_classes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "input_modalities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "output_modalities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "latency_budget_ms": {
+      "type": "integer"
+    },
+    "hardware_requirements": {
+      "type": "string"
+    },
+    "qualification": {
+      "type": "object",
+      "properties": {
+        "scenarios": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "scores": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    },
+    "confidence_calibration": {
+      "type": "string"
+    },
+    "fallback_on_abstention": {
+      "type": "string"
+    },
+    "drift_monitoring": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

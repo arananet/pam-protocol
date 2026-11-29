@@ -1,0 +1,16 @@
+{
+  "id": "pd-2026-0001",
+  "mission_id": "msn-2026-0001",
+  "risk_class": "medium",
+  "mandate_tier_required": "T2",
+  "rules_matched": [
+    "indoor quadruped inspection",
+    "thermal capture near hot equipment"
+  ],
+  "decision": "allow_with_mandate",
+  "reasons": [
+    "Deterministic skill, qualified robot, medium risk: one human signature required."
+  ],
+  "evaluated_at": "2026-11-29T13:59:00Z",
+  "evaluator": "policy-engine-demo v0.1"
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pam.arananet.net/schemas/v0.1/mission.schema.json",
+  "title": "PAM Mission",
+  "type": "object",
+  "required": [
+    "id",
+    "skill_id",
+    "skill_version",
+    "robot_id",
+    "site",
+    "zone",
+    "state",
+    "requested_by",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "skill_id": {
+      "type": "string"
+    },
+    "skill_version": {
+      "type": "string"
+    },
+    "robot_id": {
+      "type": "string"
+    },
+    "site": {
+      "type": "string"
+    },
+    "zone": {
+      "type": "string"
+    },
+    "target_asset": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "approved",
+        "dispatched",
+        "running",
+        "blocked",
+        "completed",
+        "failed",
+        "needs_recovery"
+      ]
+    },
+    "mandate_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "requested_by": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "closed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,32 @@
+{
+  "operator_id": "op-arananet-demo",
+  "pam_version": "0.1.0",
+  "supported_versions": [
+    "0.1.0"
+  ],
+  "services": [
+    {
+      "name": "Fleet",
+      "endpoint": "https://pam.arananet.net/demo/fleet"
+    },
+    {
+      "name": "Mission",
+      "endpoint": "https://pam.arananet.net/demo/missions"
+    },
+    {
+      "name": "Evidence",
+      "endpoint": "https://pam.arananet.net/demo/evidence"
+    }
+  ],
+  "bindings": [
+    "rest",
+    "mcp"
+  ],
+  "signing_keys": [
+    {
+      "kid": "op-key-2026-11",
+      "alg": "HMAC-SHA256 (demo only)",
+      "public_key": "demo"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "spot-01",
+  "vendor": "Boston Dynamics",
+  "model": "Spot",
+  "form_factor": "quadruped",
+  "site": "plant-demo",
+  "zone": "bay-3",
+  "state": "idle",
+  "battery_percent": 87,
+  "health": "ok",
+  "adapter_id": "adapter-orbit-demo",
+  "capability_refs": [
+    "cap-spot-01"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pam.arananet.net/schemas/v0.1/capability.schema.json",
+  "title": "PAM Capability",
+  "type": "object",
+  "required": [
+    "id",
+    "robot_id",
+    "skills"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "robot_id": {
+      "type": "string"
+    },
+    "locomotion": {
+      "type": "string"
+    },
+    "terrain": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sensors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "payloads": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "environments": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "skill_id",
+          "version"
+        ],
+        "properties": {
+          "skill_id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

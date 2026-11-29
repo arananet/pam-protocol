@@ -1,0 +1,24 @@
+{
+  "id": "ev-2026-0001",
+  "mission_id": "msn-2026-0001",
+  "robot_id": "spot-01",
+  "kind": "inspection_capture_set",
+  "media_refs": [
+    "media/msn-2026-0001/photo-01.jpg",
+    "media/msn-2026-0001/thermal-01.png"
+  ],
+  "readings": [
+    {
+      "name": "surface_temperature_c",
+      "value": 61.4,
+      "unit": "celsius"
+    }
+  ],
+  "claims": [],
+  "provenance": {
+    "sensor": "thermal camera",
+    "skill_release": "inspect_asset@1.2.0",
+    "timestamp": "2026-11-29T14:19:32Z",
+    "artifact_hash": "sha256:demo-hash-photo-thermal-bundle"
+  }
+}

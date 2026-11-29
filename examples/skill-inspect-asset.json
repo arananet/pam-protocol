@@ -1,0 +1,26 @@
+{
+  "id": "inspect_asset",
+  "version": "1.2.0",
+  "name": "Inspect asset",
+  "description": "Navigate to a named asset, capture photo and thermal evidence, return to dock.",
+  "implementation_type": "deterministic",
+  "inputs": {
+    "asset_id": "string",
+    "captures": "array of capture kinds"
+  },
+  "outputs": {
+    "evidence": "Evidence object with photo and thermal captures"
+  },
+  "preconditions": [
+    "robot state idle",
+    "battery_percent >= 30",
+    "asset in robot zone"
+  ],
+  "required_evidence": [
+    "photo",
+    "thermal"
+  ],
+  "risk_class": "medium",
+  "confidence_threshold": null,
+  "model_manifest_ref": null
+}

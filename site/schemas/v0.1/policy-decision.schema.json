@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pam.arananet.net/schemas/v0.1/policy-decision.schema.json",
+  "title": "PAM PolicyDecision",
+  "type": "object",
+  "required": [
+    "id",
+    "mission_id",
+    "risk_class",
+    "mandate_tier_required",
+    "decision",
+    "evaluated_at",
+    "evaluator"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "mission_id": {
+      "type": "string"
+    },
+    "risk_class": {
+      "type": "string"
+    },
+    "mandate_tier_required": {
+      "type": "string",
+      "enum": [
+        "none",
+        "T1",
+        "T2",
+        "T3",
+        "prohibited"
+      ]
+    },
+    "rules_matched": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "allow",
+        "allow_with_mandate",
+        "deny"
+      ]
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evaluated_at": {
+      "type": "string"
+    },
+    "evaluator": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

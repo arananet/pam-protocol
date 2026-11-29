@@ -1,0 +1,37 @@
+{
+  "id": "mdt-2026-0001",
+  "issuer": "op-arananet-demo",
+  "signers": [
+    {
+      "identity": "human:site-supervisor",
+      "signature": "demo-signature",
+      "signed_at": "2026-11-29T14:00:00Z"
+    }
+  ],
+  "authorized_agent": "agent:claude-planner-1",
+  "robot_id": "spot-01",
+  "skill_id": "inspect_asset",
+  "skill_version": "1.2.0",
+  "site": "plant-demo",
+  "zone": "bay-3",
+  "target_asset": "PUMP-104",
+  "limits": {
+    "max_speed_mps": 1.0,
+    "max_payload_kg": 0,
+    "no_go_zones": [
+      "bay-3/hot-loop"
+    ],
+    "window": {
+      "starts_at": "2026-11-29T14:05:00Z",
+      "ends_at": "2026-11-29T16:00:00Z"
+    }
+  },
+  "evidence_required": [
+    "photo",
+    "thermal"
+  ],
+  "tier": "T2",
+  "expires_at": "2026-11-29T16:00:00Z",
+  "revocation_endpoint": "https://pam.arananet.net/demo/mandates/mdt-2026-0001/revoke",
+  "status": "active"
+}

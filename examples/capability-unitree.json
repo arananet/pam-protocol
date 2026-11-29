@@ -1,0 +1,27 @@
+{
+  "id": "cap-go2-01",
+  "robot_id": "go2-01",
+  "locomotion": "quadruped walk",
+  "terrain": [
+    "indoor",
+    "concrete"
+  ],
+  "sensors": [
+    "rgb camera",
+    "thermal camera",
+    "lidar"
+  ],
+  "payloads": [
+    "inspection gimbal"
+  ],
+  "tools": [],
+  "environments": [
+    "industrial indoor"
+  ],
+  "skills": [
+    {
+      "skill_id": "inspect_asset",
+      "version": "1.2.0"
+    }
+  ]
+}

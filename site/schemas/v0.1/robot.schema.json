@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pam.arananet.net/schemas/v0.1/robot.schema.json",
+  "title": "PAM Robot",
+  "type": "object",
+  "required": [
+    "id",
+    "vendor",
+    "model",
+    "form_factor",
+    "site",
+    "zone",
+    "state",
+    "adapter_id"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "vendor": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "form_factor": {
+      "type": "string"
+    },
+    "site": {
+      "type": "string"
+    },
+    "zone": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "idle",
+        "busy",
+        "charging",
+        "error",
+        "offline"
+      ]
+    },
+    "battery_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "health": {
+      "type": "string"
+    },
+    "adapter_id": {
+      "type": "string"
+    },
+    "capability_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

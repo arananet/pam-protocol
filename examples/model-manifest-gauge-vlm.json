@@ -1,0 +1,30 @@
+{
+  "model_id": "gauge-reader",
+  "version": "2.3.1",
+  "type": "vlm",
+  "provider": "site-models",
+  "runtime_placement": "edge",
+  "data_classes": [
+    "site imagery",
+    "no personal data"
+  ],
+  "input_modalities": [
+    "image"
+  ],
+  "output_modalities": [
+    "structured claim"
+  ],
+  "latency_budget_ms": 4000,
+  "hardware_requirements": "edge GPU gateway",
+  "qualification": {
+    "scenarios": [
+      "gauge reading, 40 gauge types, glare and occlusion"
+    ],
+    "scores": {
+      "exact_read_rate": 0.94
+    }
+  },
+  "confidence_calibration": "Platt scaling, recalibrated 2026-10-15",
+  "fallback_on_abstention": "retake capture once, then escalate to human",
+  "drift_monitoring": "weekly score on labelled holdout set"
+}
