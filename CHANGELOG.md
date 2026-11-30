@@ -24,6 +24,8 @@ Vendor names and licences.
   capability-alpha and capability-bravo.
 - No verification rule changes. Vectors are regenerated with the new
   identifiers.
+- The site has a changelog page, built from this file, and a navigation
+  bar on both pages. tools/build_site.py builds and checks both.
 
 ## 0.2.3, 2026-11-30
 

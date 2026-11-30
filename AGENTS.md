@@ -122,7 +122,9 @@ new PolicyDecision and a new mandate.
 - Every core object change updates: the schema, a valid example in
   `examples/`, and the CHANGELOG. Every change to a verification rule
   also adds a conformance vector and updates both verifiers.
-- `site/index.html` is built from SPEC.md: `python3 tools/build_site.py`.
+- The site is built, never edited by hand: `site/index.html` from SPEC.md
+  and `site/changelog.html` from CHANGELOG.md, with
+  `python3 tools/build_site.py`.
 - Writing style for all documents in this repo: no em dashes. Use commas,
   colons or periods.
 - Never commit credentials, real site data, real robot identifiers from a

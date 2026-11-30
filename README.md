@@ -112,7 +112,7 @@ This project follows [OpenSpec](https://github.com/Fission-AI/OpenSpec): specs a
 - [pam_protocol/](pam_protocol/): the reference library, installable as `pam-protocol`
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to propose a change
 - [SECURITY.md](SECURITY.md): how to report a vulnerability
-- [CHANGELOG.md](CHANGELOG.md): release history
+- [CHANGELOG.md](CHANGELOG.md): release history, also published at pam.arananet.net/changelog.html
 
 ## Trademarks and affiliation
 

@@ -173,7 +173,8 @@ def main():
         if (not p.is_file() or p.suffix not in (".md", ".json", ".py", ".mjs", ".yaml", ".yml", ".html", ".toml")
                 or any(part in (".git", "node_modules", "__pycache__", "build", "dist") for part in p.parts)
                 or rel.startswith("adapters/")
-                or rel in ("README.md", "CHANGELOG.md", ".github/workflows/ci.yml", "tools/validate.py")):
+                or rel in ("README.md", "CHANGELOG.md", "site/changelog.html", ".github/workflows/ci.yml",
+                           "tools/validate.py")):
             continue
         text = p.read_text(encoding="utf-8")
         if rel == "SPEC.md":
