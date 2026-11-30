@@ -18,6 +18,8 @@ jobs:
       - run: pip install jsonschema pyyaml bosdyn-orbit cryptography cyclonedds==11.1.0 numpy
       - name: Examples, signatures, cross-references, repository rules
         run: python3 tools/validate.py
+      - name: OpenSpec requirement index is well formed
+        run: npx --yes @fission-ai/openspec@2.2.0 validate --specs --strict --no-interactive
       - name: Reference flow
         run: python3 tools/demo_flow.py
       - name: Fixtures are reproducible
@@ -26,6 +28,17 @@ jobs:
         run: python3 tools/conformance.py
       - name: Conformance vectors, Node implementation
         run: node conformance/node/verify.mjs
+      - name: Python package builds, installs clean and passes the vectors
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q .
+          cd "$RUNNER_TEMP" && ./venv/bin/pam-verify vectors "$GITHUB_WORKSPACE/conformance/vectors"
+      - name: Node package packs, installs clean and passes the vectors
+        run: |
+          (cd conformance/node && npm pack --silent --pack-destination "$RUNNER_TEMP")
+          mkdir "$RUNNER_TEMP/app" && cd "$RUNNER_TEMP/app" && npm init -y >/dev/null
+          npm install --silent "$RUNNER_TEMP"/pam-protocol-*.tgz
+          npx --no-install pam-verify "$GITHUB_WORKSPACE/conformance/vectors"
       - name: REST binding over HTTP, reference server against the OpenAPI document
         run: python3 reference/test_rest.py
       - name: Orbit adapter through the vendor client, against a local stand-in

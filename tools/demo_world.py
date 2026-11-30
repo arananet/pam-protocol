@@ -27,6 +27,7 @@ def seed(kid):
 # kid -> (identity, purposes, extra key attributes)
 KEYS = {
     "op-root-2026": ("operator:" + OPERATOR, ["profile_signing", "revocation_signing"], {}),
+    "op-root-2027": ("operator:" + OPERATOR, ["profile_signing", "revocation_signing"], {}),
     "agent-planner-1": ("agent:planner-1", ["mission_request_signing"], {}),
     "policy-engine-1": ("service:policy-engine", ["policy_decision_signing"], {}),
     "supervisor-1": ("human:site-supervisor", ["mandate_signing", "mission_request_signing", "supervision"],
@@ -38,7 +39,7 @@ KEYS = {
     "adapter-unitree-1": ("adapter:adapter-unitree-edge-demo", ["evidence_signing"], {}),
     "audit-log-1": ("service:audit-log", ["audit_signing"], {}),
 }
-KID_OF = {identity: kid for kid, (identity, _, _) in KEYS.items()}
+KID_OF = {identity: kid for kid, (identity, _, _) in reversed(KEYS.items())}
 
 def sign(kind, doc, kid, signed_at=None, identity=None):
     return pam.sign(kind, doc, seed(kid), kid, identity or KEYS[kid][0], signed_at or at())
@@ -46,7 +47,20 @@ def sign(kind, doc, kid, signed_at=None, identity=None):
 def trust_anchor():
     return {"kid": "op-root-2026", "public_key_jwk": pam.jwk(seed("op-root-2026"))}
 
-def operator_profile(issued="2026-11-28T00:00:00Z", expires="2026-12-28T00:00:00Z"):
+def rotated_profile(sequence=8, endorse_with="op-root-2026", new_root="op-root-2027", mutate=None):
+    """The profile that moves the trust anchor from op-root-2026 to op-root-2027."""
+    p = operator_profile(issued="2026-11-29T12:00:00Z", sign_with=None)
+    p["sequence"] = sequence
+    if mutate:
+        mutate(p)
+    p["signature"] = sign("operator-profile", p, new_root, p["issued_at"], "operator:" + OPERATOR)
+    if endorse_with:
+        p["previous_anchor_signature"] = sign("operator-profile", p, endorse_with, p["issued_at"],
+                                              "operator:" + OPERATOR)
+    return p
+
+def operator_profile(issued="2026-11-28T00:00:00Z", expires="2026-12-28T00:00:00Z",
+                     sign_with="op-root-2026"):
     keys = []
     for kid, (identity, purposes, extra) in KEYS.items():
         key = {"kid": kid, "alg": "EdDSA", "identity": identity, "purposes": purposes,
@@ -69,7 +83,8 @@ def operator_profile(issued="2026-11-28T00:00:00Z", expires="2026-12-28T00:00:00
          "signing_keys": keys,
          "revocation": {"list_endpoint": "https://pam.arananet.net/demo/v0.2/revocations",
                         "max_age_s": 900}}
-    p["signature"] = sign("operator-profile", p, "op-root-2026", issued)
+    if sign_with:
+        p["signature"] = sign("operator-profile", p, sign_with, issued)
     return p
 
 def revocation_list(sequence=41, mandates=(), keys=(), issued=None, next_update=None):

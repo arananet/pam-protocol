@@ -285,7 +285,7 @@ without its unsigned members:
 | PolicyDecision | signature | pam-policy-decision+jws |
 | Mandate | signers, status | pam-mandate+jws |
 | Evidence | signature | pam-evidence+jws |
-| Operator Profile | signature | pam-operator-profile+jws |
+| Operator Profile | signature, previous_anchor_signature | pam-operator-profile+jws |
 | Revocation List | signature | pam-revocation-list+jws |
 | Audit Event | signature | pam-audit-event+jws |
 | Supervision Heartbeat | signature | pam-supervision-heartbeat+jws |
@@ -357,6 +357,32 @@ next_update. Otherwise it has no revocation information and MUST refuse
 to start movement. next_update is therefore the precise meaning of loss
 of the control plane: it bounds how long an edge may act on its own.
 
+### 8.6 Trust anchor rotation
+The pinned profile_signing key is replaced without visiting every
+robot, by a profile that both keys sign.
+
+A rotation profile is an Operator Profile whose signature is made with
+a new key. It MUST:
+
+- list the new key in signing_keys, active, with the profile_signing
+  purpose and a validity period that covers signed_at;
+- carry previous_anchor_signature, a signature by the currently pinned
+  key over the same signed view (the profile without signature and
+  without previous_anchor_signature);
+- carry the same operator identity in both signatures;
+- have a sequence strictly higher than the highest the verifier has
+  accepted.
+
+A verifier that accepts a rotation profile pins the new key, durably,
+before it accepts anything else. From then on the old key no longer
+vouches for a profile. Rotations are followed one at a time: a verifier
+that missed one must obtain the intermediate profile, so an operator
+MUST keep every rotation profile available.
+
+Rotation is for planned replacement. It does not recover from a
+compromised anchor: whoever holds the pinned key can rotate to a key of
+their own. A compromised anchor is replaced out of band, at the robot.
+
 ## 9. Edge verification
 
 Before any movement, the adapter or the robot receives a dispatch
@@ -367,7 +393,8 @@ all of them; it MUST report at least one code. Any error while
 processing the bundle is a failure (malformed).
 
 1. Trust material. The clock is synchronized (clock_untrusted). The
-   Operator Profile verifies under the pinned anchor (profile_untrusted).
+   Operator Profile verifies under the pinned anchor, or is a valid
+   rotation from it (profile_untrusted, sections 8.4 and 8.6).
    A fresh Revocation List verifies (revocation_unavailable).
 2. Versions. Every document was produced under a supported
    major.minor version (unsupported_version).
@@ -644,7 +671,7 @@ identity; delegation never transfers the ability to sign.
 | Audit log rewritten | Hash chain and signatures locate the change | Tail truncation unless the head is anchored outside the operator |
 | Clock manipulation at the edge | Verification refuses an untrusted clock | A trusted but wrong time source |
 | Adapter or edge compromised | Nothing. It is the enforcement point | Independent safety systems, adapter qualification |
-| Operator root key compromised | Nothing. It is the trust anchor | Offline custody, re-commissioning of anchors |
+| Operator root key compromised | Nothing. It is the trust anchor, and rotation (section 8.6) only serves planned replacement | Offline custody, re-commissioning of anchors at the robot |
 | Approval fatigue | The mandate states scope, limits and the decision it rests on | A human who signs without reading |
 
 This protocol is not a safety function and makes no functional safety
@@ -701,7 +728,13 @@ into the canonical schema, and each consumer integrates once against it.
 - Built only on open standards (JSON Schema, RFC 8785, JOSE, OpenAPI).
   No component requires a specific vendor, cloud or model provider.
 - Validators, conformance vectors and a public changelog from day one.
-- Security reports follow SECURITY.md.
+- Security reports follow SECURITY.md. Contributions follow
+  CONTRIBUTING.md.
+- openspec/specs/ indexes each requirement of this document with the
+  conformance vectors or tests that prove it. This document and the
+  schemas remain normative.
+- The verifiers are packaged for use without this repository:
+  pam-protocol for Python and for Node.js.
 - Governance: public issues and proposals, maintainer review, semantic
   versioning. Formal standardization (foundation or SDO) is a later step
   that follows adoption, not a prerequisite.
@@ -734,6 +767,8 @@ Stated plainly, so that nobody mistakes this draft for more than it is.
   token table in place of an identity provider.
 - Heartbeats and revocation lists are polled. There is no push or
   streaming binding yet.
+- Trust anchor rotation is defined, but no binding yet serves the
+  intermediate rotation profiles to a verifier that missed one.
 - Spatial model: zones are opaque strings with a slash hierarchy. No
   coordinate frames, no geometry.
 - Confidentiality: evidence is signed, not encrypted. Access control,

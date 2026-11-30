@@ -53,7 +53,11 @@ lower it. The edge enforces the floor on its own.
 - Validate before you send, sign or execute:
   `python3 tools/validate.py` (schemas, semantic rules, every signature
   and digest binding of the worked example, repository rules;
-  tools/mandate_checks.py is the shared semantic rule set)
+  pam_protocol/mandate_checks.py is the shared semantic rule set)
+- The reference library is the `pam_protocol/` package. `tools/pam.py`,
+  `tools/ed25519.py` and `tools/mandate_checks.py` are aliases of its
+  modules: change the package, never the aliases. The package has no
+  dependencies and must stay that way.
 - Signatures are detached JWS with EdDSA over the RFC 8785 canonical form
   (SPEC.md section 8). Never invent another canonical form or signature
   container.
@@ -102,7 +106,13 @@ new PolicyDecision and a new mandate.
 ## Repository rules
 
 - Specs before implementation (OpenSpec). Protocol behavior changes start
-  in SPEC.md and the schemas, then in code.
+  as a proposal under `openspec/changes/`, then in SPEC.md and the
+  schemas, then in code.
+- `openspec/specs/` is the requirement index: each requirement names its
+  SPEC.md section and the vectors or tests that prove it. SPEC.md and the
+  schemas stay normative. A new vector must be cited by a requirement and
+  a new rule needs a requirement: `python3 tools/validate.py` fails
+  otherwise.
 - Semantic versioning. Minor: additive, backward compatible. Major:
   breaking, negotiated via the Operator Profile.
 - Every core object change updates: the schema, a valid example in

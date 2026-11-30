@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.2.2, 2026-11-30
+
+- Packages. The reference library moved from tools/ into the
+  pam_protocol package (pyproject.toml, distribution name pam-protocol,
+  no dependencies, command pam-verify). The Node.js verifier has a
+  package.json under the same name. tools/pam.py, tools/ed25519.py and
+  tools/mandate_checks.py remain as aliases. Neither package is
+  published by this change.
+- Trust anchor rotation, SPEC.md section 8.6: a profile signed by a new
+  key and endorsed by the pinned one through previous_anchor_signature,
+  an optional member of the Operator Profile. Ten new vectors, in
+  both verifiers: 109 in total. The v0.2 schema directory gains this
+  optional member; it had not been published yet.
+- CONTRIBUTING.md.
+- OpenSpec: openspec/specs/ is a requirement index of 36 requirements
+  in 8 capabilities. Each names its SPEC.md section and the conformance
+  vectors or tests that prove it. tools/validate.py fails when a vector
+  is not cited or a citation does not exist. SPEC.md and the schemas
+  remain normative. Changes to behavior now start under
+  openspec/changes/.
+- CI builds both packages, installs them into clean environments and
+  runs the vectors from the installed copies.
+
 ## 0.2.1, 2026-11-30
 
 No change to schemas or to the verification algorithm.

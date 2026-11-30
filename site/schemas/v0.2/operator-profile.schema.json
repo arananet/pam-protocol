@@ -199,6 +199,10 @@
     },
     "signature": {
       "$ref": "#/$defs/signature"
+    },
+    "previous_anchor_signature": {
+      "$ref": "#/$defs/signature",
+      "description": "Present only on a profile that rotates the trust anchor: the signature of the previously pinned key over the same signed view. See SPEC.md section 8.6."
     }
   },
   "additionalProperties": true,
