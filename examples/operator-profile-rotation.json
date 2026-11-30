@@ -1,8 +1,8 @@
 {
   "operator_id": "op-arananet-demo",
-  "pam_version": "0.2.0",
+  "pam_version": "0.2.3",
   "supported_versions": [
-    "0.2.0"
+    "0.2.3"
   ],
   "sequence": 8,
   "issued_at": "2026-11-29T12:00:00Z",
@@ -239,12 +239,12 @@
     "identity": "operator:op-arananet-demo",
     "kid": "op-root-2027",
     "signed_at": "2026-11-29T12:00:00Z",
-    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNyIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTI6MDA6MDBaIiwidHlwIjoicGFtLW9wZXJhdG9yLXByb2ZpbGUrandzIn0..yKOGvEgwSAJb-XCGXcq9OPtEub9eQ_KIHXsiNwZ0IfGJBzWud6HMdniT5u9pCgZPZIFAFsAX-hUrEUGPsJ4HCw"
+    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNyIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTI6MDA6MDBaIiwidHlwIjoicGFtLW9wZXJhdG9yLXByb2ZpbGUrandzIn0..H4mY_vVDh0C2AhSlo4-Fo1kgyDoaXRlOMCDOLTCclTndFmfwfSvR9znRVFPuWEGGgAG2YoO3owJpd19cNWZ5Cw"
   },
   "previous_anchor_signature": {
     "identity": "operator:op-arananet-demo",
     "kid": "op-root-2026",
     "signed_at": "2026-11-29T12:00:00Z",
-    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNiIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTI6MDA6MDBaIiwidHlwIjoicGFtLW9wZXJhdG9yLXByb2ZpbGUrandzIn0..PNIPr9K50vaTnnEmYFa2coR_c0eFPJMjN-LUv6mCpM_ph_trBgnBenRglx6A7IWs3jsi1X7cLe_SYIJX-2QeCQ"
+    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNiIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTI6MDA6MDBaIiwidHlwIjoicGFtLW9wZXJhdG9yLXByb2ZpbGUrandzIn0..YnRP8ABf_KX6UXqy9yDa9pfKSVss30GZ7THvHr2LQjFwTT2kX1DheBwx4_62TlzGvtiLlKwdCVVQFfU4TVKPDw"
   }
 }

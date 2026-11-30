@@ -150,6 +150,8 @@ def edge_vectors():
     case("EV-006", "perception skill with a pinned Model Manifest, T2", w.bundle(skill="read_gauge", asset="GAUGE-12"))
     case("EV-007", "unsigned status member rewritten after signing: ignored, revocation comes from the list",
          custom(after=setter(status="revoked")))
+    case("EV-009", "mandate produced under an earlier patch of the same minor version",
+         custom(mutate=setter(pam_version="0.2.0")))
     b = custom(mutate=setter(**{"net.example.fleet": {"cost_center": "CC-104"}}))
     b["mission"]["net.example.scheduler"] = {"priority": 3}
     case("EV-008", "extension members: signed inside the mandate, ignored on the mission", b)

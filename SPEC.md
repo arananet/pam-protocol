@@ -1,6 +1,6 @@
 # PAM: Physical Action Mandate Protocol, Specification v0.2 (Draft)
 
-Status: Draft proposal, 2026-11-29. Author: Eduardo Arana (Arananet).
+Status: Draft proposal, version 0.2.3, 2026-11-30. Author: Eduardo Arana (Arananet).
 License target: specification text CC BY 4.0, reference code Apache 2.0.
 This is a proposal, not an adopted standard.
 
@@ -681,9 +681,18 @@ safety systems.
 ## 16. Versioning and extensibility
 
 Versioning:
-- The protocol and every JSON Schema carry semantic versions. Schema
-  $id URIs are versioned: https://pam.arananet.net/schemas/vMAJOR.MINOR/
-  A published schema is never changed in place.
+- There is one version number, MAJOR.MINOR.PATCH. The specification, the
+  CHANGELOG, the pam_version written into documents, the REST binding
+  and both packages carry the same one. Schema $id URIs carry
+  MAJOR.MINOR: https://pam.arananet.net/schemas/vMAJOR.MINOR/
+- Compatibility is decided by MAJOR.MINOR. A verifier that supports 0.2
+  accepts documents produced under any 0.2 patch, and compares nothing
+  else.
+- A patch release adds optional members, clarifications and tooling. A
+  document valid under one patch stays valid under every later patch of
+  the same minor version.
+- Within a minor version a published schema changes only by adding
+  optional members. Anything else is a new MAJOR.MINOR directory.
 - From 1.0.0, minor versions are additive and backward compatible: new
   optional fields, new registry values, new extension points. Before
   1.0.0 a minor version may add required members when an authorization
@@ -691,8 +700,8 @@ Versioning:
 - Major versions may break compatibility and are negotiated, never
   assumed: the Operator Profile declares every protocol version it
   supports, and peers agree on one before exchanging missions.
-- A verifier MUST reject a document produced under a version it does
-  not support. It never guesses.
+- A verifier MUST reject a document produced under a MAJOR.MINOR it
+  does not support. It never guesses.
 
 Extensibility (by design, at defined points only):
 - Namespaced extension fields: any core object may carry extension

@@ -1,6 +1,6 @@
 {
   "id": "spot-01",
-  "pam_version": "0.2.0",
+  "pam_version": "0.2.3",
   "vendor": "Boston Dynamics",
   "model": "Spot",
   "form_factor": "quadruped",

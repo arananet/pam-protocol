@@ -66,7 +66,8 @@ def build():
     diagrams = page[start:page.index("<h2>2. ", start)].rstrip()
     body = render(spec)
     cut = next(n for n, block in enumerate(body) if block.startswith("<h2>2. "))
-    footer = (f"<footer>PAM: Draft specification {version}, 2026-11-29. Eduardo Arana (Arananet). "
+    full, date = re.search(r"version ([0-9.]+), ([0-9-]+)\.", spec).groups()
+    footer = (f"<footer>PAM: Draft specification {full}, {date}. Eduardo Arana (Arananet). "
               "Specification text CC BY 4.0, reference tooling Apache 2.0. Schemas: "
               f"<code>https://pam.arananet.net/schemas/{version}/&lt;object&gt;.schema.json</code>. Made with ANVIL, "
               'an open source software factory: <a href="https://anvil.arananet.net">anvil.arananet.net</a></footer>')

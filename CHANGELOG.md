@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.2.3, 2026-11-30
+
+One version number everywhere.
+
+- Before this release the documents carried pam_version 0.2.0 while the
+  packages and this file were at 0.2.2, and the REST binding said 0.2.0.
+  Now the specification, this file, pam_version, the REST binding and
+  both packages carry the same number, and tools/validate.py fails when
+  any of them differs.
+- SPEC.md section 16 states the model: compatibility is decided by
+  MAJOR.MINOR, a patch never invalidates a document of the same minor,
+  and a published schema changes within a minor only by adding optional
+  members.
+- New vector EV-009: a document produced under an earlier patch of a
+  supported minor version verifies. 110 vectors in total.
+- Correction to the 0.2.2 entry, which said the v0.2 schema directory
+  "had not been published yet". That was not verified. What holds is
+  that the change adds one optional member, which section 16 allows.
+- No verification rule changes. Documents produced under 0.2.0 to 0.2.2
+  still verify.
+
 ## 0.2.2, 2026-11-30
 
 - Packages. The reference library moved from tools/ into the
@@ -12,7 +33,7 @@
   key and endorsed by the pinned one through previous_anchor_signature,
   an optional member of the Operator Profile. Ten new vectors, in
   both verifiers: 109 in total. The v0.2 schema directory gains this
-  optional member; it had not been published yet.
+  optional member (see the correction in 0.2.3).
 - CONTRIBUTING.md.
 - OpenSpec: openspec/specs/ is a requirement index of 36 requirements
   in 8 capabilities. Each names its SPEC.md section and the conformance

@@ -1,6 +1,6 @@
 {
   "id": "go2-01",
-  "pam_version": "0.2.0",
+  "pam_version": "0.2.3",
   "vendor": "Unitree",
   "model": "Go2",
   "form_factor": "quadruped",
