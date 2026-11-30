@@ -44,6 +44,12 @@ not exist mean that none was found, not that none exists. Items marked
   foundation for an MCP layer. No installable vendor MCP server was
   found. The announcement is known here from search coverage only: the
   original post could not be retrieved.
+- Unitree publishes its SDK2 for Python as open source; commit 814556d
+  was read for the adapter in this repository. It offers high-level
+  motion calls, a stop, and telemetry with velocity and position, and
+  no fleet or mission layer.
+- Tesla: no public Optimus SDK, API, simulator or fleet interface was
+  found. Known here from secondary sources only.
 - No vendor-official MCP server was found for Unitree, Agility, Figure
   or AMR OEMs (not re-checked).
 - Standards: VDA 5050 3.0 (released 2026, adds freely navigating
@@ -431,6 +437,8 @@ these holds, and report the code:
 - revocation_unavailable: the list held by the edge passed next_update
   and no newer one arrived.
 - supervision_lost: T3 only, no valid heartbeat within the allowed age.
+- telemetry_lost: the edge has no current telemetry to check the limits
+  against. It MUST NOT continue blind.
 
 A pause moves the mission to blocked. Resuming after any of these codes
 requires a human decision. The safe state itself is defined by the
@@ -546,10 +554,15 @@ consumed and the mission stays approved. If contact is lost after the
 dispatch request was sent, the outcome is unknown and the mission ends
 in needs_recovery.
 
+An adapter MUST refuse, before it starts, a local routine that commands
+more than the mandate allows.
+
 In this repository: adapters/orbit/ drives Boston Dynamics Orbit
-through the vendor's own client library and is tested against a local
-stand-in for Orbit, not a real instance. reference/server.py implements
-the REST binding of section 14.1.
+through the vendor's own client library, and adapters/unitree/ drives a
+Unitree Go2 through the vendor's SDK over DDS, enforcing the speed limit
+from the robot's own telemetry. Both are tested against local stand-ins,
+not real systems. reference/server.py implements the REST binding of
+section 14.1.
 
 An adapter MUST NOT expose vendor low-level primitives (joint commands,
 raw velocity) to agents through this protocol. It composes them into
@@ -703,10 +716,12 @@ into the canonical schema, and each consumer integrates once against it.
 
 Stated plainly, so that nobody mistakes this draft for more than it is.
 
-- No field test. The Orbit adapter sends real requests through the
-  vendor's client library, but only a local stand-in has answered them.
-  Nothing here has driven a real Orbit instance or a robot. The Unitree
-  adapter is still simulated.
+- No field test. Both adapters send real requests through the vendors'
+  own client code, but only local stand-ins have answered them. Nothing
+  here has driven a real Orbit instance or a real robot.
+- The Unitree adapter enforces speed from telemetry and, given a
+  zone_of function, zones. Payload is not measured. Its reaction time
+  was measured against a stand-in on one machine, not on a real link.
 - The Orbit web API, as far as the vendor client shows, offers neither
   telemetry during a run nor a stop. The Orbit adapter therefore
   enforces the time, revocation and supervision limits only, delegates
