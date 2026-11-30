@@ -1,12 +1,12 @@
 {
   "id": "mdt-2026-0001",
-  "pam_version": "0.2.3",
+  "pam_version": "0.2.4",
   "issuer": "op-arananet-demo",
   "authorized_agent": "agent:planner-1",
-  "robot_id": "spot-01",
+  "robot_id": "alpha-01",
   "skill_id": "inspect_asset",
   "skill_version": "1.2.0",
-  "skill_digest": "sha256:c994f56ec1e872c2a9529e14aced778651a33e12ab537a49b060f5aff7c3e29c",
+  "skill_digest": "sha256:c0d004b3e3642309de95009d8fa5afefbb18c0e9502614238a6ed768282a0615",
   "site": "plant-demo",
   "zone": "bay-3",
   "target_asset": "PUMP-104",
@@ -32,15 +32,15 @@
   "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0001/revoke",
   "status": "consumed",
   "mission_id": "msn-2026-0001",
-  "mission_digest": "sha256:10e8ef113b60021e2913bea291dbb380a93758ae4242f741024cde049910ab42",
+  "mission_digest": "sha256:b71d4aae301797bcd91e41b7651d10b7506ccda5326d24ae077d16160d3c2c24",
   "policy_decision_id": "pd-2026-0001",
-  "policy_decision_digest": "sha256:b0317e5992d97c42f907c8a448dbd6e0d6a9dc7f8bb5ffb3c58c892294810419",
+  "policy_decision_digest": "sha256:54193550a2a4a5422bfaa141cbc24a8bb5cfa32fbd192ecb77c2c51bc191b290",
   "signers": [
     {
       "identity": "human:site-supervisor",
       "kid": "supervisor-1",
       "signed_at": "2026-11-29T14:01:00Z",
-      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..QOsizncz7Ji1wHzSUgpWznb2LkPPDrm71xB7y9ScWwP9tAQDu7l0A-Exhog5K2ViuBeE5RWhouDIqx-FV3KDCQ"
+      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..J8pPpA6J-rTVfVndmG5EIUz0hrkV2-RM3p-xOrz5hzeZycoQfivCLIwvdwl9yOKphdg5NkMhOj3JhLWDKQZgDA"
     }
   ]
 }

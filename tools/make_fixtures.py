@@ -46,10 +46,10 @@ def examples():
     write(ex / "operator-profile.json", profile)
     write(ex / "operator-profile-rotation.json", w.rotated_profile())
     write(ex / "revocation-list.json", w.revocation_list(mandates=["mdt-2026-0000"]))
-    write(ex / "robot-spot.json", w.ROBOTS["spot-01"])
-    write(ex / "robot-unitree.json", w.ROBOTS["go2-01"])
-    for name, rid, loco, terrain in [("spot", "spot-01", "quadruped walk, stairs", ["indoor", "concrete", "gravel"]),
-                                     ("unitree", "go2-01", "quadruped walk", ["indoor", "concrete"])]:
+    write(ex / "robot-alpha.json", w.ROBOTS["alpha-01"])
+    write(ex / "robot-bravo.json", w.ROBOTS["bravo-01"])
+    for name, rid, loco, terrain in [("alpha", "alpha-01", "quadruped walk, stairs", ["indoor", "concrete", "gravel"]),
+                                     ("bravo", "bravo-01", "quadruped walk", ["indoor", "concrete"])]:
         write(ex / f"capability-{name}.json", {
             "id": f"cap-{rid}", "pam_version": w.V, "robot_id": rid, "locomotion": loco,
             "terrain": terrain, "sensors": ["rgb camera", "thermal camera", "lidar"],
@@ -64,15 +64,15 @@ def examples():
     # The worked example: inspect PUMP-104 under a T2 mandate, closed with evidence.
     b = w.bundle()
     m, pd, md = b["mission"], b["policy_decision"], b["mandate"]
-    ev = evidence("ev-2026-0001", m, md["id"], "adapter-orbit-1",
+    ev = evidence("ev-2026-0001", m, md["id"], "adapter-fleet-1",
                   [("media/msn-2026-0001/photo-01.jpg", "photo", "image/jpeg"),
                    ("media/msn-2026-0001/thermal-01.png", "thermal", "image/png")],
                   readings=[{"name": "surface_temperature_c", "value": 61.4, "unit": "celsius"}])
     steps = [("proposed", -12, "agent:planner-1", "mission proposed"),
              ("approved", -9, "service:policy-engine", "policy decision allow_with_mandate, T2 mandate signed"),
-             ("dispatched", 0, "adapter:adapter-orbit-demo", "edge verification passed"),
-             ("running", 1, "adapter:adapter-orbit-demo", "robot left dock"),
-             ("completed", 11, "adapter:adapter-orbit-demo", "all required evidence recorded")]
+             ("dispatched", 0, "adapter:adapter-fleet-demo", "edge verification passed"),
+             ("running", 1, "adapter:adapter-fleet-demo", "robot left dock"),
+             ("completed", 11, "adapter:adapter-fleet-demo", "all required evidence recorded")]
     m.update(state="completed", policy_decision_id=pd["id"], mandate_id=md["id"],
              closed_at=w.at(minutes=11), evidence_refs=[ev["id"]],
              state_history=[{"state": s, "at": w.at(minutes=t), "actor": a, "reason": r}
@@ -92,7 +92,7 @@ def examples():
     g = w.bundle(mid="msn-2026-0002", skill="read_gauge", asset="GAUGE-12")
     gm = g["mission"]
     write(ex / "evidence-read-gauge.json", evidence(
-        "ev-2026-0002", gm, g["mandate"]["id"], "adapter-orbit-1",
+        "ev-2026-0002", gm, g["mandate"]["id"], "adapter-fleet-1",
         [("media/msn-2026-0002/photo-01.jpg", "photo", "image/jpeg")],
         kind="gauge_reading",
         claims=[{"claim": "gauge reads 4.2 bar", "confidence": 0.82, "threshold": 0.9,
@@ -109,10 +109,10 @@ def examples():
     audit(-11, "policy.decided", "service:policy-engine", "policy-decision", pd["id"],
           pam.digest("policy-decision", pd), {"decision": pd["decision"], "tier": "T2"})
     audit(-9, "mandate.signed", "human:site-supervisor", "mandate", md["id"], pam.digest("mandate", md))
-    audit(0, "mandate.verified", "adapter:adapter-orbit-demo", "mandate", md["id"],
-          pam.digest("mandate", md), {"result": "allowed", "robot_id": "spot-01"})
-    audit(9, "evidence.recorded", "adapter:adapter-orbit-demo", "evidence", ev["id"], pam.digest("evidence", ev))
-    audit(11, "mission.state_changed", "adapter:adapter-orbit-demo", "mission", m["id"], None,
+    audit(0, "mandate.verified", "adapter:adapter-fleet-demo", "mandate", md["id"],
+          pam.digest("mandate", md), {"result": "allowed", "robot_id": "alpha-01"})
+    audit(9, "evidence.recorded", "adapter:adapter-fleet-demo", "evidence", ev["id"], pam.digest("evidence", ev))
+    audit(11, "mission.state_changed", "adapter:adapter-fleet-demo", "mission", m["id"], None,
           {"from": "running", "to": "completed"})
     write(ex / "audit-log-inspect-pump.json", log)
     return profile, log
@@ -139,8 +139,8 @@ def edge_vectors():
     both = ("human:site-supervisor", "human:safety-officer")
 
     # ---- accepted
-    case("EV-001", "T2 mandate, one human signer, Boston Dynamics style adapter", w.bundle())
-    case("EV-002", "T2 mandate, same skill, Unitree style adapter", w.bundle(robot="go2-01"), robot_id="go2-01")
+    case("EV-001", "T2 mandate, one human signer, fleet manager adapter", w.bundle())
+    case("EV-002", "T2 mandate, same skill, edge agent adapter", w.bundle(robot="bravo-01"), robot_id="bravo-01")
     t3 = w.bundle(skill="transfer_component", asset="FIXTURE-7")
     hb = w.heartbeat(t3["mandate"])
     case("EV-003", "T3 mandate, two distinct human signers, supervisor heartbeat 5 seconds old", t3,
@@ -195,12 +195,12 @@ def edge_vectors():
     case("EV-113", "a human proposes a mission and signs its mandate",
          custom(requester="human:site-supervisor"), "self_approval")
     case("EV-114", "the policy engine signs the mandate", custom(signers=("service:policy-engine",)), "self_approval")
-    case("EV-115", "mandate signed with an adapter key", custom(signers=("adapter:adapter-orbit-demo",)), "key_not_authorized")
+    case("EV-115", "mandate signed with an adapter key", custom(signers=("adapter:adapter-fleet-demo",)), "key_not_authorized")
     case("EV-116", "T3 co-signed by a key limited to T2",
          custom(skill="transfer_component", signers=("human:site-supervisor", "human:shift-lead")), "key_not_authorized")
     case("EV-117", "mandate signed outside the validity period of the key",
          custom(signers=("human:contractor",)), "key_not_authorized")
-    m = w.mission(site="plant-north", robot="spot-01"); pd = w.decide(m)
+    m = w.mission(site="plant-north", robot="alpha-01"); pd = w.decide(m)
     case("EV-118", "signer key is scoped to another site",
          {"mission": m, "policy_decision": pd, "mandate": w.mandate(m, pd)}, "key_not_authorized", site="plant-north")
     def ghost(md):
@@ -234,8 +234,8 @@ def edge_vectors():
          custom(skill="transfer_component", signers=both, md_kw={"ends": w.at(minutes=90)}), "mandate_invalid")
 
     # ---- scope
-    case("EV-140", "bundle for another robot presented to this one", w.bundle(), "scope_mismatch", robot_id="go2-01")
-    case("EV-141", "mandate names another robot", custom(mutate=setter(robot_id="go2-01")), "scope_mismatch")
+    case("EV-140", "bundle for another robot presented to this one", w.bundle(), "scope_mismatch", robot_id="bravo-01")
+    case("EV-141", "mandate names another robot", custom(mutate=setter(robot_id="bravo-01")), "scope_mismatch")
     case("EV-142", "mandate names another skill version", custom(mutate=setter(skill_version="1.1.0")), "scope_mismatch")
     case("EV-143", "mandate names another zone", custom(mutate=setter(zone="bay-7")), "scope_mismatch")
     case("EV-144", "mandate authorizes another agent", custom(mutate=setter(authorized_agent="agent:planner-2")), "scope_mismatch")

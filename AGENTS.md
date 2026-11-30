@@ -144,3 +144,9 @@ An adapter that cannot stop its robot must not start it. In adapter code,
 take vendor endpoints and field names only from the vendor's own client
 or documentation, name the version, and mark anything inferred as an
 assumption. Never claim a field test that did not happen.
+
+Vendor and product names belong only in `adapters/`, in SPEC.md section 2
+and in the CHANGELOG. Everywhere else describe the kind of system (a
+fleet manager, a robot SDK): `python3 tools/validate.py` fails otherwise.
+Never use a vendor's name to promote PAM. Before depending on vendor
+software, read its licence and record it in the adapter README.

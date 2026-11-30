@@ -1,5 +1,18 @@
 # PAM adapter for Unitree Go2
 
+> PAM is an independent project. It is not affiliated with, sponsored by
+> or endorsed by any robot vendor. Company and product names are
+> trademarks of their respective owners and appear only where they are
+> needed to identify the system an adapter talks to.
+
+## Vendor software and its licence
+
+This adapter uses `unitree_sdk2_python`, published by Unitree Robotics
+under the BSD 3-Clause licence. It is not redistributed here: you clone
+it yourself. That licence forbids using the name of the copyright holder
+to endorse or promote products derived from the software without prior
+written permission.
+
 Unitree has no fleet manager, so this adapter is the edge agent. It
 verifies a PAM dispatch bundle, then composes the vendor's high-level
 primitives into a qualified skill locally, watches the robot's own

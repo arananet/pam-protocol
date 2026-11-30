@@ -1,6 +1,6 @@
 # PAM: Physical Action Mandate Protocol, Specification v0.2 (Draft)
 
-Status: Draft proposal, version 0.2.3, 2026-11-30. Author: Eduardo Arana (Arananet).
+Status: Draft proposal, version 0.2.4, 2026-11-30. Author: Eduardo Arana (Arananet).
 License target: specification text CC BY 4.0, reference code Apache 2.0.
 This is a proposal, not an adopted standard.
 
@@ -125,7 +125,8 @@ are implementations, never interfaces: an agent calls a skill, never a
 VLM, a VLA or a custom model directly.
 
 Three skill implementation types, one contract:
-- A. Deterministic: e.g. a Spot Autowalk mission executed via Orbit.
+- A. Deterministic: e.g. a pre-recorded inspection mission run by a
+  vendor's fleet manager.
 - B. Perception: VLMs and custom detectors. Input is media, output is a
   structured claim, never an action (section 11.2).
 - C. Learned policy (VLA): assigned a goal plus constraints, executed
@@ -523,10 +524,10 @@ and the threshold of the skill that produced it.
   review record (reviewer, reviewed_at, decision) inside the claim.
 
 ### 11.3 Model scenarios
-1. Spot + VLM gauge reading: the VLM returns a reading with confidence
+1. Quadruped + VLM gauge reading: the VLM returns a reading with confidence
    0.82 against a skill threshold of 0.90. The claim stays unverified:
    the capture is retaken or escalated to a human. Raw photo kept.
-2. Unitree + custom edge detector: a site-specific thermal anomaly model
+2. Edge-managed robot + custom detector: a site-specific thermal anomaly model
    runs on an edge gateway, offline. Evidence syncs when connectivity
    returns. The mandate can only start while the revocation list held at
    the edge is fresh (section 8.5).
@@ -584,9 +585,10 @@ in needs_recovery.
 An adapter MUST refuse, before it starts, a local routine that commands
 more than the mandate allows.
 
-In this repository: adapters/orbit/ drives Boston Dynamics Orbit
-through the vendor's own client library, and adapters/unitree/ drives a
-Unitree Go2 through the vendor's SDK over DDS, enforcing the speed limit
+In this repository there are two adapters, each named after the system
+it talks to: adapters/orbit/ drives a vendor's fleet manager through
+that vendor's own client library, and adapters/unitree/ drives a
+quadruped through its vendor's SDK over DDS, enforcing the speed limit
 from the robot's own telemetry. Both are tested against local stand-ins,
 not real systems. reference/server.py implements the REST binding of
 section 14.1.
@@ -595,20 +597,21 @@ An adapter MUST NOT expose vendor low-level primitives (joint commands,
 raw velocity) to agents through this protocol. It composes them into
 qualified skills locally.
 
-Reference pair:
-- Boston Dynamics (top-down, fleet-first): Orbit REST API for missions,
-  fleet state and captured data; Spot SDK at the robot. The canonical
-  skill maps to a pre-recorded Autowalk mission in Orbit.
-- Unitree (bottom-up, robot-first): no Orbit-equivalent fleet manager.
-  Adapter is an edge agent over SDK2/DDS or ROS 2. Low-level primitives
-  exposed by community MCPs (stand_up, walk_with_velocity, move_joints)
-  must never be exposed to agents through this protocol.
+Two shapes of vendor stack, and the adapter each one needs:
+- Fleet-first (top-down): the vendor offers a fleet manager with an API
+  for missions, fleet state and captured data. The canonical skill maps
+  to a mission pre-recorded in that fleet manager.
+- Robot-first (bottom-up): the vendor offers a robot SDK and no fleet
+  manager. The adapter is an edge agent over that SDK. Low-level
+  primitives such as stand_up, walk_with_velocity or move_joints must
+  never be exposed to agents through this protocol.
 
 Worked example, skill inspect_asset(asset, captures=[photo, thermal]):
 the agent names no vendor. The registry selects a qualified robot by
-capability, location and battery. A Spot executes via Orbit; a Unitree
-executes via its edge adapter. Both return the same Evidence object,
-under the same mandate rules and the same audit trail.
+capability, location and battery. One robot executes through its
+vendor's fleet manager; another through its edge adapter. Both return
+the same Evidence object, under the same mandate rules and the same
+audit trail.
 
 ## 14. Bindings
 
@@ -744,6 +747,11 @@ into the canonical schema, and each consumer integrates once against it.
   schemas remain normative.
 - The verifiers are packaged for use without this repository:
   pam-protocol for Python and for Node.js.
+- This is an independent project, not affiliated with, sponsored by or
+  endorsed by any vendor. Company and product names are trademarks of
+  their owners. They appear in section 2, to describe the landscape, and
+  in the documentation of each adapter, to identify the system it talks
+  to.
 - Governance: public issues and proposals, maintainer review, semantic
   versioning. Formal standardization (foundation or SDO) is a later step
   that follows adoption, not a prerequisite.
@@ -760,13 +768,15 @@ Stated plainly, so that nobody mistakes this draft for more than it is.
 
 - No field test. Both adapters send real requests through the vendors'
   own client code, but only local stand-ins have answered them. Nothing
-  here has driven a real Orbit instance or a real robot.
-- The Unitree adapter enforces speed from telemetry and, given a
-  zone_of function, zones. Payload is not measured. Its reaction time
-  was measured against a stand-in on one machine, not on a real link.
-- The Orbit web API, as far as the vendor client shows, offers neither
-  telemetry during a run nor a stop. The Orbit adapter therefore
-  enforces the time, revocation and supervision limits only, delegates
+  here has driven a real fleet manager or a real robot.
+- The robot SDK adapter (adapters/unitree/) enforces speed from
+  telemetry and, given a zone_of function, zones. Payload is not
+  measured. Its reaction time was measured against a stand-in on one
+  machine, not on a real link.
+- The fleet manager API used by adapters/orbit/, as far as the vendor
+  client shows, offers neither telemetry during a run nor a stop. That
+  adapter therefore enforces the time, revocation and supervision
+  limits only, delegates
   the stop to the integrator, and is below L1 until speed and zone are
   enforced at the robot.
 - One author. The second verifier covers sections 8, 9, 10 and 12, and

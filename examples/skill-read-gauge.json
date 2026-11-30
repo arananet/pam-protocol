@@ -1,6 +1,6 @@
 {
   "id": "read_gauge",
-  "pam_version": "0.2.3",
+  "pam_version": "0.2.4",
   "version": "1.0.0",
   "name": "Read gauge",
   "description": "Capture a photo of an analog gauge and return its reading as a structured claim.",
@@ -25,7 +25,7 @@
     {
       "model_id": "gauge-reader",
       "version": "2.3.1",
-      "digest": "sha256:e4f43b8845a466e2309f0c0ec9b0b9a9ccff3f2c5ae1ca1537d1dede55ce59b3"
+      "digest": "sha256:080c079922f3aa680bbbe23ab7a7bf6321a192f37e18e40cdb64e4aa13702971"
     }
   ]
 }

@@ -30,8 +30,8 @@ from mandate_checks import semantic_errors
 SCHEMAS = {p.name.replace(".schema.json", ""): Draft202012Validator(json.loads(p.read_text()))
            for p in (ROOT / "schemas").glob("*.schema.json")}
 DEMO_TOKENS = {"demo-agent": "agent:planner-1", "demo-supervisor": "human:site-supervisor",
-               "demo-safety": "human:safety-officer", "demo-orbit": "adapter:adapter-orbit-demo",
-               "demo-unitree": "adapter:adapter-unitree-edge-demo"}
+               "demo-safety": "human:safety-officer", "demo-fleet-adapter": "adapter:adapter-fleet-demo",
+               "demo-edge-adapter": "adapter:adapter-edge-demo"}
 
 class Problem(Exception):
     def __init__(self, status, title, codes=()):

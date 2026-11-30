@@ -1,5 +1,5 @@
 {
-  "pam_version": "0.2.3",
+  "pam_version": "0.2.4",
   "mandate_id": "mdt-2026-0003",
   "mission_id": "msn-2026-0003",
   "supervisor": "human:safety-officer",
@@ -8,6 +8,6 @@
     "identity": "human:safety-officer",
     "kid": "safety-officer-1",
     "signed_at": "2026-11-29T14:09:55Z",
-    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowOTo1NVoiLCJ0eXAiOiJwYW0tc3VwZXJ2aXNpb24taGVhcnRiZWF0K2p3cyJ9..4BYxcjeJm5vZ35BH-aMu12vSMWxx42UnsHtkCKWqPyVcPx_9OHomgMpgn8KQd2LC-3mqn87wc0f-ZqbMMMTvBg"
+    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowOTo1NVoiLCJ0eXAiOiJwYW0tc3VwZXJ2aXNpb24taGVhcnRiZWF0K2p3cyJ9..UgpETEm9jbW9g2zw4gdGN16VcnQIt_cZYNRa0R927wyi6CPvc88J__mcP2_i0mvbSvycy-UZ23VPy8IFMhypCw"
   }
 }

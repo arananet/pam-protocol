@@ -18,7 +18,7 @@ a{color:#0b5cad}
 table{border-collapse:collapse;margin:1em 0;font-size:.93em;display:block;overflow-x:auto}th,td{border:1px solid #8886;padding:.35em .6em;text-align:left;vertical-align:top}
 </style></head><body>
 <h1>PAM: Physical Action Mandate Protocol, Specification v0.2 (Draft)</h1>
-<p>Status: Draft proposal, version 0.2.3, 2026-11-30. Author: Eduardo Arana (Arananet).
+<p>Status: Draft proposal, version 0.2.4, 2026-11-30. Author: Eduardo Arana (Arananet).
 License target: specification text CC BY 4.0, reference code Apache 2.0.
 This is a proposal, not an adopted standard.</p>
 <h2>1. Purpose</h2>
@@ -54,11 +54,11 @@ evidence. Never a control loop.</p>
   <text x="380" y="226" text-anchor="middle" font-weight="bold" fill="#111">VENDOR ADAPTERS (one per vendor)</text>
   <text x="380" y="246" text-anchor="middle" fill="#333">translate the canonical schema to each vendor stack, and back</text>
   <rect x="20" y="284" width="168" height="62" rx="8" fill="#fff" stroke="#999"/>
-  <text x="104" y="308" text-anchor="middle" font-weight="bold" fill="#111">Boston Dynamics</text>
-  <text x="104" y="328" text-anchor="middle" fill="#333">Orbit REST &#183; Spot SDK</text>
+  <text x="104" y="308" text-anchor="middle" font-weight="bold" fill="#111">Fleet-first vendor</text>
+  <text x="104" y="328" text-anchor="middle" fill="#333">fleet manager API</text>
   <rect x="204" y="284" width="168" height="62" rx="8" fill="#fff" stroke="#999"/>
-  <text x="288" y="308" text-anchor="middle" font-weight="bold" fill="#111">Unitree</text>
-  <text x="288" y="328" text-anchor="middle" fill="#333">Edge agent &#183; SDK2 / DDS</text>
+  <text x="288" y="308" text-anchor="middle" font-weight="bold" fill="#111">Robot-first vendor</text>
+  <text x="288" y="328" text-anchor="middle" fill="#333">edge agent &#183; robot SDK</text>
   <rect x="388" y="284" width="168" height="62" rx="8" fill="#fff" stroke="#999"/>
   <text x="472" y="308" text-anchor="middle" font-weight="bold" fill="#111">ROS 2 fleets</text>
   <text x="472" y="328" text-anchor="middle" fill="#333">ROS 2 &#183; Open-RMF</text>
@@ -196,7 +196,8 @@ are implementations, never interfaces: an agent calls a skill, never a
 VLM, a VLA or a custom model directly.</p>
 <p>Three skill implementation types, one contract:</p>
 <ul>
-<li>A. Deterministic: e.g. a Spot Autowalk mission executed via Orbit.</li>
+<li>A. Deterministic: e.g. a pre-recorded inspection mission run by a
+vendor&#x27;s fleet manager.</li>
 <li>B. Perception: VLMs and custom detectors. Input is media, output is a
 structured claim, never an action (section 11.2).</li>
 <li>C. Learned policy (VLA): assigned a goal plus constraints, executed
@@ -549,10 +550,10 @@ review record (reviewer, reviewed_at, decision) inside the claim.</li>
 </ul>
 <h3>11.3 Model scenarios</h3>
 <ol>
-<li>Spot + VLM gauge reading: the VLM returns a reading with confidence
+<li>Quadruped + VLM gauge reading: the VLM returns a reading with confidence
 0.82 against a skill threshold of 0.90. The claim stays unverified:
 the capture is retaken or escalated to a human. Raw photo kept.</li>
-<li>Unitree + custom edge detector: a site-specific thermal anomaly model
+<li>Edge-managed robot + custom detector: a site-specific thermal anomaly model
 runs on an edge gateway, offline. Evidence syncs when connectivity
 returns. The mandate can only start while the revocation list held at
 the edge is fresh (section 8.5).</li>
@@ -603,30 +604,32 @@ dispatch request was sent, the outcome is unknown and the mission ends
 in needs_recovery.</p>
 <p>An adapter MUST refuse, before it starts, a local routine that commands
 more than the mandate allows.</p>
-<p>In this repository: adapters/orbit/ drives Boston Dynamics Orbit
-through the vendor&#x27;s own client library, and adapters/unitree/ drives a
-Unitree Go2 through the vendor&#x27;s SDK over DDS, enforcing the speed limit
+<p>In this repository there are two adapters, each named after the system
+it talks to: adapters/orbit/ drives a vendor&#x27;s fleet manager through
+that vendor&#x27;s own client library, and adapters/unitree/ drives a
+quadruped through its vendor&#x27;s SDK over DDS, enforcing the speed limit
 from the robot&#x27;s own telemetry. Both are tested against local stand-ins,
 not real systems. reference/server.py implements the REST binding of
 section 14.1.</p>
 <p>An adapter MUST NOT expose vendor low-level primitives (joint commands,
 raw velocity) to agents through this protocol. It composes them into
 qualified skills locally.</p>
-<p>Reference pair:</p>
+<p>Two shapes of vendor stack, and the adapter each one needs:</p>
 <ul>
-<li>Boston Dynamics (top-down, fleet-first): Orbit REST API for missions,
-fleet state and captured data; Spot SDK at the robot. The canonical
-skill maps to a pre-recorded Autowalk mission in Orbit.</li>
-<li>Unitree (bottom-up, robot-first): no Orbit-equivalent fleet manager.
-Adapter is an edge agent over SDK2/DDS or ROS 2. Low-level primitives
-exposed by community MCPs (stand_up, walk_with_velocity, move_joints)
-must never be exposed to agents through this protocol.</li>
+<li>Fleet-first (top-down): the vendor offers a fleet manager with an API
+for missions, fleet state and captured data. The canonical skill maps
+to a mission pre-recorded in that fleet manager.</li>
+<li>Robot-first (bottom-up): the vendor offers a robot SDK and no fleet
+manager. The adapter is an edge agent over that SDK. Low-level
+primitives such as stand_up, walk_with_velocity or move_joints must
+never be exposed to agents through this protocol.</li>
 </ul>
 <p>Worked example, skill inspect_asset(asset, captures=[photo, thermal]):
 the agent names no vendor. The registry selects a qualified robot by
-capability, location and battery. A Spot executes via Orbit; a Unitree
-executes via its edge adapter. Both return the same Evidence object,
-under the same mandate rules and the same audit trail.</p>
+capability, location and battery. One robot executes through its
+vendor&#x27;s fleet manager; another through its edge adapter. Both return
+the same Evidence object, under the same mandate rules and the same
+audit trail.</p>
 <h2>14. Bindings</h2>
 <p>The protocol is transport-agnostic. Transport authentication identifies
 the caller; it never replaces an object signature.</p>
@@ -750,6 +753,11 @@ conformance vectors or tests that prove it. This document and the
 schemas remain normative.</li>
 <li>The verifiers are packaged for use without this repository:
 pam-protocol for Python and for Node.js.</li>
+<li>This is an independent project, not affiliated with, sponsored by or
+endorsed by any vendor. Company and product names are trademarks of
+their owners. They appear in section 2, to describe the landscape, and
+in the documentation of each adapter, to identify the system it talks
+to.</li>
 <li>Governance: public issues and proposals, maintainer review, semantic
 versioning. Formal standardization (foundation or SDO) is a later step
 that follows adoption, not a prerequisite.</li>
@@ -765,13 +773,15 @@ that follows adoption, not a prerequisite.</li>
 <ul>
 <li>No field test. Both adapters send real requests through the vendors&#x27;
 own client code, but only local stand-ins have answered them. Nothing
-here has driven a real Orbit instance or a real robot.</li>
-<li>The Unitree adapter enforces speed from telemetry and, given a
-zone_of function, zones. Payload is not measured. Its reaction time
-was measured against a stand-in on one machine, not on a real link.</li>
-<li>The Orbit web API, as far as the vendor client shows, offers neither
-telemetry during a run nor a stop. The Orbit adapter therefore
-enforces the time, revocation and supervision limits only, delegates
+here has driven a real fleet manager or a real robot.</li>
+<li>The robot SDK adapter (adapters/unitree/) enforces speed from
+telemetry and, given a zone_of function, zones. Payload is not
+measured. Its reaction time was measured against a stand-in on one
+machine, not on a real link.</li>
+<li>The fleet manager API used by adapters/orbit/, as far as the vendor
+client shows, offers neither telemetry during a run nor a stop. That
+adapter therefore enforces the time, revocation and supervision
+limits only, delegates
 the stop to the integrator, and is below L1 until speed and zone are
 enforced at the robot.</li>
 <li>One author. The second verifier covers sections 8, 9, 10 and 12, and
@@ -797,5 +807,5 @@ signatures to be registered; none is.</li>
 <li>Relationship mapping to ISO 21423 fleets for AMR-only deployments.</li>
 </ul>
 
-<footer>PAM: Draft specification 0.2.3, 2026-11-30. Eduardo Arana (Arananet). Specification text CC BY 4.0, reference tooling Apache 2.0. Schemas: <code>https://pam.arananet.net/schemas/v0.2/&lt;object&gt;.schema.json</code>. Made with ANVIL, an open source software factory: <a href="https://anvil.arananet.net">anvil.arananet.net</a></footer>
+<footer>PAM: Draft specification 0.2.4, 2026-11-30. Eduardo Arana (Arananet). Specification text CC BY 4.0, reference tooling Apache 2.0. Schemas: <code>https://pam.arananet.net/schemas/v0.2/&lt;object&gt;.schema.json</code>. Made with ANVIL, an open source software factory: <a href="https://anvil.arananet.net">anvil.arananet.net</a></footer>
 </body></html>

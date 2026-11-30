@@ -40,9 +40,9 @@ writes tool-specific files and is left to each contributor.
 | --- | --- | --- |
 | signatures-and-trust | 8 | conformance vectors |
 | edge-verification | 9 | conformance vectors |
-| continuous-enforcement | 10 | conformance vectors, Unitree adapter test |
+| continuous-enforcement | 10 | conformance vectors, robot SDK adapter test |
 | audit-log | 12 | conformance vectors |
 | mission-lifecycle | 5 | reference flow, REST test |
 | evidence-and-claims | 11 | reference flow, REST test |
 | rest-binding | 14.1 | REST test |
-| adapters | 13 | Orbit and Unitree adapter tests |
+| adapters | 13 | the two adapter tests |

@@ -64,6 +64,11 @@ environments. A pull request with a red check is not reviewed.
 - Vendor endpoints or field names that do not come from the vendor's own
   client or documentation, with the version named.
 - A claim of a field test that did not happen.
+- A vendor or product name outside `adapters/`, the landscape section of
+  SPEC.md and the CHANGELOG. Elsewhere, describe the kind of system.
+  `python3 tools/validate.py` enforces this.
+- A dependency on vendor software whose licence you have not read. Name
+  the software and its licence in the adapter README.
 - Credentials, real site data, real robot identifiers, or anything that
   belongs to an employer. Examples use demo data and public test keys.
 - Em dashes. Use commas, colons or periods.

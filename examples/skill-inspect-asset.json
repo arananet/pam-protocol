@@ -1,6 +1,6 @@
 {
   "id": "inspect_asset",
-  "pam_version": "0.2.3",
+  "pam_version": "0.2.4",
   "version": "1.2.0",
   "name": "Inspect asset",
   "description": "Navigate to a named asset, capture photo and thermal evidence, return to dock.",

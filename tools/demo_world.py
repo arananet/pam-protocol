@@ -35,8 +35,8 @@ KEYS = {
     "safety-officer-1": ("human:safety-officer", ["mandate_signing", "supervision"], {"max_tier": "T3"}),
     "shift-lead-1": ("human:shift-lead", ["mandate_signing"], {"max_tier": "T2"}),
     "contractor-2025": ("human:contractor", ["mandate_signing"], {"max_tier": "T2"}),
-    "adapter-orbit-1": ("adapter:adapter-orbit-demo", ["evidence_signing"], {}),
-    "adapter-unitree-1": ("adapter:adapter-unitree-edge-demo", ["evidence_signing"], {}),
+    "adapter-fleet-1": ("adapter:adapter-fleet-demo", ["evidence_signing"], {}),
+    "adapter-edge-1": ("adapter:adapter-edge-demo", ["evidence_signing"], {}),
     "audit-log-1": ("service:audit-log", ["audit_signing"], {}),
 }
 KID_OF = {identity: kid for kid, (identity, _, _) in reversed(KEYS.items())}
@@ -76,9 +76,9 @@ def operator_profile(issued="2026-11-28T00:00:00Z", expires="2026-12-28T00:00:00
                       for n, p_ in [("Fleet", "robots"), ("Mission", "missions"),
                                     ("Evidence", "evidence"), ("Audit", "audit/events")]],
          "bindings": ["rest", "mcp"],
-         "adapters": [{"adapter_id": "adapter-orbit-demo", "vendor": "Boston Dynamics",
+         "adapters": [{"adapter_id": "adapter-fleet-demo", "vendor": "Example Fleet Robotics",
                        "conformance_level": "L1"},
-                      {"adapter_id": "adapter-unitree-edge-demo", "vendor": "Unitree",
+                      {"adapter_id": "adapter-edge-demo", "vendor": "Example Edge Robotics",
                        "conformance_level": "L1"}],
          "signing_keys": keys,
          "revocation": {"list_endpoint": "https://pam.arananet.net/demo/v0.2/revocations",
@@ -153,19 +153,19 @@ def skill_digest(skill_id):
     return pam.sha256_digest(pam.jcs(SKILLS[skill_id]))
 
 ROBOTS = {
-    "spot-01": {"id": "spot-01", "pam_version": V, "vendor": "Boston Dynamics", "model": "Spot",
+    "alpha-01": {"id": "alpha-01", "pam_version": V, "vendor": "Example Fleet Robotics", "model": "QF-1",
                 "form_factor": "quadruped", "site": "plant-demo", "zone": "bay-3",
                 "state": "idle", "battery_percent": 87, "health": "ok",
-                "adapter_id": "adapter-orbit-demo", "capability_refs": ["cap-spot-01"],
+                "adapter_id": "adapter-fleet-demo", "capability_refs": ["cap-alpha-01"],
                 "updated_at": at(minutes=-1)},
-    "go2-01": {"id": "go2-01", "pam_version": V, "vendor": "Unitree", "model": "Go2",
+    "bravo-01": {"id": "bravo-01", "pam_version": V, "vendor": "Example Edge Robotics", "model": "QE-1",
                "form_factor": "quadruped", "site": "plant-demo", "zone": "bay-3",
                "state": "idle", "battery_percent": 64, "health": "ok",
-               "adapter_id": "adapter-unitree-edge-demo", "capability_refs": ["cap-go2-01"],
+               "adapter_id": "adapter-edge-demo", "capability_refs": ["cap-bravo-01"],
                "updated_at": at(minutes=-1)},
 }
 
-def mission(mid="msn-2026-0001", skill="inspect_asset", robot="spot-01",
+def mission(mid="msn-2026-0001", skill="inspect_asset", robot="alpha-01",
             requester="agent:planner-1", asset="PUMP-104", **over):
     m = {"id": mid, "pam_version": V, "skill_id": skill,
          "skill_version": SKILLS[skill]["version"], "robot_id": robot, "site": "plant-demo",
@@ -248,7 +248,7 @@ def bundle(tier_signers=None, **kw):
     md = mandate(m, pd, signers=signers, binding="standing" if req == "T1" else "mission")
     return {"mission": m, "policy_decision": pd, "mandate": md}
 
-def context(robot="spot-01", **over):
+def context(robot="alpha-01", **over):
     ctx = {"now": at(), "clock_trusted": True, "robot_id": robot, "site": "plant-demo",
            "supported_versions": ["0.2"], "trust_anchor": trust_anchor(),
            "operator_profile": operator_profile(), "revocation_list": revocation_list(),
