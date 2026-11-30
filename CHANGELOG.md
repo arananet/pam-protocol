@@ -34,6 +34,8 @@ Vendor names and licences.
   PyPI and npm, Python module physical_action_mandate (was
   pam-protocol and pam_protocol). The command stays pam-verify and the
   document member stays pam_version.
+- The packages are not published yet. The README now gives install
+  instructions that work today, from the repository at the v0.2.4 tag.
 
 ## 0.2.3, 2026-11-30
 

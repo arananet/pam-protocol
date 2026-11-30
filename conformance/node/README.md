@@ -11,6 +11,10 @@ reference, and both must agree on every conformance vector.
 npm install physical-action-mandate
 ```
 
+Not on npm yet. Until the first release is published there, copy
+`verify.mjs` from this directory: it is a single file with no
+dependencies, and you import from it directly.
+
 ```js
 import { edgeVerify, envelopeViolations, profileSignedBy, auditBroken, canonical } from "physical-action-mandate";
 
