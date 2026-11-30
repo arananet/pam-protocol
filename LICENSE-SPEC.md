@@ -1,6 +1,6 @@
 # License of the specification text
 
-The PAM specification text is licensed under the Creative Commons
+The Physical Action Mandate Protocol (PAM) specification text is licensed under the Creative Commons
 Attribution 4.0 International License (SPDX identifier: CC-BY-4.0).
 
 This covers SPEC.md, AGENTS.md, the prose of README.md and CHANGELOG.md,
@@ -13,7 +13,7 @@ and indicate whether changes were made.
 
 Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
 
-Attribution: "PAM: Physical Action Mandate Protocol", Eduardo Arana
+Attribution: "Physical Action Mandate Protocol", Eduardo Arana
 (Arananet), https://pam.arananet.net
 
 Everything else in this repository, including the reference library,

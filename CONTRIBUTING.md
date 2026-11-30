@@ -1,6 +1,7 @@
-# Contributing to PAM
+# Contributing to the Physical Action Mandate Protocol
 
-PAM authorizes physical action, so changes are held to a simple rule:
+The Physical Action Mandate Protocol (PAM) authorizes physical action, so changes are
+held to a simple rule:
 the specification says it first, both verifiers agree on it, and a
 vector proves it.
 
@@ -23,7 +24,7 @@ vector proves it.
 2. The JSON Schema, if an object changes. A published schema version
    under site/schemas/ is never edited: add a version directory.
 3. A conformance vector that fails without the change.
-4. Both verifiers: `pam_protocol/` and `conformance/node/verify.mjs`.
+4. Both verifiers: `physical_action_mandate/` and `conformance/node/verify.mjs`.
    They must report the same codes.
 5. Fixtures, regenerated, never edited by hand:
    `python3 tools/make_fixtures.py`.
@@ -59,7 +60,7 @@ environments. A pull request with a red check is not reviewed.
 - An extension that widens a mandate, lowers a risk class or bypasses
   the policy gate. Extensions add data, never authority.
 - A verification rule in one verifier only, or without a vector.
-- A dependency in `pam_protocol/` or in the Node.js verifier. Both use
+- A dependency in `physical_action_mandate/` or in the Node.js verifier. Both use
   their standard library only, so that a robot vendor can audit them.
 - Vendor endpoints or field names that do not come from the vendor's own
   client or documentation, with the version named.

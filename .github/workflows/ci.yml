@@ -37,7 +37,7 @@ jobs:
         run: |
           (cd conformance/node && npm pack --silent --pack-destination "$RUNNER_TEMP")
           mkdir "$RUNNER_TEMP/app" && cd "$RUNNER_TEMP/app" && npm init -y >/dev/null
-          npm install --silent "$RUNNER_TEMP"/pam-protocol-*.tgz
+          npm install --silent "$RUNNER_TEMP"/physical-action-mandate-*.tgz
           npx --no-install pam-verify "$GITHUB_WORKSPACE/conformance/vectors"
       - name: REST binding over HTTP, reference server against the OpenAPI document
         run: python3 reference/test_rest.py

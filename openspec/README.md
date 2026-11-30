@@ -1,4 +1,4 @@
-# OpenSpec in this repository
+# OpenSpec in the Physical Action Mandate Protocol repository
 
 This directory holds two things, in the format of
 [OpenSpec](https://github.com/Fission-AI/OpenSpec).

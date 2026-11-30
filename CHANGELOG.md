@@ -26,6 +26,14 @@ Vendor names and licences.
   identifiers.
 - The site has a changelog page, built from this file, and a navigation
   bar on both pages. tools/build_site.py builds and checks both.
+- Naming. The protocol is the Physical Action Mandate Protocol, and PAM
+  is its abbreviation: the same letters mean privileged access
+  management in security and pneumatic artificial muscle in robotics.
+  Titles and page titles now lead with the full name. The packages are
+  renamed before their first publication: physical-action-mandate on
+  PyPI and npm, Python module physical_action_mandate (was
+  pam-protocol and pam_protocol). The command stays pam-verify and the
+  document member stays pam_version.
 
 ## 0.2.3, 2026-11-30
 

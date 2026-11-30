@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from pam_protocol import vectors
+from physical_action_mandate import vectors
 
 def main():
     passed, total = vectors.run(ROOT / "conformance" / "vectors", verbose="-v" in sys.argv)

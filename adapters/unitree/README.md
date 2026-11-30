@@ -1,4 +1,4 @@
-# PAM adapter for Unitree Go2
+# Physical Action Mandate Protocol: adapter for Unitree Go2
 
 > PAM is an independent project. It is not affiliated with, sponsored by
 > or endorsed by any robot vendor. Company and product names are

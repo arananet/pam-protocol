@@ -82,7 +82,7 @@ def build():
     body = render(spec)
     cut = next(n for n, block in enumerate(body) if block.startswith("<h2>2. "))
     full, date = re.search(r"version ([0-9.]+), ([0-9-]+)\.", spec).groups()
-    footer = (f"<footer>PAM: Draft specification {full}, {date}. Eduardo Arana (Arananet). "
+    footer = (f"<footer>Physical Action Mandate Protocol (PAM): draft specification {full}, {date}. Eduardo Arana (Arananet). "
               "Specification text CC BY 4.0, reference tooling Apache 2.0. Schemas: "
               f"<code>https://pam.arananet.net/schemas/{version}/&lt;object&gt;.schema.json</code>. Made with ANVIL, "
               'an open source software factory: <a href="https://anvil.arananet.net">anvil.arananet.net</a></footer>')
@@ -92,11 +92,11 @@ def build():
     log = render((ROOT / "CHANGELOG.md").read_text())
     log = [re.sub(r"^<p>([A-Z][a-z]+)</p>$", r"<h3>\1</h3>", block) for block in log]
     log = [re.sub(r"^<h2>([0-9.]+)", lambda m: f'<h2 id="v{m.group(1)}">{m.group(1)}', block) for block in log]
-    log_head = re.sub(r"<title>.*?</title>", "<title>PAM: Physical Action Mandate Protocol, Changelog</title>", head)
-    intro = (f"<p>Every release of the PAM specification, schemas and reference code. The current version is "
+    log_head = re.sub(r"<title>.*?</title>", "<title>Physical Action Mandate Protocol (PAM), Changelog</title>", head)
+    intro = (f"<p>Every release of the Physical Action Mandate Protocol (PAM): specification, schemas and reference code. The current version is "
              f"{full}. Schemas for {version} resolve under "
              f"<code>https://pam.arananet.net/schemas/{version}/</code>.</p>")
-    changelog = "\n".join([log_head, "<h1>PAM: Changelog</h1>", nav("changelog"), intro, *log[1:], "",
+    changelog = "\n".join([log_head, "<h1>Physical Action Mandate Protocol: changelog</h1>", nav("changelog"), intro, *log[1:], "",
                            footer, "</body></html>"]) + "\n"
     return {"index.html": index, "changelog.html": changelog}
 

@@ -1,7 +1,7 @@
 """Command line for the PAM reference verifier.
 
-    python -m pam_protocol verify bundle.json context.json
-    python -m pam_protocol vectors path/to/conformance/vectors [-v]
+    python -m physical_action_mandate verify bundle.json context.json
+    python -m physical_action_mandate vectors path/to/conformance/vectors [-v]
 
 verify prints the failure codes of SPEC.md section 9 and exits 0 only
 when there are none, which is the only result that permits movement.
@@ -22,7 +22,7 @@ def main(argv=None):
         return 0 if not codes else 1
     if len(args) >= 2 and args[0] == "vectors":
         passed, total = vectors.run(args[1], verbose="-v" in args)
-        print(f"pam-protocol {__version__}: {passed}/{total} conformance vectors passed")
+        print(f"physical-action-mandate {__version__}: {passed}/{total} conformance vectors passed")
         return 0 if passed == total else 1
     print(__doc__.strip(), file=sys.stderr)
     return 2

@@ -1,6 +1,6 @@
 # Security policy
 
-PAM authorizes physical action. A flaw in the specification, the schemas
+The Physical Action Mandate Protocol (PAM) authorizes physical action. A flaw in the specification, the schemas
 or the reference verifiers can become a robot that moves when it should
 not. Reports are welcome and taken seriously.
 

@@ -1,6 +1,6 @@
-# pam-protocol (Node.js)
+# physical-action-mandate (Node.js)
 
-Verifier for PAM, the Physical Action Mandate Protocol. It decides
+Verifier for the Physical Action Mandate Protocol (PAM). It decides
 whether a robot may move, and whether it must stop. No dependencies:
 only `node:crypto`.
 
@@ -8,11 +8,11 @@ It was written from the specification, not ported from the Python
 reference, and both must agree on every conformance vector.
 
 ```bash
-npm install pam-protocol
+npm install physical-action-mandate
 ```
 
 ```js
-import { edgeVerify, envelopeViolations, profileSignedBy, auditBroken, canonical } from "pam-protocol";
+import { edgeVerify, envelopeViolations, profileSignedBy, auditBroken, canonical } from "physical-action-mandate";
 
 const codes = edgeVerify({ mission, policy_decision, mandate }, context);
 if (codes.length) refuse(codes);      // an empty list is the only result that permits movement

@@ -1,4 +1,4 @@
-# PAM adapter for Boston Dynamics Orbit
+# Physical Action Mandate Protocol: adapter for Boston Dynamics Orbit
 
 > PAM is an independent project. It is not affiliated with, sponsored by
 > or endorsed by any robot vendor. Company and product names are

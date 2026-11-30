@@ -1,4 +1,4 @@
-# PAM Protocol
+# Physical Action Mandate Protocol (PAM)
 
 ![JSON Schema](https://img.shields.io/badge/JSON%20Schema-2020--12-blue)
 ![Python](https://img.shields.io/badge/Python-3.x-green)
@@ -7,7 +7,7 @@
 
 > "One skill model, one mission lifecycle, one evidence format, and one signed mandate for physical action, across every robot vendor."
 
-PAM (Physical Action Mandate Protocol) is a vendor-agnostic domain protocol for Physical AI in enterprise environments. Each robot vendor exposes its own SDK, API and, increasingly, its own MCP server. PAM defines the shared domain semantics that let an enterprise converge multiple vendors into one ecosystem, with governance built in: an agent proposes, a deterministic policy engine evaluates, a human signs, and the robot verifies before it moves.
+The Physical Action Mandate Protocol (PAM) is a vendor-agnostic domain protocol for Physical AI in enterprise environments. Each robot vendor exposes its own SDK, API and, increasingly, its own MCP server. PAM defines the shared domain semantics that let an enterprise converge multiple vendors into one ecosystem, with governance built in: an agent proposes, a deterministic policy engine evaluates, a human signs, and the robot verifies before it moves.
 
 ## Why
 
@@ -51,8 +51,8 @@ The reference flow runs end to end: an agent signs a request, the policy engine 
 The part an adapter or a robot needs, the decision to move or not, is packaged on its own with no dependencies:
 
 ```bash
-pip install pam-protocol      # Python, see pam_protocol/README.md
-npm install pam-protocol      # Node.js, see conformance/node/README.md
+pip install physical-action-mandate      # Python, see physical_action_mandate/README.md
+npm install physical-action-mandate      # Node.js, see conformance/node/README.md
 ```
 
 Both are built and tested from this repository. They are published only when a release is cut, so check the registries before relying on them.
@@ -109,7 +109,7 @@ This project follows [OpenSpec](https://github.com/Fission-AI/OpenSpec): specs a
 - [adapters/unitree/](adapters/unitree/): adapter for the Unitree Go2 SDK
 - [tools/](tools/): reference library, validator, reference flow, fixture and site builders
 - [openspec/](openspec/): requirement index and change proposals
-- [pam_protocol/](pam_protocol/): the reference library, installable as `pam-protocol`
+- [physical_action_mandate/](physical_action_mandate/): the reference library, installable as `physical-action-mandate`
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to propose a change
 - [SECURITY.md](SECURITY.md): how to report a vulnerability
 - [CHANGELOG.md](CHANGELOG.md): release history, also published at pam.arananet.net/changelog.html
