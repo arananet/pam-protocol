@@ -730,6 +730,9 @@ into the canonical schema, and each consumer integrates once against it.
 - Validators, conformance vectors and a public changelog from day one.
 - Security reports follow SECURITY.md. Contributions follow
   CONTRIBUTING.md.
+- openspec/specs/ indexes each requirement of this document with the
+  conformance vectors or tests that prove it. This document and the
+  schemas remain normative.
 - The verifiers are packaged for use without this repository:
   pam-protocol for Python and for Node.js.
 - Governance: public issues and proposals, maintainer review, semantic

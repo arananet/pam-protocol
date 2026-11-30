@@ -1,0 +1,34 @@
+schema: spec-driven
+
+context: |
+  PAM is a protocol that authorizes physical action by robots. SPEC.md and the JSON
+  Schemas in schemas/ are normative. The specs under openspec/specs/ are the requirement
+  index: every requirement names the SPEC.md section it restates and the conformance
+  vectors or tests that prove it. Where they disagree, SPEC.md and the schemas win and
+  the index is corrected.
+
+  Separation of duties is the rule that defines PAM: an agent proposes, a deterministic
+  policy engine evaluates, a human signs, the edge verifies. No change may let an agent
+  approve, sign, revoke, resume a blocked mission or send a supervision heartbeat.
+
+  Extensions add data, never authority. A change that widens a mandate, lowers a risk
+  class or bypasses the policy gate needs a new major version.
+
+  Never write an em dash. Use commas, colons or periods.
+
+rules:
+  proposal:
+    - State what the change does to authority. Say explicitly when it does nothing to it.
+    - Name the SPEC.md sections and the JSON Schemas that change.
+    - Mark as BREAKING any new required member or any document that stops verifying.
+  specs:
+    - Every requirement cites its SPEC.md section.
+    - Every scenario that states a verification outcome cites the conformance vector that proves it, by id.
+    - A rule about verification needs a vector that fails without it.
+  tasks:
+    - "Order: SPEC.md, schema, conformance vector, pam_protocol/, conformance/node/verify.mjs, fixtures, CHANGELOG, site."
+    - Both verifiers change in the same change and must report the same codes.
+    - Fixtures are regenerated with tools/make_fixtures.py, never edited by hand.
+  design:
+    - Take vendor endpoints and field names only from the vendor's own client or documentation, and name the version.
+    - Say what was tested and against what. Never claim a field test that did not happen.

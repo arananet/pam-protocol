@@ -14,6 +14,12 @@
   both verifiers: 109 in total. The v0.2 schema directory gains this
   optional member; it had not been published yet.
 - CONTRIBUTING.md.
+- OpenSpec: openspec/specs/ is a requirement index of 36 requirements
+  in 8 capabilities. Each names its SPEC.md section and the conformance
+  vectors or tests that prove it. tools/validate.py fails when a vector
+  is not cited or a citation does not exist. SPEC.md and the schemas
+  remain normative. Changes to behavior now start under
+  openspec/changes/.
 - CI builds both packages, installs them into clean environments and
   runs the vectors from the installed copies.
 

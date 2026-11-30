@@ -16,6 +16,9 @@ vector proves it.
 
 ## The order of a change
 
+0. A proposal under `openspec/changes/<change-id>/`: why, what changes,
+   and the requirements added or modified. See
+   [openspec/README.md](openspec/README.md).
 1. SPEC.md, in normative language (MUST, SHOULD, MAY).
 2. The JSON Schema, if an object changes. A published schema version
    under site/schemas/ is never edited: add a version directory.
@@ -24,7 +27,8 @@ vector proves it.
    They must report the same codes.
 5. Fixtures, regenerated, never edited by hand:
    `python3 tools/make_fixtures.py`.
-6. CHANGELOG.md, and `python3 tools/build_site.py` if SPEC.md changed.
+6. The requirement in `openspec/specs/`, citing the new vector.
+7. CHANGELOG.md, and `python3 tools/build_site.py` if SPEC.md changed.
 
 A change to the REST binding touches `bindings/rest/openapi.yaml` and
 `reference/server.py` together.

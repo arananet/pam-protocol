@@ -115,10 +115,30 @@ def main():
     missing = sorted(refs - set(src))
     report(refs and not missing, "bindings/rest/openapi.yaml references only schemas that exist", missing)
 
+    # The requirement index (openspec/specs) and the proofs must not drift apart.
+    vector_ids = {c["id"] for f in (ROOT / "conformance" / "vectors").glob("*.json")
+                  for c in json.loads(f.read_text())["cases"]}
+    index = "\n".join(p.read_text() for p in sorted((ROOT / "openspec" / "specs").glob("*/spec.md")))
+    cited = set(re.findall(r"\b(?:EV|ENV|AUD|JCS)-[0-9]{3}\b", index))
+    report(vector_ids <= cited, "every conformance vector is cited by a requirement in openspec/specs",
+           sorted(vector_ids - cited))
+    report(cited <= vector_ids, "every vector cited in openspec/specs exists", sorted(cited - vector_ids))
+    blocks = re.split(r"^### Requirement: ", index, flags=re.M)[1:]
+    unanchored = [b.splitlines()[0] for b in blocks if "SPEC.md section" not in b]
+    unproven = [b.splitlines()[0] for b in blocks
+                if not re.search(r"\b(?:EV|ENV|AUD|JCS)-[0-9]{3}\b|Verified by `", b)]
+    report(blocks and not unanchored and not unproven,
+           f"all {len(blocks)} requirements name their SPEC.md section and a vector or test that proves them",
+           unanchored + unproven)
+    tests = set(re.findall(r"`([a-z_/]+\.py)`", index))
+    report(all((ROOT / t).is_file() for t in tests), "every test named in openspec/specs exists",
+           sorted(t for t in tests if not (ROOT / t).is_file()))
+
     dash = chr(0x2014)
     hits = [str(p.relative_to(ROOT)) for p in ROOT.rglob("*")
             if p.is_file() and ".git" not in p.parts and "__pycache__" not in p.parts
-            and p.suffix in (".md", ".json", ".py", ".mjs", ".yaml", ".yml", ".html")
+            and "node_modules" not in p.parts
+            and p.suffix in (".md", ".json", ".py", ".mjs", ".yaml", ".yml", ".html", ".toml")
             and dash in p.read_text(encoding="utf-8")]
     report(not hits, "no em dashes in repository documents", hits)
 

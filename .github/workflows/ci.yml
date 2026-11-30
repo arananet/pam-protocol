@@ -18,6 +18,8 @@ jobs:
       - run: pip install jsonschema pyyaml bosdyn-orbit cryptography cyclonedds==11.1.0 numpy
       - name: Examples, signatures, cross-references, repository rules
         run: python3 tools/validate.py
+      - name: OpenSpec requirement index is well formed
+        run: npx --yes @fission-ai/openspec@2.2.0 validate --specs --strict --no-interactive
       - name: Reference flow
         run: python3 tools/demo_flow.py
       - name: Fixtures are reproducible

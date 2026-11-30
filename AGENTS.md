@@ -106,7 +106,13 @@ new PolicyDecision and a new mandate.
 ## Repository rules
 
 - Specs before implementation (OpenSpec). Protocol behavior changes start
-  in SPEC.md and the schemas, then in code.
+  as a proposal under `openspec/changes/`, then in SPEC.md and the
+  schemas, then in code.
+- `openspec/specs/` is the requirement index: each requirement names its
+  SPEC.md section and the vectors or tests that prove it. SPEC.md and the
+  schemas stay normative. A new vector must be cited by a requirement and
+  a new rule needs a requirement: `python3 tools/validate.py` fails
+  otherwise.
 - Semantic versioning. Minor: additive, backward compatible. Major:
   breaking, negotiated via the Operator Profile.
 - Every core object change updates: the schema, a valid example in

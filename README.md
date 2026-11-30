@@ -2,7 +2,7 @@
 
 ![JSON Schema](https://img.shields.io/badge/JSON%20Schema-2020--12-blue)
 ![Python](https://img.shields.io/badge/Python-3.x-green)
-![OpenSpec](https://img.shields.io/badge/OpenSpec-template-orange)
+![OpenSpec](https://img.shields.io/badge/OpenSpec-2.2-orange)
 ![License](https://img.shields.io/badge/License-Apache%202.0-blue)
 
 > "One skill model, one mission lifecycle, one evidence format, and one signed mandate for physical action, across every robot vendor."
@@ -95,7 +95,7 @@ Semantic versioning for the protocol and every schema. Minor versions are additi
 
 ## Contributing
 
-This project follows OpenSpec: specs are written before implementation changes. Proposals start as public issues. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to propose a change and what must pass. Read [AGENTS.md](AGENTS.md) before working in this repository; it defines the protocol contract that humans and agents must both respect.
+This project follows [OpenSpec](https://github.com/Fission-AI/OpenSpec): specs are written before implementation changes. [openspec/specs/](openspec/specs/) indexes every requirement with the SPEC.md section it comes from and the vector or test that proves it; changes to behavior start as proposals under `openspec/changes/`. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to propose a change and what must pass. Read [AGENTS.md](AGENTS.md) before working in this repository; it defines the protocol contract that humans and agents must both respect.
 
 ## Documentation
 
@@ -108,6 +108,7 @@ This project follows OpenSpec: specs are written before implementation changes. 
 - [adapters/orbit/](adapters/orbit/): Boston Dynamics Orbit adapter
 - [adapters/unitree/](adapters/unitree/): Unitree Go2 adapter
 - [tools/](tools/): reference library, validator, reference flow, fixture and site builders
+- [openspec/](openspec/): requirement index and change proposals
 - [pam_protocol/](pam_protocol/): the reference library, installable as `pam-protocol`
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to propose a change
 - [SECURITY.md](SECURITY.md): how to report a vulnerability
