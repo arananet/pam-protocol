@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.2.4, 2026-11-30
+
+Vendor names and licences.
+
+- The Boston Dynamics SDK licence, which the fleet manager adapter's
+  dependency falls under, forbids using that company's name to endorse
+  or promote products without written consent. The Unitree SDK licence
+  has a similar clause. Vendor and product names now appear only where
+  they state a fact: in adapters/, in the README where it says what
+  each adapter is written against, in SPEC.md section 2 and in this
+  file. The specification itself is vendor-neutral and describes the
+  kind of system: a fleet manager, a robot SDK.
+- tools/validate.py fails when a vendor or product name appears outside
+  those places.
+- Notice of non-affiliation and trademark ownership in the README, in
+  SPEC.md section 17 and in both adapter READMEs. Each adapter README
+  names the vendor software it depends on and its licence.
+- Demo data uses fictitious vendors. Robot ids are alpha-01 and
+  bravo-01, adapter ids adapter-fleet-demo and adapter-edge-demo. The
+  examples robot-spot, robot-unitree, capability-spot and
+  capability-unitree are renamed to robot-alpha, robot-bravo,
+  capability-alpha and capability-bravo.
+- No verification rule changes. Vectors are regenerated with the new
+  identifiers.
+
 ## 0.2.3, 2026-11-30
 
 One version number everywhere.

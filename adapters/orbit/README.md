@@ -1,5 +1,27 @@
 # PAM adapter for Boston Dynamics Orbit
 
+> PAM is an independent project. It is not affiliated with, sponsored by
+> or endorsed by any robot vendor. Company and product names are
+> trademarks of their respective owners and appear only where they are
+> needed to identify the system an adapter talks to.
+
+## Vendor software and its licence
+
+This adapter uses `bosdyn-orbit`, published by Boston Dynamics under
+the Boston Dynamics Software Development Kit License
+(20191101-BDSDK-SL). It is not open source and it is not redistributed
+here: you install it yourself, and downloading it means accepting that
+licence. Read it first. Among other things it:
+
+- licenses the SDK software solely for use with products sold by Boston
+  Dynamics, and allows software-based simulation or emulation. The test
+  in this directory is a software emulation.
+- forbids using the Boston Dynamics name or trademarks to endorse or
+  promote products without prior written consent. Keep that in mind in
+  anything you publish about work built on this adapter.
+
+Licence text: https://github.com/boston-dynamics/spot-sdk/blob/master/LICENSE
+
 This adapter verifies a PAM dispatch bundle at the edge and only then
 asks Orbit to run a pre-recorded walk. It reads the captures the run
 produced, hashes the exact bytes, and returns signed PAM Evidence.

@@ -22,10 +22,10 @@ MAP = {
     "operator-profile.json": "operator-profile",
     "operator-profile-rotation.json": "operator-profile",
     "revocation-list.json": "revocation-list",
-    "robot-spot.json": "robot",
-    "robot-unitree.json": "robot",
-    "capability-spot.json": "capability",
-    "capability-unitree.json": "capability",
+    "robot-alpha.json": "robot",
+    "robot-bravo.json": "robot",
+    "capability-alpha.json": "capability",
+    "capability-bravo.json": "capability",
     "skill-inspect-asset.json": "skill",
     "skill-read-gauge.json": "skill",
     "model-manifest-gauge-vlm.json": "model-manifest",
@@ -102,7 +102,7 @@ def main():
     report(pinned == pam.sha256_digest(pam.jcs(manifest)), "skill-read-gauge.json pins the Model Manifest digest")
     digests = {s["id"]: pam.sha256_digest(pam.jcs(s)) for s in skills}
     caps_ok = all(c["skill_digest"] == digests[c["skill_id"]]
-                  for n in ("capability-spot.json", "capability-unitree.json") for c in load(n)["skills"])
+                  for n in ("capability-alpha.json", "capability-bravo.json") for c in load(n)["skills"])
     report(caps_ok, "capabilities reference the exact Skill documents by digest")
 
     src = {p.name: p.read_bytes() for p in (ROOT / "schemas").glob("*.json")}
@@ -160,6 +160,30 @@ def main():
     tests = set(re.findall(r"`([a-z_/]+\.py)`", index))
     report(all((ROOT / t).is_file() for t in tests), "every test named in openspec/specs exists",
            sorted(t for t in tests if not (ROOT / t).is_file()))
+
+    # Vendor and product names stay where they are needed (see AGENTS.md).
+    names = re.compile(r"Boston Dynamics|Unitree|bosdyn|\b(?:Spot|Orbit|Go2)\b")
+    paths = re.compile(r"adapters/(?:orbit|unitree)/?[A-Za-z_./]*|unitree_sdk[A-Za-z_0-9]*|UNITREE_SDK")
+    def outside_landscape(text, start, end):
+        a, b = text.find(start), text.find(end)
+        return text[:a] + text[b:] if 0 <= a < b else text
+    leaks = []
+    for p in sorted(ROOT.rglob("*")):
+        rel = p.relative_to(ROOT).as_posix()
+        if (not p.is_file() or p.suffix not in (".md", ".json", ".py", ".mjs", ".yaml", ".yml", ".html", ".toml")
+                or any(part in (".git", "node_modules", "__pycache__", "build", "dist") for part in p.parts)
+                or rel.startswith("adapters/")
+                or rel in ("README.md", "CHANGELOG.md", ".github/workflows/ci.yml", "tools/validate.py")):
+            continue
+        text = p.read_text(encoding="utf-8")
+        if rel == "SPEC.md":
+            text = outside_landscape(text, "## 2. Landscape basis", "## 3. Conventions")
+        if rel == "site/index.html":
+            text = outside_landscape(text, "<h2>2. Landscape basis", "<h2>3. Conventions")
+        found_names = sorted(set(names.findall(paths.sub("", text))))
+        if found_names:
+            leaks.append(f"{rel}: {', '.join(found_names)}")
+    report(not leaks, "vendor and product names appear only in adapters/, the README, SPEC.md section 2 and the CHANGELOG", leaks)
 
     dash = chr(0x2014)
     hits = [str(p.relative_to(ROOT)) for p in ROOT.rglob("*")

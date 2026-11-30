@@ -82,7 +82,7 @@ def main():
                "installed_skills": list(skills.values()), "supervision_heartbeat": heartbeat}
         return 200, (bundle, pam.edge_verify(bundle, ctx))
 
-    AGENT, SUP, SAFE, ORBIT, UNITREE = "demo-agent", "demo-supervisor", "demo-safety", "demo-orbit", "demo-unitree"
+    AGENT, SUP, SAFE, FLEET, EDGE = "demo-agent", "demo-supervisor", "demo-safety", "demo-fleet-adapter", "demo-edge-adapter"
 
     print("-- discovery and fleet")
     s, profile = call(None, "GET", "/.well-known/pam/operator-profile.json", base="")
@@ -93,8 +93,8 @@ def main():
     s, robots = call(AGENT, "GET", "/robots?site=plant-demo&state=idle")
     check("agent lists robots", s == 200 and len(robots["items"]) == 2 and all(valid("robot", r) for r in robots["items"]))
     check("agent reads one robot and its capabilities",
-          call(AGENT, "GET", "/robots/spot-01")[0] == 200
-          and valid("capability", call(AGENT, "GET", "/robots/spot-01/capabilities")[1]))
+          call(AGENT, "GET", "/robots/alpha-01")[0] == 200
+          and valid("capability", call(AGENT, "GET", "/robots/alpha-01/capabilities")[1]))
     s, sk = call(AGENT, "GET", "/skills")
     check("agent lists skills and reads one release",
           s == 200 and all(valid("skill", x) for x in sk["items"])
@@ -105,7 +105,7 @@ def main():
     req = request_for("msn-rest-1", "inspect_asset")
     s, mission = call(AGENT, "POST", "/missions", req)
     check("agent proposes without naming a robot: the service assigns one and the mission is proposed",
-          s == 201 and valid("mission", mission) and mission["state"] == "proposed" and mission["robot_id"] == "spot-01")
+          s == 201 and valid("mission", mission) and mission["state"] == "proposed" and mission["robot_id"] == "alpha-01")
     check("the same signed request again returns the same mission", call(AGENT, "POST", "/missions", req)[0] == 200)
     check("a different request under the same id is refused",
           call(AGENT, "POST", "/missions", {**request_for("msn-rest-1", "inspect_asset", asset="PUMP-200")})[0] == 409)
@@ -126,7 +126,7 @@ def main():
     mandate = w.mandate(mission, pd, issued=op.now())
     s, problem = call(AGENT, "POST", "/mandates", mandate)
     check("an agent credential cannot submit a mandate, even a validly signed one", s == 403)
-    check("the adapter cannot fetch a bundle before approval", call(ORBIT, "GET", "/missions/msn-rest-1/bundle")[0] == 409)
+    check("the adapter cannot fetch a bundle before approval", call(FLEET, "GET", "/missions/msn-rest-1/bundle")[0] == 409)
     bad = copy.deepcopy(mandate); bad["limits"]["max_speed_mps"] = 3.0
     s, problem = call(SUP, "POST", "/mandates", bad)
     check("a mandate altered after signing is refused by the service too", s == 422 and "signature_invalid" in problem["codes"])
@@ -137,34 +137,34 @@ def main():
     check("the mission is now approved", call(AGENT, "GET", "/missions/msn-rest-1")[1]["state"] == "approved")
 
     print("-- the adapter verifies at the edge, then reports")
-    check("another adapter cannot fetch the bundle", call(UNITREE, "GET", "/missions/msn-rest-1/bundle")[0] == 403)
-    s, (bundle, codes) = edge("msn-rest-1", ORBIT, "spot-01")
+    check("another adapter cannot fetch the bundle", call(EDGE, "GET", "/missions/msn-rest-1/bundle")[0] == 403)
+    s, (bundle, codes) = edge("msn-rest-1", FLEET, "alpha-01")
     check("the bundle served over HTTP passes edge verification unchanged", s == 200 and codes == [])
     def move(token, mid, to, **kw):
         return call(token, "POST", f"/missions/{mid}/transitions", {"to": to, "at": op.now(), "actor": "x", **kw})
-    check("approved to running skips dispatched: refused", move(ORBIT, "msn-rest-1", "running")[0] == 409)
+    check("approved to running skips dispatched: refused", move(FLEET, "msn-rest-1", "running")[0] == 409)
     check("the agent cannot report transitions", move(AGENT, "msn-rest-1", "dispatched")[0] == 403)
-    check("dispatched, then running", move(ORBIT, "msn-rest-1", "dispatched")[0] == 200 and move(ORBIT, "msn-rest-1", "running")[1]["state"] == "running")
+    check("dispatched, then running", move(FLEET, "msn-rest-1", "dispatched")[0] == 200 and move(FLEET, "msn-rest-1", "running")[1]["state"] == "running")
     check("dispatch consumed the mandate (service view)", call(SUP, "GET", f"/mandates/{mandate['id']}")[1]["status"] == "consumed")
-    s, problem = move(ORBIT, "msn-rest-1", "completed")
+    s, problem = move(FLEET, "msn-rest-1", "completed")
     check("completed without the required evidence: refused", s == 409 and problem["code"] == "evidence_incomplete")
 
     raw = {f"media/msn-rest-1/{k}": f"raw {k}".encode() for k in ("photo", "thermal")}
     arts = [{"ref": r, "kind": r.rsplit("/", 1)[1], "digest": pam.sha256_digest(d), "size_bytes": len(d)} for r, d in raw.items()]
     ev = {"id": "ev-rest-1", "pam_version": w.V, "mission_id": "msn-rest-1", "mandate_id": mandate["id"],
-          "robot_id": "spot-01", "kind": "inspection_capture_set", "media_refs": list(raw), "artifacts": arts,
+          "robot_id": "alpha-01", "kind": "inspection_capture_set", "media_refs": list(raw), "artifacts": arts,
           "claims": [], "provenance": {"sensor": "inspection gimbal", "skill_release": "inspect_asset@1.2.0",
-                                       "adapter_id": "adapter-orbit-demo", "timestamp": op.now(),
+                                       "adapter_id": "adapter-fleet-demo", "timestamp": op.now(),
                                        "artifact_hash": pam.sha256_digest(pam.jcs(arts))}}
-    ev["signature"] = w.sign("evidence", ev, "adapter-orbit-1", op.now())
+    ev["signature"] = w.sign("evidence", ev, "adapter-fleet-1", op.now())
     tampered = copy.deepcopy(ev); tampered["artifacts"][0]["digest"] = pam.sha256_digest(b"swapped")
-    s, problem = call(ORBIT, "POST", "/missions/msn-rest-1/evidence", tampered)
+    s, problem = call(FLEET, "POST", "/missions/msn-rest-1/evidence", tampered)
     check("evidence altered after the adapter signed it: refused", s == 422)
-    check("signed evidence is accepted", call(ORBIT, "POST", "/missions/msn-rest-1/evidence", ev)[0] == 201)
+    check("signed evidence is accepted", call(FLEET, "POST", "/missions/msn-rest-1/evidence", ev)[0] == 201)
     s, listed = call(AGENT, "GET", "/missions/msn-rest-1/evidence")
     check("the agent reads the evidence", s == 200 and len(listed) == 1 and valid("evidence", listed[0]))
-    check("now the mission completes", move(ORBIT, "msn-rest-1", "completed")[1]["state"] == "completed")
-    check("a completed mission cannot run again", move(ORBIT, "msn-rest-1", "running")[0] == 409)
+    check("now the mission completes", move(FLEET, "msn-rest-1", "completed")[1]["state"] == "completed")
+    check("a completed mission cannot run again", move(FLEET, "msn-rest-1", "running")[0] == 409)
 
     print("-- revocation")
     s, m2 = call(AGENT, "POST", "/missions", request_for("msn-rest-2", "inspect_asset"))
@@ -176,9 +176,9 @@ def main():
     s, new_rl = call(SAFE, "POST", f"/mandates/{md2['id']}/revoke", {"reason": "area closed"})
     check("a human revokes: a new signed list with a higher sequence",
           s == 200 and valid("revocation-list", new_rl) and new_rl["sequence"] == before + 1)
-    s, (bundle2, codes) = edge("msn-rest-2", ORBIT, m2["robot_id"])
+    s, (bundle2, codes) = edge("msn-rest-2", FLEET, m2["robot_id"])
     check("the edge now refuses the revoked mandate", codes == ["revoked"])
-    s, m2 = move(ORBIT, "msn-rest-2", "rejected", codes=codes, reason="edge verification failed")
+    s, m2 = move(FLEET, "msn-rest-2", "rejected", codes=codes, reason="edge verification failed")
     check("the adapter reports the refusal with its codes", s == 200 and m2["state"] == "rejected")
 
     print("-- T3: two humans and a live supervisor")
@@ -195,7 +195,7 @@ def main():
     s, cos = call(SAFE, "POST", f"/mandates/{full['id']}/signers", full["signers"][1])
     check("the second human co-signs: mission approved",
           s == 200 and len(cos["signers"]) == 2 and call(AGENT, "GET", "/missions/msn-rest-3")[1]["state"] == "approved")
-    robot3 = m3["robot_id"]; adapter3 = ORBIT if robot3 == "spot-01" else UNITREE
+    robot3 = m3["robot_id"]; adapter3 = FLEET if robot3 == "alpha-01" else EDGE
     s, (b3, codes) = edge("msn-rest-3", adapter3, robot3)
     check("without a heartbeat the edge refuses", codes == ["supervision_lost"])
     hb = w.heartbeat(full, seconds=0); hb["at"] = op.now()
@@ -215,7 +215,7 @@ def main():
     s, m4 = call(AGENT, "POST", "/missions", request_for("msn-rest-4", "inspect_asset"))
     _, pd4 = call(AGENT, "GET", "/missions/msn-rest-4/policy-decision")
     call(SUP, "POST", "/mandates", w.mandate(m4, pd4, issued=op.now(), starts=op.now(), ends=w.iso(clock() + timedelta(minutes=30))))
-    a4 = ORBIT if m4["robot_id"] == "spot-01" else UNITREE
+    a4 = FLEET if m4["robot_id"] == "alpha-01" else EDGE
     for to in ("dispatched", "running"):
         move(a4, "msn-rest-4", to)
     check("the adapter pauses the mission on an envelope violation",

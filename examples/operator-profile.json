@@ -1,8 +1,8 @@
 {
   "operator_id": "op-arananet-demo",
-  "pam_version": "0.2.3",
+  "pam_version": "0.2.4",
   "supported_versions": [
-    "0.2.3"
+    "0.2.4"
   ],
   "sequence": 7,
   "issued_at": "2026-11-28T00:00:00Z",
@@ -31,13 +31,13 @@
   ],
   "adapters": [
     {
-      "adapter_id": "adapter-orbit-demo",
-      "vendor": "Boston Dynamics",
+      "adapter_id": "adapter-fleet-demo",
+      "vendor": "Example Fleet Robotics",
       "conformance_level": "L1"
     },
     {
-      "adapter_id": "adapter-unitree-edge-demo",
-      "vendor": "Unitree",
+      "adapter_id": "adapter-edge-demo",
+      "vendor": "Example Edge Robotics",
       "conformance_level": "L1"
     }
   ],
@@ -183,32 +183,32 @@
       "max_tier": "T2"
     },
     {
-      "kid": "adapter-orbit-1",
+      "kid": "adapter-fleet-1",
       "alg": "EdDSA",
-      "identity": "adapter:adapter-orbit-demo",
+      "identity": "adapter:adapter-fleet-demo",
       "purposes": [
         "evidence_signing"
       ],
       "public_key_jwk": {
         "kty": "OKP",
         "crv": "Ed25519",
-        "x": "VwIVmavBnN_g0D-Dc9nNxy7MPB0Z0vyxODHyWooaL54"
+        "x": "DzqiFYLyhOcgyJCDaGXDY9QR8wa3JEG5Qa_o8d0nS6I"
       },
       "not_before": "2026-11-01T00:00:00Z",
       "not_after": "2027-11-01T00:00:00Z",
       "status": "active"
     },
     {
-      "kid": "adapter-unitree-1",
+      "kid": "adapter-edge-1",
       "alg": "EdDSA",
-      "identity": "adapter:adapter-unitree-edge-demo",
+      "identity": "adapter:adapter-edge-demo",
       "purposes": [
         "evidence_signing"
       ],
       "public_key_jwk": {
         "kty": "OKP",
         "crv": "Ed25519",
-        "x": "chFE98RRpQyNyFPusAtEH4ardWVlnu-mHUnOQH4znO4"
+        "x": "SoL8quCnbrmqzcyWMXkCc-ckMY-i80PFlzkwmNwa-ck"
       },
       "not_before": "2026-11-01T00:00:00Z",
       "not_after": "2027-11-01T00:00:00Z",
@@ -239,6 +239,6 @@
     "identity": "operator:op-arananet-demo",
     "kid": "op-root-2026",
     "signed_at": "2026-11-28T00:00:00Z",
-    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNiIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjhUMDA6MDA6MDBaIiwidHlwIjoicGFtLW9wZXJhdG9yLXByb2ZpbGUrandzIn0..SpTlHTttGC1z8mcDut3m112-429lrqABLn28Dvw4ijBn_2Da7YvejorOeOG46n0BiwZ-rw2E3ovnAw6894vhAw"
+    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNiIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjhUMDA6MDA6MDBaIiwidHlwIjoicGFtLW9wZXJhdG9yLXByb2ZpbGUrandzIn0..TAb2BiLoLxQxes0pbQzFke2iRROx6-lGannAfKR8MNrruEEENUUC2sBhar3fZQXKmwS-9zMgqmwsOKlfQFBCDA"
   }
 }

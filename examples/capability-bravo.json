@@ -1,12 +1,11 @@
 {
-  "id": "cap-spot-01",
-  "pam_version": "0.2.3",
-  "robot_id": "spot-01",
-  "locomotion": "quadruped walk, stairs",
+  "id": "cap-bravo-01",
+  "pam_version": "0.2.4",
+  "robot_id": "bravo-01",
+  "locomotion": "quadruped walk",
   "terrain": [
     "indoor",
-    "concrete",
-    "gravel"
+    "concrete"
   ],
   "sensors": [
     "rgb camera",
@@ -24,13 +23,13 @@
     {
       "skill_id": "inspect_asset",
       "version": "1.2.0",
-      "skill_digest": "sha256:c994f56ec1e872c2a9529e14aced778651a33e12ab537a49b060f5aff7c3e29c",
+      "skill_digest": "sha256:c0d004b3e3642309de95009d8fa5afefbb18c0e9502614238a6ed768282a0615",
       "qualified_until": "2027-05-01T00:00:00Z"
     },
     {
       "skill_id": "read_gauge",
       "version": "1.0.0",
-      "skill_digest": "sha256:c3082b702e4d3a00d7d78a00aa1ec0ce4ebd8ee790f019f35575d2d42e13c895",
+      "skill_digest": "sha256:169515bbc4df9d49d7fa61dce0613dee3234f2d38975d9ae1256e4a596d541f7",
       "qualified_until": "2027-05-01T00:00:00Z"
     }
   ]

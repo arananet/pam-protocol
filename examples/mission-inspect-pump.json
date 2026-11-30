@@ -1,9 +1,9 @@
 {
   "id": "msn-2026-0001",
-  "pam_version": "0.2.3",
+  "pam_version": "0.2.4",
   "skill_id": "inspect_asset",
   "skill_version": "1.2.0",
-  "robot_id": "spot-01",
+  "robot_id": "alpha-01",
   "site": "plant-demo",
   "zone": "bay-3",
   "target_asset": "PUMP-104",
@@ -23,7 +23,7 @@
     "identity": "agent:planner-1",
     "kid": "agent-planner-1",
     "signed_at": "2026-11-29T13:58:00Z",
-    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiYWdlbnQ6cGxhbm5lci0xIiwia2lkIjoiYWdlbnQtcGxhbm5lci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxMzo1ODowMFoiLCJ0eXAiOiJwYW0tbWlzc2lvbi1yZXF1ZXN0K2p3cyJ9..VgBjG5r1sWkNdfKv9MLB1QBKgxuQpxKBsrYc7Ie8nfjri4xpFvN12wncqPqy-XYcsvyZ6kZbOFGtfHzRPmpRDA"
+    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiYWdlbnQ6cGxhbm5lci0xIiwia2lkIjoiYWdlbnQtcGxhbm5lci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxMzo1ODowMFoiLCJ0eXAiOiJwYW0tbWlzc2lvbi1yZXF1ZXN0K2p3cyJ9..3L7rP7ti_QIk8m4hY91frsiXaE_XbT4B_waH3Nm76QODHupM_NO_dG903XYC38QHtGbC7-mteW-pzHxP0bUyCg"
   },
   "state_history": [
     {
@@ -41,19 +41,19 @@
     {
       "state": "dispatched",
       "at": "2026-11-29T14:10:00Z",
-      "actor": "adapter:adapter-orbit-demo",
+      "actor": "adapter:adapter-fleet-demo",
       "reason": "edge verification passed"
     },
     {
       "state": "running",
       "at": "2026-11-29T14:11:00Z",
-      "actor": "adapter:adapter-orbit-demo",
+      "actor": "adapter:adapter-fleet-demo",
       "reason": "robot left dock"
     },
     {
       "state": "completed",
       "at": "2026-11-29T14:21:00Z",
-      "actor": "adapter:adapter-orbit-demo",
+      "actor": "adapter:adapter-fleet-demo",
       "reason": "all required evidence recorded"
     }
   ]

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pam-protocol"
-version = "0.2.3"
+version = "0.2.4"
 description = "Reference verifier for PAM, the Physical Action Mandate Protocol: signatures, edge verification, continuous enforcement and audit chain. Standard library only."
 readme = "pam_protocol/README.md"
 requires-python = ">=3.9"

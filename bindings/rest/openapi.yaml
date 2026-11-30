@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: PAM REST binding
-  version: 0.2.3
+  version: 0.2.4
   summary: HTTP binding of the Physical Action Mandate Protocol, SPEC.md section 14.1.
   description: |
     Intent, state and evidence travel over this API. Never a control loop.

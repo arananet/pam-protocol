@@ -1,12 +1,12 @@
 {
   "id": "mdt-2026-0003",
-  "pam_version": "0.2.3",
+  "pam_version": "0.2.4",
   "issuer": "op-arananet-demo",
   "authorized_agent": "agent:planner-1",
-  "robot_id": "spot-01",
+  "robot_id": "alpha-01",
   "skill_id": "transfer_component",
   "skill_version": "0.9.0",
-  "skill_digest": "sha256:077e4b9fedfadc62ade4ae37df73a5691996a3bbfc61bcf7a82d1a46bec9e73b",
+  "skill_digest": "sha256:9312e94e8ff32099c19d24e93b9cf5bc2a13d8176de321af881bb953088ffb64",
   "site": "plant-demo",
   "zone": "bay-3",
   "target_asset": "FIXTURE-7",
@@ -31,9 +31,9 @@
   "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0003/revoke",
   "status": "active",
   "mission_id": "msn-2026-0003",
-  "mission_digest": "sha256:6b3f9eca524801a7894b68fb88654479aa5e0248d85aa0f1b0e033dce6747ce3",
+  "mission_digest": "sha256:28f8aa15f91eb9977f24dd947e7202433dd0349eb6384d21ce77c2c7e39983f4",
   "policy_decision_id": "pd-2026-0003",
-  "policy_decision_digest": "sha256:45758708ad9f7f2b070a1bc12e4eaf261d5dd6c83f81d25c59c29087f1f61f96",
+  "policy_decision_digest": "sha256:8bb7341cb2378fd9d8f0dc2e7b75a55652e629eed23d7444ef4eccbbd181924e",
   "supervision": {
     "supervisor": "human:safety-officer",
     "heartbeat_max_age_s": 15
@@ -43,13 +43,13 @@
       "identity": "human:site-supervisor",
       "kid": "supervisor-1",
       "signed_at": "2026-11-29T14:01:00Z",
-      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..oUsaPAXqnSc8cbSOJrV1NIO8aLytzOU_Z1ZNnxJcheIPxxdx5PcYVnhdPzP3jo7-q_hmswNzcOqSDOczCKHqBw"
+      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..ywY1Utm3TPqDEhrBOvMY1qySvforO8fkhrzxtxjbhzqMTKDwc8xzbdJHFKg_tcRvE0a8SqpfzSaf2aj_47zSDg"
     },
     {
       "identity": "human:safety-officer",
       "kid": "safety-officer-1",
       "signed_at": "2026-11-29T14:01:00Z",
-      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..oTZyMnO-Wj1YHiZI-dwK8iOxgQQRVXKYxAlYLGR31GBCWMzI6MoaDdGt8sTNKXE8efoO6VISvRb7s_5JYDyiCg"
+      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..hsGf8oPdon4-YBj7fnYafE2yHtrhe8yqMcaaxrGRGS7E-c2Dk2kGG4thqWwiaB1r3nI_uqDx5mJ6pbXXsp4PCA"
     }
   ]
 }

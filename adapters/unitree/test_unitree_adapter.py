@@ -26,7 +26,7 @@ from stub_go2 import StubGo2
 
 ROUTINE = [{"move": [0.4, 0.0, 0.0], "seconds": 0.6}, {"capture": "photo"}, {"capture": "thermal"},
            {"move": [-0.4, 0.0, 0.0], "seconds": 0.6}]
-CONFIG = {"adapter_id": "adapter-unitree-edge-demo", "robot_id": "go2-01", "tick_s": 0.05,
+CONFIG = {"adapter_id": "adapter-edge-demo", "robot_id": "bravo-01", "tick_s": 0.05,
           "telemetry_max_age_s": 0.3, "routines": {"inspect_asset/PUMP-104": ROUTINE}}
 THERMAL = b"\x89PNG stand-in thermal frame from a payload camera"
 
@@ -57,17 +57,17 @@ def main():
         clock = Clock()
         a = UnitreeAdapter(
             sport, feed, config,
-            sign_evidence=lambda ev: w.sign("evidence", ev, "adapter-unitree-1", ev["provenance"]["timestamp"]),
+            sign_evidence=lambda ev: w.sign("evidence", ev, "adapter-edge-1", ev["provenance"]["timestamp"]),
             refresh=refresh or (lambda: {}),
             store_path=store or Path(tempfile.mkdtemp(prefix="pam-unitree-")) / "consumed.json",
             captures=captures or {"photo": front_camera(video), "thermal": lambda: THERMAL},
             zone_of=zone_of, clock=clock)
         return a, clock
 
-    ctx = w.context(robot="go2-01")
+    ctx = w.context(robot="bravo-01")
     profile = ctx["operator_profile"]
     def bundle(mid, **kw):
-        return w.bundle(mid=mid, robot="go2-01", **kw)
+        return w.bundle(mid=mid, robot="bravo-01", **kw)
 
     print("-- a verified mission moves the robot")
     store = Path(tempfile.mkdtemp(prefix="pam-unitree-")) / "consumed.json"

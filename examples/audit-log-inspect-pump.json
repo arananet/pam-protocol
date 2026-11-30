@@ -1,6 +1,6 @@
 [
   {
-    "pam_version": "0.2.3",
+    "pam_version": "0.2.4",
     "seq": 0,
     "at": "2026-11-29T13:58:00Z",
     "type": "mission.proposed",
@@ -8,18 +8,18 @@
     "subject": {
       "kind": "mission",
       "id": "msn-2026-0001",
-      "digest": "sha256:10e8ef113b60021e2913bea291dbb380a93758ae4242f741024cde049910ab42"
+      "digest": "sha256:b71d4aae301797bcd91e41b7651d10b7506ccda5326d24ae077d16160d3c2c24"
     },
     "prev": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
     "signature": {
       "identity": "service:audit-log",
       "kid": "audit-log-1",
       "signed_at": "2026-11-29T13:58:00Z",
-      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTphdWRpdC1sb2ciLCJraWQiOiJhdWRpdC1sb2ctMSIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTM6NTg6MDBaIiwidHlwIjoicGFtLWF1ZGl0LWV2ZW50K2p3cyJ9..wCoQj2zC36l5Va_Dw7Dgnys-mktO-CfNXwURfuFDBhBe5t8X9vlS7grNQ_QqQFliqjBhxb3_cqMmd7lQT5r5CQ"
+      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTphdWRpdC1sb2ciLCJraWQiOiJhdWRpdC1sb2ctMSIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTM6NTg6MDBaIiwidHlwIjoicGFtLWF1ZGl0LWV2ZW50K2p3cyJ9..ieTbX5PaqpJ57fJM9a5wanD2p9rwcVUnRNQtKPNWE5rX6nP_NdUTbkQdmcny6BLhAR1gHxFXchpMtAriR7vzBQ"
     }
   },
   {
-    "pam_version": "0.2.3",
+    "pam_version": "0.2.4",
     "seq": 1,
     "at": "2026-11-29T13:59:00Z",
     "type": "policy.decided",
@@ -27,9 +27,9 @@
     "subject": {
       "kind": "policy-decision",
       "id": "pd-2026-0001",
-      "digest": "sha256:b0317e5992d97c42f907c8a448dbd6e0d6a9dc7f8bb5ffb3c58c892294810419"
+      "digest": "sha256:54193550a2a4a5422bfaa141cbc24a8bb5cfa32fbd192ecb77c2c51bc191b290"
     },
-    "prev": "sha256:1ac2355e081e660e7f022a6a042ded194f649c320b2dda3f0e011d3519bf1074",
+    "prev": "sha256:edd8eeafbd7ed377c7d8007aa17f14889499f3c4cca5efc7a260ee00b696097c",
     "detail": {
       "decision": "allow_with_mandate",
       "tier": "T2"
@@ -38,11 +38,11 @@
       "identity": "service:audit-log",
       "kid": "audit-log-1",
       "signed_at": "2026-11-29T13:59:00Z",
-      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTphdWRpdC1sb2ciLCJraWQiOiJhdWRpdC1sb2ctMSIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTM6NTk6MDBaIiwidHlwIjoicGFtLWF1ZGl0LWV2ZW50K2p3cyJ9..Sz_ERpHA5JgRCO-0iYouj6XZgEYFH45Q_PxRejg7xiz7EK34R2YuZnfTrQSiF3QknAYvuDAChRsCZOkFHC3YAA"
+      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTphdWRpdC1sb2ciLCJraWQiOiJhdWRpdC1sb2ctMSIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTM6NTk6MDBaIiwidHlwIjoicGFtLWF1ZGl0LWV2ZW50K2p3cyJ9..bjjP1vHRFzLcr3mOJf8ZQt_QMntT94dWyM4G4IAoASOxC2VOGQnBzNCKKvwo1n_0VmfIGCDuMnb5wETTSTEECw"
     }
   },
   {
-    "pam_version": "0.2.3",
+    "pam_version": "0.2.4",
     "seq": 2,
     "at": "2026-11-29T14:01:00Z",
     "type": "mandate.signed",
@@ -50,69 +50,69 @@
     "subject": {
       "kind": "mandate",
       "id": "mdt-2026-0001",
-      "digest": "sha256:f81b015e64e2e9b146533106b3a83c65f1a73c35b2bbede28860e9ebecd23470"
+      "digest": "sha256:3971a49c1ea59bfbd0ba82b4f97739d29f8205c8c05603df44ca646feeb70e1f"
     },
-    "prev": "sha256:158ecd863e10f5c730695f8ad52123e47472c16132166be80d52a5364bd9ce90",
+    "prev": "sha256:e22359dbfbb4c78f2bba8afdc0383da1cf0c104af404f18273f45ee44c738dc9",
     "signature": {
       "identity": "service:audit-log",
       "kid": "audit-log-1",
       "signed_at": "2026-11-29T14:01:00Z",
-      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTphdWRpdC1sb2ciLCJraWQiOiJhdWRpdC1sb2ctMSIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTQ6MDE6MDBaIiwidHlwIjoicGFtLWF1ZGl0LWV2ZW50K2p3cyJ9..ndtOyEoLbKl4A0KXDwx9l7ZcDybkp_GpeM0nVNBAA6_TgSUGSGcerhwcw7bpOFcqZnxBp87OPISGuNjsmTZ9Cg"
+      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTphdWRpdC1sb2ciLCJraWQiOiJhdWRpdC1sb2ctMSIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTQ6MDE6MDBaIiwidHlwIjoicGFtLWF1ZGl0LWV2ZW50K2p3cyJ9..Hi3j3C-BrY6A_zUZLuCXrKzS277G4mVTKtQGear4PFN4w4o4nOhCb1WwZLTvdB8CLh63aryQll-OcfEHS-zdAg"
     }
   },
   {
-    "pam_version": "0.2.3",
+    "pam_version": "0.2.4",
     "seq": 3,
     "at": "2026-11-29T14:10:00Z",
     "type": "mandate.verified",
-    "actor": "adapter:adapter-orbit-demo",
+    "actor": "adapter:adapter-fleet-demo",
     "subject": {
       "kind": "mandate",
       "id": "mdt-2026-0001",
-      "digest": "sha256:f81b015e64e2e9b146533106b3a83c65f1a73c35b2bbede28860e9ebecd23470"
+      "digest": "sha256:3971a49c1ea59bfbd0ba82b4f97739d29f8205c8c05603df44ca646feeb70e1f"
     },
-    "prev": "sha256:df619c343e40d8e25460c26d31bc9b93ea67f80b0798cb1fd066be95477878c8",
+    "prev": "sha256:71db9e3d15a4e40fea28c9a8c74175b4cfe52fdb062f85d290f284946a6fbf6b",
     "detail": {
       "result": "allowed",
-      "robot_id": "spot-01"
+      "robot_id": "alpha-01"
     },
     "signature": {
       "identity": "service:audit-log",
       "kid": "audit-log-1",
       "signed_at": "2026-11-29T14:10:00Z",
-      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTphdWRpdC1sb2ciLCJraWQiOiJhdWRpdC1sb2ctMSIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTQ6MTA6MDBaIiwidHlwIjoicGFtLWF1ZGl0LWV2ZW50K2p3cyJ9..FdMkhYW8QNYDe2gMbGdgR4Tl0XP3aMzlvkQj7Lk0ba4Wak-ypbE47tdqEmaKoUeZI3i4ueUsg1ozauI6xZ5ICA"
+      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTphdWRpdC1sb2ciLCJraWQiOiJhdWRpdC1sb2ctMSIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTQ6MTA6MDBaIiwidHlwIjoicGFtLWF1ZGl0LWV2ZW50K2p3cyJ9..u8ibFQnTRwsqGXV2VbZriyt8c29e4OTEaIK1O0HgmrCuiVOd0jnJD0SbwFxDCZEbBj4ifjRvNZKtHUH5LGIBDg"
     }
   },
   {
-    "pam_version": "0.2.3",
+    "pam_version": "0.2.4",
     "seq": 4,
     "at": "2026-11-29T14:19:00Z",
     "type": "evidence.recorded",
-    "actor": "adapter:adapter-orbit-demo",
+    "actor": "adapter:adapter-fleet-demo",
     "subject": {
       "kind": "evidence",
       "id": "ev-2026-0001",
-      "digest": "sha256:bc6360185b80517c9f31388f8ff900b5db0d60398024c04547acfbd393d6b168"
+      "digest": "sha256:7731c50cb044cf49c0a3d7f284e1151d75359133d6848371a6c34a126a107631"
     },
-    "prev": "sha256:225b7add5f66e340b4735d8e17e88c0f2aa31bd51ccbac32d3c70d00cc2fe212",
+    "prev": "sha256:f3e18a4007d579a2d5c48793d2c87f003c178fdb0cb372ea170bb30aa8a113f4",
     "signature": {
       "identity": "service:audit-log",
       "kid": "audit-log-1",
       "signed_at": "2026-11-29T14:19:00Z",
-      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTphdWRpdC1sb2ciLCJraWQiOiJhdWRpdC1sb2ctMSIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTQ6MTk6MDBaIiwidHlwIjoicGFtLWF1ZGl0LWV2ZW50K2p3cyJ9..Tg9j7_BVlI09Sehj2W7pPknXqNg-vMtt2Zy-7oGZUEdLwawrMcTs3QNQEYo1KUIamaWjS1QfIQ6l0nEeqYfhAw"
+      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTphdWRpdC1sb2ciLCJraWQiOiJhdWRpdC1sb2ctMSIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTQ6MTk6MDBaIiwidHlwIjoicGFtLWF1ZGl0LWV2ZW50K2p3cyJ9..1GmyiNN4PFdHiy9cD8A16sN3ouaomsivjhoZm2Vi9UcPdMfyG3tlu2GKvlFomvCyPXeDDpJtsj30L0-7x0o0CA"
     }
   },
   {
-    "pam_version": "0.2.3",
+    "pam_version": "0.2.4",
     "seq": 5,
     "at": "2026-11-29T14:21:00Z",
     "type": "mission.state_changed",
-    "actor": "adapter:adapter-orbit-demo",
+    "actor": "adapter:adapter-fleet-demo",
     "subject": {
       "kind": "mission",
       "id": "msn-2026-0001"
     },
-    "prev": "sha256:b51addc9b23d0e102b27753765cda884cfbc189b7b3bb0bd092f86f4c2aaf00c",
+    "prev": "sha256:eecad9631f207b81238ded26b16677e060662c5c716165b46afbcbc69b96688d",
     "detail": {
       "from": "running",
       "to": "completed"
@@ -121,7 +121,7 @@
       "identity": "service:audit-log",
       "kid": "audit-log-1",
       "signed_at": "2026-11-29T14:21:00Z",
-      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTphdWRpdC1sb2ciLCJraWQiOiJhdWRpdC1sb2ctMSIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTQ6MjE6MDBaIiwidHlwIjoicGFtLWF1ZGl0LWV2ZW50K2p3cyJ9..VSD1M_Jjdum7pOJYBt160hxyhsxc7kD1880Ut7TPz2XElOgL5EWvokg5J66K_YIfXLp8B_Q1dwvwuTmpmx_BCg"
+      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoic2VydmljZTphdWRpdC1sb2ciLCJraWQiOiJhdWRpdC1sb2ctMSIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTQ6MjE6MDBaIiwidHlwIjoicGFtLWF1ZGl0LWV2ZW50K2p3cyJ9..fppXr0Wd1qx_mu6sR9Ri2H_qdd4gy6s24m64K8O7E9AEQ4owyHXBASyLOQ7hNvv5E2nWaOONCtr5XLT3xtAFBw"
     }
   }
 ]

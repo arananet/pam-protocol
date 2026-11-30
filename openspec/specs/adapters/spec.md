@@ -16,7 +16,7 @@ An adapter SHALL run edge verification before any vendor call that can move the 
 An adapter that cannot bring its robot to a safe state SHALL NOT start it. Normative text: SPEC.md section 13.
 
 #### Scenario: Adapter built without a stop
-- **WHEN** an Orbit adapter is constructed without a safe stop function
+- **WHEN** the fleet manager adapter is constructed without a safe stop function
 - **THEN** construction fails. Verified by `adapters/orbit/test_orbit_adapter.py`
 
 ### Requirement: Vendor failures never become retries

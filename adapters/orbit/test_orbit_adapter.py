@@ -23,7 +23,7 @@ from stub_orbit import StubOrbit, TOKEN
 from bosdyn.orbit.client import Client
 
 WALK = {"uuid": "walk-pump-104", "name": "Inspect PUMP-104"}
-CONFIG = {"adapter_id": "adapter-orbit-demo", "robots": {"spot-01": "spot-alpha"},
+CONFIG = {"adapter_id": "adapter-fleet-demo", "robots": {"alpha-01": "robot-alpha"},
           "walks": {"inspect_asset/PUMP-104": "walk-pump-104"},
           "channels": {"spot-cam-ptz": "photo", "spot-cam-ir": "thermal"},
           "driver_id": "pam-adapter", "poll_s": 0, "run_timeout_s": 20}
@@ -50,7 +50,7 @@ def main():
         stops, clock = [], Clock()
         adapter = OrbitAdapter(
             client, CONFIG,
-            sign_evidence=lambda ev: w.sign("evidence", ev, "adapter-orbit-1", ev["provenance"]["timestamp"]),
+            sign_evidence=lambda ev: w.sign("evidence", ev, "adapter-fleet-1", ev["provenance"]["timestamp"]),
             safe_stop=lambda nickname, codes: stops.append((nickname, codes)),
             refresh=refresh or (lambda: {}),
             store_path=store or Path(tempfile.mkdtemp(prefix="pam-orbit-")) / "consumed.json", clock=clock)
@@ -67,11 +67,11 @@ def main():
     check("edge verification passed and the mission ran to completed",
           out["states"] == ["dispatched", "running", "completed"], str(out))
     check("the vendor client sent one dispatch, for the configured robot and walk",
-          stub.dispatches == [{"nickname": "spot-alpha", "walk": WALK, "driver": "pam-adapter"}])
+          stub.dispatches == [{"nickname": "robot-alpha", "walk": WALK, "driver": "pam-adapter"}])
     check("the request sequence is the vendor's: session, authenticate, walk, dispatch, runs, captures, data",
           [p for _, p in stub.requests if not p.startswith("/api/v0/runs")][:5] == [
               "/", "/api/v0/api_token/authenticate", "/api/v0/site_walks/walk-pump-104/",
-              "/api/v0/calendar/mission/dispatch/spot-alpha", "/api/v0/run_captures/"])
+              "/api/v0/calendar/mission/dispatch/robot-alpha", "/api/v0/run_captures/"])
     ev = out["evidence"]
     by_kind = {a["kind"]: a for a in ev["artifacts"]}
     check("evidence carries the digest of the exact bytes Orbit served, mapped to PAM kinds",
@@ -97,7 +97,7 @@ def main():
     tampered = w.bundle(mid="msn-orbit-2"); tampered["mandate"]["limits"]["max_speed_mps"] = 3.0
     out = restarted.dispatch(tampered, ctx)
     check("a tampered mandate: no dispatch", "signature_invalid" in out["codes"] and stub2.dispatches == [])
-    other = w.bundle(mid="msn-orbit-3", robot="go2-01")
+    other = w.bundle(mid="msn-orbit-3", robot="bravo-01")
     out = restarted.dispatch(other, ctx)
     check("a bundle for another robot: no dispatch", "scope_mismatch" in out["codes"] and stub2.dispatches == [])
     posts = [p for m, p in stub2.requests if m == "POST"]
@@ -130,7 +130,7 @@ def main():
     out = a8.dispatch(w.bundle(mid="msn-orbit-10"), ctx)
     check("connection lost during dispatch: outcome unknown, so safe stop and needs_recovery, no retry",
           out["states"] == ["dispatched", "needs_recovery"] and len(stub8.dispatches) == 1
-          and stops8 == [("spot-alpha", ["dispatch_outcome_unknown"])])
+          and stops8 == [("robot-alpha", ["dispatch_outcome_unknown"])])
     stub8.stop()
 
     print("-- the mandate still binds while Orbit runs")
@@ -139,7 +139,7 @@ def main():
     stub6, a6, stops6, _ = rig(refresh=lambda: {"revocation_list": revoked})
     out = a6.dispatch(b, ctx)
     check("revoked while running: safe stop requested for the robot, mission blocked",
-          out["states"][-1] == "blocked" and stops6 == [("spot-alpha", ["revoked"])])
+          out["states"][-1] == "blocked" and stops6 == [("robot-alpha", ["revoked"])])
     stub7, a7, stops7, clock7 = rig()
     calls = []
     def lose_control_plane():
@@ -150,7 +150,7 @@ def main():
     a7.refresh = lose_control_plane
     out = a7.dispatch(w.bundle(mid="msn-orbit-9"), ctx)
     check("control plane lost past the freshness bound: safe stop, not blind continuation",
-          out["states"][-1] == "blocked" and stops7 == [("spot-alpha", ["revocation_unavailable"])])
+          out["states"][-1] == "blocked" and stops7 == [("robot-alpha", ["revocation_unavailable"])])
     try:
         OrbitAdapter(None, CONFIG, None, None, None, "x")
         refused = False

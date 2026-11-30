@@ -1,9 +1,9 @@
 {
   "id": "ev-2026-0001",
-  "pam_version": "0.2.3",
+  "pam_version": "0.2.4",
   "mission_id": "msn-2026-0001",
   "mandate_id": "mdt-2026-0001",
-  "robot_id": "spot-01",
+  "robot_id": "alpha-01",
   "kind": "inspection_capture_set",
   "media_refs": [
     "media/msn-2026-0001/photo-01.jpg",
@@ -36,14 +36,14 @@
   "provenance": {
     "sensor": "inspection gimbal",
     "skill_release": "inspect_asset@1.2.0",
-    "adapter_id": "adapter-orbit-demo",
+    "adapter_id": "adapter-fleet-demo",
     "timestamp": "2026-11-29T14:19:00Z",
     "artifact_hash": "sha256:797c444582221fd09c1aa485f40dd194fd99bf6f4a99015c6799e725c11ca143"
   },
   "signature": {
-    "identity": "adapter:adapter-orbit-demo",
-    "kid": "adapter-orbit-1",
+    "identity": "adapter:adapter-fleet-demo",
+    "kid": "adapter-fleet-1",
     "signed_at": "2026-11-29T14:19:00Z",
-    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiYWRhcHRlcjphZGFwdGVyLW9yYml0LWRlbW8iLCJraWQiOiJhZGFwdGVyLW9yYml0LTEiLCJzaWduZWRfYXQiOiIyMDI2LTExLTI5VDE0OjE5OjAwWiIsInR5cCI6InBhbS1ldmlkZW5jZStqd3MifQ..4xgwgRlTcBMdT9kALOrFz4NEjFx5OmG1w4PAec7s0h29UTrTPKD-ntsy8XltaZfoHaCl7nIl5B53dtfXNo6oDA"
+    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiYWRhcHRlcjphZGFwdGVyLWZsZWV0LWRlbW8iLCJraWQiOiJhZGFwdGVyLWZsZWV0LTEiLCJzaWduZWRfYXQiOiIyMDI2LTExLTI5VDE0OjE5OjAwWiIsInR5cCI6InBhbS1ldmlkZW5jZStqd3MifQ..h80fuopJkDTKrDBUgS7YodeQLi1UPZ1xI9q3Y-SVYmORWYaUBITRKF0tI_jil6NoBxyC3civjxCyTiUhxWwEAA"
   }
 }
