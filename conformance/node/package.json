@@ -1,0 +1,15 @@
+{
+  "name": "pam-protocol",
+  "version": "0.2.2",
+  "description": "Verifier for PAM, the Physical Action Mandate Protocol: edge verification, continuous enforcement and audit chain. No dependencies.",
+  "type": "module",
+  "main": "./verify.mjs",
+  "exports": { ".": "./verify.mjs" },
+  "bin": { "pam-verify": "./verify.mjs" },
+  "files": ["verify.mjs", "README.md"],
+  "engines": { "node": ">=18" },
+  "license": "Apache-2.0",
+  "author": "Eduardo Arana",
+  "repository": { "type": "git", "url": "git+https://github.com/arananet/pam-protocol.git", "directory": "conformance/node" },
+  "keywords": ["robotics", "physical-ai", "authorization", "mandate", "governance", "jws", "ed25519"]
+}

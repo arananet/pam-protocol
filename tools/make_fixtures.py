@@ -44,6 +44,7 @@ def examples():
     ex = ROOT / "examples"
     profile = w.operator_profile()
     write(ex / "operator-profile.json", profile)
+    write(ex / "operator-profile-rotation.json", w.rotated_profile())
     write(ex / "revocation-list.json", w.revocation_list(mandates=["mdt-2026-0000"]))
     write(ex / "robot-spot.json", w.ROBOTS["spot-01"])
     write(ex / "robot-unitree.json", w.ROBOTS["go2-01"])
@@ -297,6 +298,40 @@ def edge_vectors():
     case("EV-161", "Operator Profile altered to add a signer key", custom(after=ghost), "profile_untrusted",
          operator_profile=forged)
     case("EV-162", "older Operator Profile replayed", w.bundle(), "profile_untrusted", min_profile_sequence=8)
+    # ---- trust anchor rotation
+    case("EV-180", "profile rotates the anchor: signed by the new key and endorsed by the pinned one",
+         w.bundle(), operator_profile=w.rotated_profile())
+    case("EV-181", "rotation not endorsed by the pinned anchor", w.bundle(), "profile_untrusted",
+         operator_profile=w.rotated_profile(endorse_with=None))
+    case("EV-182", "rotation endorsed by a key that is not the pinned anchor", w.bundle(), "profile_untrusted",
+         operator_profile=w.rotated_profile(endorse_with="op-root-2027"))
+    case("EV-183", "rotation to a key that does not hold the profile_signing purpose", w.bundle(),
+         "profile_untrusted", operator_profile=w.rotated_profile(new_root="policy-engine-1"))
+    case("EV-184", "rotation that does not raise the sequence", w.bundle(), "profile_untrusted",
+         operator_profile=w.rotated_profile(sequence=7))
+    stale = w.rotated_profile()
+    stale["signing_keys"][3]["max_tier"] = "T1"
+    case("EV-185", "rotation profile altered after both keys signed", w.bundle(), "profile_untrusted",
+         operator_profile=stale)
+    def retire(p):
+        next(k for k in p["signing_keys"] if k["kid"] == "op-root-2027")["status"] = "retired"
+    case("EV-186", "rotation to a key the profile itself marks retired", w.bundle(), "profile_untrusted",
+         operator_profile=w.rotated_profile(mutate=retire))
+    def no_purpose(p):
+        next(k for k in p["signing_keys"] if k["kid"] == "op-root-2027")["purposes"] = ["revocation_signing"]
+    case("EV-187", "rotation to an operator key without the profile_signing purpose", w.bundle(),
+         "profile_untrusted", operator_profile=w.rotated_profile(mutate=no_purpose))
+    op = "operator:" + w.OPERATOR
+    forged = w.rotated_profile()
+    forged["previous_anchor_signature"] = pam.sign("operator-profile", forged, w.seed("op-root-2027"),
+                                                   "op-root-2026", op, forged["issued_at"])
+    case("EV-188", "rotation whose endorsement names the pinned key but was made with another",
+         w.bundle(), "profile_untrusted", operator_profile=forged)
+    forged = w.rotated_profile()
+    forged["signature"] = pam.sign("operator-profile", forged, w.seed("ghost-1"),
+                                   "op-root-2027", op, forged["issued_at"])
+    case("EV-189", "rotation endorsed by the pinned key but not actually signed by the new key",
+         w.bundle(), "profile_untrusted", operator_profile=forged)
     case("EV-163", "mandate produced under an unsupported major version",
          custom(mutate=setter(pam_version="1.0.0")), "unsupported_version")
 

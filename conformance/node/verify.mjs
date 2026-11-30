@@ -6,7 +6,7 @@
 // handling and Ed25519 (node:crypto) are all separate. Both implementations
 // must agree on every vector in conformance/vectors/.
 import { createHash, createPublicKey, verify as edVerify } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -17,7 +17,7 @@ const T3_MAX_HEARTBEAT_AGE_S = 60;
 const ZERO = "sha256:" + "0".repeat(64);
 const UNSIGNED = {
   "mandate": ["signers", "status"], "policy-decision": ["signature"], "evidence": ["signature"],
-  "operator-profile": ["signature"], "revocation-list": ["signature"], "audit-event": ["signature"],
+  "operator-profile": ["signature", "previous_anchor_signature"], "revocation-list": ["signature"], "audit-event": ["signature"],
   "supervision-heartbeat": ["signature"],
 };
 const REQUEST_VIEW = ["pam_version", "id", "skill_id", "skill_version", "site", "zone",
@@ -114,6 +114,26 @@ function mandateSemanticsOk(m) {
   return m.limits.max_speed_mps > 0;
 }
 
+// ---- Sections 8.4 and 8.6: signed by the pinned anchor, or a rotation that anchor endorsed.
+export function profileSignedBy(profile, anchor, highestSequence = 0) {
+  const sig = profile.signature;
+  if (sig.kid === anchor.kid) {
+    return profile.sequence >= highestSequence
+      && signatureValid("operator-profile", profile, sig, anchor.public_key_jwk, sig.identity);
+  }
+  const prev = profile.previous_anchor_signature;
+  const next = profile.signing_keys.find((k) => k.kid === sig.kid);
+  if (!prev || !next || prev.kid !== anchor.kid) return false;
+  if (prev.identity !== sig.identity || next.identity !== sig.identity) return false;
+  if (!(next.purposes ?? []).includes("profile_signing") || next.alg !== "EdDSA") return false;
+  if ((next.status ?? "active") !== "active") return false;
+  const signedAt = time(sig.signed_at);
+  if (!(time(next.not_before) <= signedAt && signedAt < time(next.not_after))) return false;
+  if (!(profile.sequence > highestSequence)) return false;
+  return signatureValid("operator-profile", profile, prev, anchor.public_key_jwk, prev.identity)
+    && signatureValid("operator-profile", profile, sig, next.public_key_jwk, next.identity);
+}
+
 export function edgeVerify(bundle, ctx) {
   try {
     return [...new Set(run(bundle, ctx))].sort();
@@ -128,10 +148,7 @@ function run({ mission, policy_decision: pd, mandate }, ctx) {
 
   // 1. Trust material.
   const profile = ctx.operator_profile, anchor = ctx.trust_anchor;
-  const profileOk = profile.signature.kid === anchor.kid
-    && signatureValid("operator-profile", profile, profile.signature, anchor.public_key_jwk,
-      profile.signature.identity)
-    && profile.sequence >= (ctx.min_profile_sequence ?? 0)
+  const profileOk = profileSignedBy(profile, anchor, ctx.min_profile_sequence ?? 0)
     && time(profile.issued_at) <= now
     && (profile.expires_at === undefined || now < time(profile.expires_at));
   if (!profileOk) return ["profile_untrusted"];
@@ -290,7 +307,8 @@ export function auditBroken(log, profile, nowText) {
 }
 
 function main() {
-  const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "vectors");
+  const given = process.argv.slice(2).find((a) => !a.startsWith("-"));
+  const dir = given ?? join(dirname(fileURLToPath(import.meta.url)), "..", "vectors");
   const load = (name) => JSON.parse(readFileSync(join(dir, name), "utf8"));
   const verbose = process.argv.includes("-v");
   let passed = 0, total = 0;
@@ -324,4 +342,4 @@ function main() {
   process.exit(passed === total ? 0 : 1);
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) main();
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) main();

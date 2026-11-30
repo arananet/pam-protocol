@@ -21,6 +21,14 @@ node conformance/node/verify.mjs -v    # second implementation, Node.js
 Both use only their standard library and share no code: separate
 canonical form, base64url, JWS handling and Ed25519.
 
+Either can be installed without this repository and pointed at a copy
+of the vectors:
+
+```bash
+pip install pam-protocol && pam-verify vectors path/to/vectors
+npm install pam-protocol && npx pam-verify path/to/vectors
+```
+
 ## Testing your own implementation
 
 edge-verification.json has a top-level context and a list of cases.

@@ -36,7 +36,7 @@ No vendor-agnostic enterprise control plane with a canonical robot skill model a
 pip install jsonschema                 # the only dependency, used by the validator
 python3 tools/validate.py              # examples: schemas, signatures, digest bindings
 python3 tools/demo_flow.py             # one skill, two vendors, one chain of authority
-python3 tools/conformance.py           # 99 conformance vectors, Python reference
+python3 tools/conformance.py           # 109 conformance vectors, Python reference
 node conformance/node/verify.mjs       # the same vectors, second implementation
 python3 reference/test_rest.py         # the REST binding end to end over HTTP (needs pyyaml)
 python3 adapters/orbit/test_orbit_adapter.py   # needs bosdyn-orbit and cryptography
@@ -45,6 +45,17 @@ python3 reference/server.py --port 8080        # a server to try the API against
 ```
 
 The reference flow runs end to end: an agent signs a request, the policy engine signs a decision bound to it, a human signs a mandate bound to both, and each vendor adapter verifies the whole chain at the edge before it moves. Then the negative tests: replayed, expired, tampered, revoked and misdirected mandates, a T3 mandate signed twice by the same person, an agent signing its own mandate, a policy engine going below the tier floor, an edge that has been offline too long, envelope violations, a T3 supervisor who stops responding, a silently swapped model, a low-confidence claim, missing evidence and a tampered audit log. 31 of 31 checks pass.
+
+## Use it without cloning
+
+The part an adapter or a robot needs, the decision to move or not, is packaged on its own with no dependencies:
+
+```bash
+pip install pam-protocol      # Python, see pam_protocol/README.md
+npm install pam-protocol      # Node.js, see conformance/node/README.md
+```
+
+Both are built and tested from this repository. They are published only when a release is cut, so check the registries before relying on them.
 
 ## How authority is enforced
 
@@ -63,7 +74,7 @@ Draft v0.2, one author.
 
 | Piece | State |
 | --- | --- |
-| Authorization decision | Two implementations, Python and Node.js, agree on 99 vectors |
+| Authorization decision | Two implementations, Python and Node.js, agree on 109 vectors |
 | REST binding | Reference server implements all 23 operations; tested over HTTP against the OpenAPI document |
 | Boston Dynamics Orbit adapter | Real requests through the vendor's own client; answered by a local stand-in, never by a real Orbit or a robot |
 | Unitree Go2 adapter | Vendor SDK over real DDS; enforces the mandate speed limit from the robot's telemetry and stops it. Answered by a local stand-in, never by a real Go2 |
@@ -84,7 +95,7 @@ Semantic versioning for the protocol and every schema. Minor versions are additi
 
 ## Contributing
 
-This project follows OpenSpec: specs are written before implementation changes. Proposals start as public issues. Read [AGENTS.md](AGENTS.md) before working in this repository; it defines the protocol contract that humans and agents must both respect.
+This project follows OpenSpec: specs are written before implementation changes. Proposals start as public issues. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to propose a change and what must pass. Read [AGENTS.md](AGENTS.md) before working in this repository; it defines the protocol contract that humans and agents must both respect.
 
 ## Documentation
 
@@ -97,6 +108,8 @@ This project follows OpenSpec: specs are written before implementation changes. 
 - [adapters/orbit/](adapters/orbit/): Boston Dynamics Orbit adapter
 - [adapters/unitree/](adapters/unitree/): Unitree Go2 adapter
 - [tools/](tools/): reference library, validator, reference flow, fixture and site builders
+- [pam_protocol/](pam_protocol/): the reference library, installable as `pam-protocol`
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to propose a change
 - [SECURITY.md](SECURITY.md): how to report a vulnerability
 - [CHANGELOG.md](CHANGELOG.md): release history
 

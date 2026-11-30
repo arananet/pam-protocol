@@ -20,6 +20,7 @@ from mandate_checks import semantic_errors
 
 MAP = {
     "operator-profile.json": "operator-profile",
+    "operator-profile-rotation.json": "operator-profile",
     "revocation-list.json": "revocation-list",
     "robot-spot.json": "robot",
     "robot-unitree.json": "robot",
@@ -76,6 +77,14 @@ def main():
     codes = pam.edge_verify({"mission": mission, "mandate": mandate,
                              "policy_decision": load("policy-decision-inspect-pump.json")}, ctx)
     report(not codes, "worked example: request, policy decision and mandate verify as one chain", codes)
+
+    rotation = load("operator-profile-rotation.json")
+    old_anchor = ctx["trust_anchor"]
+    new_anchor = pam.anchor_after(rotation, old_anchor)
+    report(pam.profile_signed_by(rotation, old_anchor, profile["sequence"])
+           and new_anchor["kid"] != old_anchor["kid"]
+           and not pam.profile_signed_by(rotation, new_anchor, rotation["sequence"] + 1),
+           "operator-profile-rotation.json moves the trust anchor, endorsed by the old one")
 
     for name in ("evidence-inspect-pump.json", "evidence-read-gauge.json"):
         ev = load(name)

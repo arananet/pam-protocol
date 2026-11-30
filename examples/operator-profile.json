@@ -60,6 +60,23 @@
       "status": "active"
     },
     {
+      "kid": "op-root-2027",
+      "alg": "EdDSA",
+      "identity": "operator:op-arananet-demo",
+      "purposes": [
+        "profile_signing",
+        "revocation_signing"
+      ],
+      "public_key_jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "AuGIjEopjL1fgA0LkpwpQEuQHr_Boup4ZSSqIYypKHA"
+      },
+      "not_before": "2026-11-01T00:00:00Z",
+      "not_after": "2027-11-01T00:00:00Z",
+      "status": "active"
+    },
+    {
       "kid": "agent-planner-1",
       "alg": "EdDSA",
       "identity": "agent:planner-1",
@@ -222,6 +239,6 @@
     "identity": "operator:op-arananet-demo",
     "kid": "op-root-2026",
     "signed_at": "2026-11-28T00:00:00Z",
-    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNiIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjhUMDA6MDA6MDBaIiwidHlwIjoicGFtLW9wZXJhdG9yLXByb2ZpbGUrandzIn0.._Cj7V4BU5y1DqWsORMi7Lr9rqza62rBaKIPF7j6TyQ6tEayRgss4wJGTJeNWual9-Y03FHp1U2srtpiFIIQgAQ"
+    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNiIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjhUMDA6MDA6MDBaIiwidHlwIjoicGFtLW9wZXJhdG9yLXByb2ZpbGUrandzIn0..hqnTfO2tz-KYRKjBQlLLM9k_hCUFWfIo1FS6L4uUgvNhIhvgL8okrmqdt6IlBC4cthuTZPGO0BGKc2KRarPhAA"
   }
 }

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pam-protocol"
+version = "0.2.2"
+description = "Reference verifier for PAM, the Physical Action Mandate Protocol: signatures, edge verification, continuous enforcement and audit chain. Standard library only."
+readme = "pam_protocol/README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+authors = [{ name = "Eduardo Arana" }]
+keywords = ["robotics", "physical-ai", "authorization", "mandate", "governance", "jws", "ed25519"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+[project.urls]
+Specification = "https://github.com/arananet/pam-protocol/blob/main/SPEC.md"
+Source = "https://github.com/arananet/pam-protocol"
+Changelog = "https://github.com/arananet/pam-protocol/blob/main/CHANGELOG.md"
+
+[project.scripts]
+pam-verify = "pam_protocol.__main__:main"
+
+[tool.setuptools]
+packages = ["pam_protocol"]
