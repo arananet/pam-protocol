@@ -40,6 +40,7 @@ python3 tools/conformance.py           # 99 conformance vectors, Python referenc
 node conformance/node/verify.mjs       # the same vectors, second implementation
 python3 reference/test_rest.py         # the REST binding end to end over HTTP (needs pyyaml)
 python3 adapters/orbit/test_orbit_adapter.py   # needs bosdyn-orbit and cryptography
+UNITREE_SDK=/path/to/unitree_sdk2_python python3 adapters/unitree/test_unitree_adapter.py   # needs cyclonedds
 python3 reference/server.py --port 8080        # a server to try the API against
 ```
 
@@ -65,9 +66,9 @@ Draft v0.2, one author.
 | Authorization decision | Two implementations, Python and Node.js, agree on 99 vectors |
 | REST binding | Reference server implements all 23 operations; tested over HTTP against the OpenAPI document |
 | Boston Dynamics Orbit adapter | Real requests through the vendor's own client; answered by a local stand-in, never by a real Orbit or a robot |
-| Unitree adapter | Simulated |
+| Unitree Go2 adapter | Vendor SDK over real DDS; enforces the mandate speed limit from the robot's telemetry and stops it. Answered by a local stand-in, never by a real Go2 |
 
-The Orbit adapter needs a field test that only someone with an Orbit instance can run. See [adapters/orbit/README.md](adapters/orbit/README.md). SPEC.md section 19 lists every known limitation.
+Both adapters need a field test that only someone with the hardware can run. See [adapters/orbit/README.md](adapters/orbit/README.md) and [adapters/unitree/README.md](adapters/unitree/README.md). SPEC.md section 19 lists every known limitation.
 
 ## Specification
 
@@ -94,6 +95,7 @@ This project follows OpenSpec: specs are written before implementation changes. 
 - [conformance/](conformance/): language-neutral test vectors and the second verifier
 - [reference/](reference/): reference server for the REST binding and its end-to-end test
 - [adapters/orbit/](adapters/orbit/): Boston Dynamics Orbit adapter
+- [adapters/unitree/](adapters/unitree/): Unitree Go2 adapter
 - [tools/](tools/): reference library, validator, reference flow, fixture and site builders
 - [SECURITY.md](SECURITY.md): how to report a vulnerability
 - [CHANGELOG.md](CHANGELOG.md): release history

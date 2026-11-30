@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.1, 2026-11-30
+
+No change to schemas or to the verification algorithm.
+
+- adapters/unitree/: an adapter for the Unitree Go2 over the vendor's
+  SDK2 for Python (commit 814556d) and real DDS. It verifies the bundle,
+  runs a locally qualified routine through the vendor's Move and
+  StopMove, checks measured speed, zones, expiry, revocation and
+  supervision every control tick, and stops the robot itself. Tested
+  against a stand-in Go2 built on the vendor's own RPC server class:
+  20 of 20 checks. Not tested against a real Go2.
+- SPEC.md section 10.1: telemetry_lost. An edge with no current
+  telemetry does not continue blind. Section 13: a routine that commands
+  more than the mandate allows is refused before it starts.
+- SPEC.md section 2: Unitree SDK and Tesla Optimus entries added. No
+  public Optimus SDK or API was found.
+- CI runs the Unitree adapter test.
+
 ## 0.2.0, 2026-11-29
 
 Enterprise hardening. The 0.1.1 edge verifier accepted a T3 mandate

@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: pip install jsonschema pyyaml bosdyn-orbit cryptography
+      - run: pip install jsonschema pyyaml bosdyn-orbit cryptography cyclonedds==11.1.0 numpy
       - name: Examples, signatures, cross-references, repository rules
         run: python3 tools/validate.py
       - name: Reference flow
@@ -30,5 +30,10 @@ jobs:
         run: python3 reference/test_rest.py
       - name: Orbit adapter through the vendor client, against a local stand-in
         run: python3 adapters/orbit/test_orbit_adapter.py
+      - name: Unitree adapter through the vendor SDK over DDS, against a stand-in Go2
+        run: |
+          git clone https://github.com/unitreerobotics/unitree_sdk2_python "$RUNNER_TEMP/unitree_sdk"
+          git -C "$RUNNER_TEMP/unitree_sdk" checkout 814556d15970dd2ecf1c9984e845ca02ab07e206
+          UNITREE_SDK="$RUNNER_TEMP/unitree_sdk" timeout 300 python3 adapters/unitree/test_unitree_adapter.py
       - name: Published page matches SPEC.md
         run: python3 tools/build_site.py --check
