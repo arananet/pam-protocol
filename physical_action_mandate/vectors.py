@@ -1,6 +1,6 @@
 """Run the PAM conformance vectors against this implementation.
 
-    python -m pam_protocol vectors path/to/conformance/vectors
+    python -m physical_action_mandate vectors path/to/conformance/vectors
 """
 import json
 from pathlib import Path

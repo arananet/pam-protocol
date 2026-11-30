@@ -1,6 +1,6 @@
-# PAM conformance vectors
+# Physical Action Mandate Protocol: conformance vectors
 
-Language-neutral test vectors for the parts of PAM that two
+Language-neutral test vectors for the parts of the protocol (PAM) that two
 implementations must agree on bit for bit. An adapter at conformance
 level L1 or above passes all of them (SPEC.md section 13).
 
@@ -25,8 +25,8 @@ Either can be installed without this repository and pointed at a copy
 of the vectors:
 
 ```bash
-pip install pam-protocol && pam-verify vectors path/to/vectors
-npm install pam-protocol && npx pam-verify path/to/vectors
+pip install physical-action-mandate && pam-verify vectors path/to/vectors
+npm install physical-action-mandate && npx pam-verify path/to/vectors
 ```
 
 ## Testing your own implementation

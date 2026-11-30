@@ -1,4 +1,4 @@
-"""PAM v0.2 reference library. Standard library only. Installable as pam-protocol.
+"""PAM v0.2 reference library. Standard library only. Installable as physical-action-mandate.
 
 Implements the normative algorithms of SPEC.md:
   section 8   canonical form (RFC 8785, JCS), digests, signatures (JWS, EdDSA)

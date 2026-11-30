@@ -1,10 +1,15 @@
-# PAM: Physical Action Mandate Protocol, Specification v0.2 (Draft)
+# Physical Action Mandate Protocol (PAM), Specification v0.2 (Draft)
 
 Status: Draft proposal, version 0.2.4, 2026-11-30. Author: Eduardo Arana (Arananet).
 License target: specification text CC BY 4.0, reference code Apache 2.0.
 This is a proposal, not an adopted standard.
 
 ## 1. Purpose
+
+The name of this protocol is the Physical Action Mandate Protocol. PAM is its
+abbreviation. The same three letters mean other things in security and
+in robotics, so the full name is used wherever the protocol is
+introduced, and in every title and package name.
 
 A vendor-agnostic domain protocol for Physical AI in enterprise
 environments. Each robot vendor exposes its own SDK, API and, increasingly,
@@ -746,7 +751,7 @@ into the canonical schema, and each consumer integrates once against it.
   conformance vectors or tests that prove it. This document and the
   schemas remain normative.
 - The verifiers are packaged for use without this repository:
-  pam-protocol for Python and for Node.js.
+  physical-action-mandate for Python and for Node.js.
 - This is an independent project, not affiliated with, sponsored by or
   endorsed by any vendor. Company and product names are trademarks of
   their owners. They appear in section 2, to describe the landscape, and

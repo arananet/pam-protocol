@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PAM: Physical Action Mandate Protocol, Specification v0.2</title>
+<title>Physical Action Mandate Protocol (PAM), Specification v0.2</title>
 <meta name="description" content="A vendor-agnostic domain protocol for Physical AI: canonical robot skills, missions, evidence, and a Physical Action Mandate that authorizes action in the physical world.">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:0 auto;padding:32px 20px 80px;line-height:1.65;color:#1a1a1a;background:#fff}
@@ -16,12 +16,18 @@ a{color:#0b5cad}
 .diagram svg{min-width:640px;width:100%;height:auto;display:block}
  footer{margin-top:4em;font-size:.85em;opacity:.75}
 table{border-collapse:collapse;margin:1em 0;font-size:.93em;display:block;overflow-x:auto}th,td{border:1px solid #8886;padding:.35em .6em;text-align:left;vertical-align:top}
+.nav{font-size:.95em;margin:.2em 0 1.6em;padding-bottom:.9em;border-bottom:1px solid #8884}.nav a{margin-right:1.1em;text-decoration:none}.nav a.here{font-weight:600;color:inherit}
 </style></head><body>
-<h1>PAM: Physical Action Mandate Protocol, Specification v0.2 (Draft)</h1>
+<h1>Physical Action Mandate Protocol (PAM), Specification v0.2 (Draft)</h1>
+<p class="nav"><a href="./" class="here">Specification</a><a href="changelog.html">Changelog</a><a href="https://github.com/arananet/pam-protocol">Source</a></p>
 <p>Status: Draft proposal, version 0.2.4, 2026-11-30. Author: Eduardo Arana (Arananet).
 License target: specification text CC BY 4.0, reference code Apache 2.0.
 This is a proposal, not an adopted standard.</p>
 <h2>1. Purpose</h2>
+<p>The name of this protocol is the Physical Action Mandate Protocol. PAM is its
+abbreviation. The same three letters mean other things in security and
+in robotics, so the full name is used wherever the protocol is
+introduced, and in every title and package name.</p>
 <p>A vendor-agnostic domain protocol for Physical AI in enterprise
 environments. Each robot vendor exposes its own SDK, API and, increasingly,
 its own MCP server. This protocol defines the shared domain semantics that
@@ -752,7 +758,7 @@ CONTRIBUTING.md.</li>
 conformance vectors or tests that prove it. This document and the
 schemas remain normative.</li>
 <li>The verifiers are packaged for use without this repository:
-pam-protocol for Python and for Node.js.</li>
+physical-action-mandate for Python and for Node.js.</li>
 <li>This is an independent project, not affiliated with, sponsored by or
 endorsed by any vendor. Company and product names are trademarks of
 their owners. They appear in section 2, to describe the landscape, and
@@ -807,5 +813,5 @@ signatures to be registered; none is.</li>
 <li>Relationship mapping to ISO 21423 fleets for AMR-only deployments.</li>
 </ul>
 
-<footer>PAM: Draft specification 0.2.4, 2026-11-30. Eduardo Arana (Arananet). Specification text CC BY 4.0, reference tooling Apache 2.0. Schemas: <code>https://pam.arananet.net/schemas/v0.2/&lt;object&gt;.schema.json</code>. Made with ANVIL, an open source software factory: <a href="https://anvil.arananet.net">anvil.arananet.net</a></footer>
+<footer>Physical Action Mandate Protocol (PAM): draft specification 0.2.4, 2026-11-30. Eduardo Arana (Arananet). Specification text CC BY 4.0, reference tooling Apache 2.0. Schemas: <code>https://pam.arananet.net/schemas/v0.2/&lt;object&gt;.schema.json</code>. Made with ANVIL, an open source software factory: <a href="https://anvil.arananet.net">anvil.arananet.net</a></footer>
 </body></html>

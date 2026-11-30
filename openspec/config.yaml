@@ -26,7 +26,7 @@ rules:
     - Every scenario that states a verification outcome cites the conformance vector that proves it, by id.
     - A rule about verification needs a vector that fails without it.
   tasks:
-    - "Order: SPEC.md, schema, conformance vector, pam_protocol/, conformance/node/verify.mjs, fixtures, CHANGELOG, site."
+    - "Order: SPEC.md, schema, conformance vector, physical_action_mandate/, conformance/node/verify.mjs, fixtures, CHANGELOG, site."
     - Both verifiers change in the same change and must report the same codes.
     - Fixtures are regenerated with tools/make_fixtures.py, never edited by hand.
   design:

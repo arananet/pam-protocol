@@ -1,6 +1,6 @@
-"""PAM: Physical Action Mandate Protocol. Reference verifier, standard library only.
+"""Physical Action Mandate Protocol (PAM). Reference verifier, standard library only.
 
-    from pam_protocol import edge_verify
+    from physical_action_mandate import edge_verify
     codes = edge_verify({"mission": m, "policy_decision": pd, "mandate": md}, context)
     # an empty list is the only result that permits movement
 

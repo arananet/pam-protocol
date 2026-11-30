@@ -1,6 +1,6 @@
-# pam-protocol
+# physical-action-mandate
 
-Reference verifier for PAM, the Physical Action Mandate Protocol: a
+Reference verifier for the Physical Action Mandate Protocol (PAM): a
 vendor-neutral protocol for governed Physical AI in which an agent
 proposes, a deterministic policy engine evaluates, a human signs, and
 the robot verifies before it moves.
@@ -9,11 +9,11 @@ This package is the part an adapter or a robot needs: the decision to
 move or not. It has no dependencies beyond the Python standard library.
 
 ```bash
-pip install pam-protocol
+pip install physical-action-mandate
 ```
 
 ```python
-from pam_protocol import edge_verify, envelope_violations
+from physical_action_mandate import edge_verify, envelope_violations
 
 codes = edge_verify({"mission": mission, "policy_decision": decision, "mandate": mandate}, context)
 if codes:            # an empty list is the only result that permits movement

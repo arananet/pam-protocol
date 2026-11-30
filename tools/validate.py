@@ -127,8 +127,8 @@ def main():
         "conformance/node/package.json": json.loads((ROOT / "conformance/node/package.json").read_text())["version"],
         "bindings/rest/openapi.yaml": found("bindings/rest/openapi.yaml", r"^  version: ([0-9.]+)$"),
     }
-    import pam_protocol
-    places["pam_protocol.__version__"] = pam_protocol.__version__
+    import physical_action_mandate
+    places["physical_action_mandate.__version__"] = physical_action_mandate.__version__
     wrong = [f"{k}: {v}" for k, v in places.items() if v != version]
     report(not wrong, f"one version everywhere: {version}", wrong)
     examples = [load(n) for n in MAP]
@@ -161,6 +161,25 @@ def main():
     report(all((ROOT / t).is_file() for t in tests), "every test named in openspec/specs exists",
            sorted(t for t in tests if not (ROOT / t).is_file()))
 
+    # The full name leads; PAM is only the abbreviation (see AGENTS.md).
+    full_name = "Physical Action Mandate Protocol"
+    titles = {
+        "README.md": (ROOT / "README.md").read_text().splitlines()[0],
+        "SPEC.md": (ROOT / "SPEC.md").read_text().splitlines()[0],
+        "site/index.html <title>": found("site/index.html", r"<title>(.*?)</title>"),
+        "site/changelog.html <title>": found("site/changelog.html", r"<title>(.*?)</title>"),
+        "bindings/rest/openapi.yaml title": found("bindings/rest/openapi.yaml", r"^  title: (.*)$"),
+    }
+    bad_titles = [f"{k}: {v}" for k, v in titles.items() if not v or full_name not in v]
+    package_names = {
+        "pyproject.toml": found("pyproject.toml", r'^name = "([^"]+)"'),
+        "conformance/node/package.json": json.loads((ROOT / "conformance/node/package.json").read_text())["name"],
+    }
+    bad_names = [f"{k}: {v}" for k, v in package_names.items() if v != "physical-action-mandate"]
+    report(not bad_titles and not bad_names,
+           "titles lead with the full protocol name and both packages are named physical-action-mandate",
+           bad_titles + bad_names)
+
     # Vendor and product names stay where they are needed (see AGENTS.md).
     names = re.compile(r"Boston Dynamics|Unitree|bosdyn|\b(?:Spot|Orbit|Go2)\b")
     paths = re.compile(r"adapters/(?:orbit|unitree)/?[A-Za-z_./]*|unitree_sdk[A-Za-z_0-9]*|UNITREE_SDK")
@@ -173,7 +192,8 @@ def main():
         if (not p.is_file() or p.suffix not in (".md", ".json", ".py", ".mjs", ".yaml", ".yml", ".html", ".toml")
                 or any(part in (".git", "node_modules", "__pycache__", "build", "dist") for part in p.parts)
                 or rel.startswith("adapters/")
-                or rel in ("README.md", "CHANGELOG.md", ".github/workflows/ci.yml", "tools/validate.py")):
+                or rel in ("README.md", "CHANGELOG.md", "site/changelog.html", ".github/workflows/ci.yml",
+                           "tools/validate.py")):
             continue
         text = p.read_text(encoding="utf-8")
         if rel == "SPEC.md":

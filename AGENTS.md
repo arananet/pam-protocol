@@ -6,7 +6,7 @@ before proposing a mission, editing a schema or writing an adapter.
 
 ## What PAM is
 
-PAM (Physical Action Mandate Protocol) is a domain protocol for governed
+The Physical Action Mandate Protocol (PAM) is a domain protocol for governed
 Physical AI. It standardizes how an enterprise talks to robot fleets from
 multiple vendors: discovery, capabilities, skills, missions, evidence and
 one authorization object, the Physical Action Mandate.
@@ -53,8 +53,8 @@ lower it. The edge enforces the floor on its own.
 - Validate before you send, sign or execute:
   `python3 tools/validate.py` (schemas, semantic rules, every signature
   and digest binding of the worked example, repository rules;
-  pam_protocol/mandate_checks.py is the shared semantic rule set)
-- The reference library is the `pam_protocol/` package. `tools/pam.py`,
+  physical_action_mandate/mandate_checks.py is the shared semantic rule set)
+- The reference library is the `physical_action_mandate/` package. `tools/pam.py`,
   `tools/ed25519.py` and `tools/mandate_checks.py` are aliases of its
   modules: change the package, never the aliases. The package has no
   dependencies and must stay that way.
@@ -115,16 +115,23 @@ new PolicyDecision and a new mandate.
   otherwise.
 - Semantic versioning. Minor: additive, backward compatible. Major:
   breaking, negotiated via the Operator Profile.
-- One version number everywhere: `PAM_VERSION` in `pam_protocol/core.py`,
+- One version number everywhere: `PAM_VERSION` in `physical_action_mandate/core.py`,
   the SPEC.md status line, the latest CHANGELOG entry, `pyproject.toml`,
   `conformance/node/package.json` and the OpenAPI document. Change them
   together; `python3 tools/validate.py` fails when one differs.
 - Every core object change updates: the schema, a valid example in
   `examples/`, and the CHANGELOG. Every change to a verification rule
   also adds a conformance vector and updates both verifiers.
-- `site/index.html` is built from SPEC.md: `python3 tools/build_site.py`.
+- The site is built, never edited by hand: `site/index.html` from SPEC.md
+  and `site/changelog.html` from CHANGELOG.md, with
+  `python3 tools/build_site.py`.
 - Writing style for all documents in this repo: no em dashes. Use commas,
   colons or periods.
+- The name is the Physical Action Mandate Protocol. PAM is the abbreviation,
+  for running text and for identifiers such as `pam_version`. Titles,
+  page titles, package names and anything that introduces the protocol
+  use the full name. `python3 tools/validate.py` checks the titles and
+  the package names.
 - Never commit credentials, real site data, real robot identifiers from a
   production environment, or anything belonging to an employer. Examples
   use demo data only.

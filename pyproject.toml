@@ -3,10 +3,10 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pam-protocol"
+name = "physical-action-mandate"
 version = "0.2.4"
-description = "Reference verifier for PAM, the Physical Action Mandate Protocol: signatures, edge verification, continuous enforcement and audit chain. Standard library only."
-readme = "pam_protocol/README.md"
+description = "Reference verifier for the Physical Action Mandate Protocol (PAM): signatures, edge verification, continuous enforcement and audit chain. Standard library only."
+readme = "physical_action_mandate/README.md"
 requires-python = ">=3.9"
 license = "Apache-2.0"
 authors = [{ name = "Eduardo Arana" }]
@@ -26,7 +26,7 @@ Source = "https://github.com/arananet/pam-protocol"
 Changelog = "https://github.com/arananet/pam-protocol/blob/main/CHANGELOG.md"
 
 [project.scripts]
-pam-verify = "pam_protocol.__main__:main"
+pam-verify = "physical_action_mandate.__main__:main"
 
 [tool.setuptools]
-packages = ["pam_protocol"]
+packages = ["physical_action_mandate"]
