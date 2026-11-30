@@ -12,6 +12,13 @@ move or not. It has no dependencies beyond the Python standard library.
 pip install physical-action-mandate
 ```
 
+Not on PyPI yet. Until the first release is published there, install it
+from the repository:
+
+```bash
+pip install "git+https://github.com/arananet/pam-protocol@v0.2.4"
+```
+
 ```python
 from physical_action_mandate import edge_verify, envelope_violations
 

@@ -51,11 +51,14 @@ The reference flow runs end to end: an agent signs a request, the policy engine 
 The part an adapter or a robot needs, the decision to move or not, is packaged on its own with no dependencies:
 
 ```bash
-pip install physical-action-mandate      # Python, see physical_action_mandate/README.md
-npm install physical-action-mandate      # Node.js, see conformance/node/README.md
+# Python: installs the package and the pam-verify command
+pip install "git+https://github.com/arananet/pam-protocol@v0.2.4"
+
+# Node.js: the verifier is one file with no dependencies
+curl -O https://raw.githubusercontent.com/arananet/pam-protocol/v0.2.4/conformance/node/verify.mjs
 ```
 
-Both are built and tested from this repository. They are published only when a release is cut, so check the registries before relying on them.
+The packages are named `physical-action-mandate` and are built and tested on every change, but they are not on PyPI or npm yet. Until they are, install from this repository as shown. See [physical_action_mandate/README.md](physical_action_mandate/README.md) and [conformance/node/README.md](conformance/node/README.md) for how to call them.
 
 ## How authority is enforced
 
