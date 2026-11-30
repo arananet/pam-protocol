@@ -30,6 +30,10 @@ vector proves it.
 6. The requirement in `openspec/specs/`, citing the new vector.
 7. CHANGELOG.md, and `python3 tools/build_site.py` if SPEC.md changed.
 
+A release changes the one version number in every place it appears
+(listed in AGENTS.md), regenerates the fixtures, and is tagged in git as
+`vMAJOR.MINOR.PATCH` on the merge commit.
+
 A change to the REST binding touches `bindings/rest/openapi.yaml` and
 `reference/server.py` together.
 

@@ -1,12 +1,12 @@
 {
   "id": "mdt-2026-0003",
-  "pam_version": "0.2.0",
+  "pam_version": "0.2.3",
   "issuer": "op-arananet-demo",
   "authorized_agent": "agent:planner-1",
   "robot_id": "spot-01",
   "skill_id": "transfer_component",
   "skill_version": "0.9.0",
-  "skill_digest": "sha256:a2359220579903ca1969a8154c1a42d24790f9e5b48d4b28cdfd71226fcd4bb4",
+  "skill_digest": "sha256:077e4b9fedfadc62ade4ae37df73a5691996a3bbfc61bcf7a82d1a46bec9e73b",
   "site": "plant-demo",
   "zone": "bay-3",
   "target_asset": "FIXTURE-7",
@@ -31,9 +31,9 @@
   "revocation_endpoint": "https://pam.arananet.net/demo/v0.2/mandates/mdt-2026-0003/revoke",
   "status": "active",
   "mission_id": "msn-2026-0003",
-  "mission_digest": "sha256:b7da2d3895e10f03821f28cd571f45479923d96db31d5e8e291a70bcf3d41787",
+  "mission_digest": "sha256:6b3f9eca524801a7894b68fb88654479aa5e0248d85aa0f1b0e033dce6747ce3",
   "policy_decision_id": "pd-2026-0003",
-  "policy_decision_digest": "sha256:82598670050b4a722a3cc10b6db5a3c489374d7961c48fb1a2e73e3050958d09",
+  "policy_decision_digest": "sha256:45758708ad9f7f2b070a1bc12e4eaf261d5dd6c83f81d25c59c29087f1f61f96",
   "supervision": {
     "supervisor": "human:safety-officer",
     "heartbeat_max_age_s": 15
@@ -43,13 +43,13 @@
       "identity": "human:site-supervisor",
       "kid": "supervisor-1",
       "signed_at": "2026-11-29T14:01:00Z",
-      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..owlS-J5JGYHHSCzo4BakqLf2TEPSBmXcca_VKxqtuDCVQ-PXZyaw8qUzwl6a18nIj9TbCQ2u-HDYE-O-R4mWDg"
+      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2l0ZS1zdXBlcnZpc29yIiwia2lkIjoic3VwZXJ2aXNvci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..oUsaPAXqnSc8cbSOJrV1NIO8aLytzOU_Z1ZNnxJcheIPxxdx5PcYVnhdPzP3jo7-q_hmswNzcOqSDOczCKHqBw"
     },
     {
       "identity": "human:safety-officer",
       "kid": "safety-officer-1",
       "signed_at": "2026-11-29T14:01:00Z",
-      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..zh3NP-dzpUm2sVr92hy9PvOpsfSABwEGgT8Mzk95TiY_Pov1dWQ5P3CZEZf8n3uXq9izoVH4UtbG3eHRKC0XCw"
+      "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiaHVtYW46c2FmZXR5LW9mZmljZXIiLCJraWQiOiJzYWZldHktb2ZmaWNlci0xIiwic2lnbmVkX2F0IjoiMjAyNi0xMS0yOVQxNDowMTowMFoiLCJ0eXAiOiJwYW0tbWFuZGF0ZStqd3MifQ..oTZyMnO-Wj1YHiZI-dwK8iOxgQQRVXKYxAlYLGR31GBCWMzI6MoaDdGt8sTNKXE8efoO6VISvRb7s_5JYDyiCg"
     }
   ]
 }

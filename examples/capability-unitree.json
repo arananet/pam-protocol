@@ -1,6 +1,6 @@
 {
   "id": "cap-go2-01",
-  "pam_version": "0.2.0",
+  "pam_version": "0.2.3",
   "robot_id": "go2-01",
   "locomotion": "quadruped walk",
   "terrain": [
@@ -23,13 +23,13 @@
     {
       "skill_id": "inspect_asset",
       "version": "1.2.0",
-      "skill_digest": "sha256:b842999b9509edd9c9f5c7f9155600cef70c179671361141b0a283db8ad892cc",
+      "skill_digest": "sha256:c994f56ec1e872c2a9529e14aced778651a33e12ab537a49b060f5aff7c3e29c",
       "qualified_until": "2027-05-01T00:00:00Z"
     },
     {
       "skill_id": "read_gauge",
       "version": "1.0.0",
-      "skill_digest": "sha256:a70751022de601814cf4b875582cc3f70851063712bce05b3b79374fd691127e",
+      "skill_digest": "sha256:c3082b702e4d3a00d7d78a00aa1ec0ce4ebd8ee790f019f35575d2d42e13c895",
       "qualified_until": "2027-05-01T00:00:00Z"
     }
   ]

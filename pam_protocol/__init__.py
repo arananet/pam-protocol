@@ -12,7 +12,7 @@ from .core import (PAM_VERSION, TERMINAL, TRANSITIONS, anchor_after, profile_sig
                    transition_allowed)
 from .mandate_checks import semantic_errors
 
-__version__ = "0.2.2"
+__version__ = PAM_VERSION
 __all__ = ["PAM_VERSION", "TERMINAL", "TRANSITIONS", "audit_append", "audit_errors", "claim_status",
            "closure_errors", "digest", "edge_verify", "envelope_violations", "evidence_errors",
            "heartbeat_valid", "anchor_after", "profile_signed_by", "jcs", "jwk", "semantic_errors", "sha256_digest", "sign", "signed_view",

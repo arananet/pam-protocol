@@ -13,11 +13,15 @@ The edge SHALL permit movement only when the signed request, the signed PolicyDe
 - **THEN** the verifier reports no failure code (EV-001, EV-002, EV-003, EV-004, EV-005, EV-006)
 
 ### Requirement: Fail closed on anything unexpected
-The edge SHALL refuse a bundle it cannot process, a document from an unsupported version, and any verification made with an untrusted clock. Normative text: SPEC.md section 9, steps 1 and 2.
+The edge SHALL refuse a bundle it cannot process, a document from an unsupported major or minor version, and any verification made with an untrusted clock. Normative text: SPEC.md sections 9, steps 1 and 2, and 16.
 
 #### Scenario: Malformed document
 - **WHEN** a mandate lacks a required member
 - **THEN** the verifier reports `malformed` (EV-105)
+
+#### Scenario: Earlier patch of a supported version
+- **WHEN** a mandate was produced under an earlier patch of a minor version the verifier supports
+- **THEN** the bundle verifies, because compatibility is decided by major and minor only (EV-009)
 
 #### Scenario: Unsupported version
 - **WHEN** a mandate was produced under an unsupported major version

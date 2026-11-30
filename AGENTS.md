@@ -115,6 +115,10 @@ new PolicyDecision and a new mandate.
   otherwise.
 - Semantic versioning. Minor: additive, backward compatible. Major:
   breaking, negotiated via the Operator Profile.
+- One version number everywhere: `PAM_VERSION` in `pam_protocol/core.py`,
+  the SPEC.md status line, the latest CHANGELOG entry, `pyproject.toml`,
+  `conformance/node/package.json` and the OpenAPI document. Change them
+  together; `python3 tools/validate.py` fails when one differs.
 - Every core object change updates: the schema, a valid example in
   `examples/`, and the CHANGELOG. Every change to a verification rule
   also adds a conformance vector and updates both verifiers.

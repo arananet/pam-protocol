@@ -1,5 +1,5 @@
 {
-  "pam_version": "0.2.0",
+  "pam_version": "0.2.3",
   "operator_id": "op-arananet-demo",
   "sequence": 41,
   "issued_at": "2026-11-29T14:05:00Z",
@@ -17,6 +17,6 @@
     "identity": "operator:op-arananet-demo",
     "kid": "op-root-2026",
     "signed_at": "2026-11-29T14:05:00Z",
-    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNiIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTQ6MDU6MDBaIiwidHlwIjoicGFtLXJldm9jYXRpb24tbGlzdCtqd3MifQ..K_wPt_RAu_lS9qDOilK25sMDvrjS3Hld67OvfTqosu2dgMtIXuh-Gie0c8CPB_M63hnaix7yGfygg1JO3bwcBw"
+    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5Ijoib3BlcmF0b3I6b3AtYXJhbmFuZXQtZGVtbyIsImtpZCI6Im9wLXJvb3QtMjAyNiIsInNpZ25lZF9hdCI6IjIwMjYtMTEtMjlUMTQ6MDU6MDBaIiwidHlwIjoicGFtLXJldm9jYXRpb24tbGlzdCtqd3MifQ..szJkVQsF66JojkOLF_egP4FRyzPdWqaWQV_6YOar9VirkieEC-wGRiof-N6IuLLYdYmpUHYmjdkf3fOlKZSmCw"
   }
 }

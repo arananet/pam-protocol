@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 from . import ed25519
 from .mandate_checks import semantic_errors
 
-PAM_VERSION = "0.2.0"
+PAM_VERSION = "0.2.3"     # the one version of this project, see SPEC.md section 16
 TIER_RANK = {"none": 0, "T1": 1, "T2": 2, "T3": 3}
 TIER_MIN_SIGNERS = {"T1": 1, "T2": 1, "T3": 2}
 T3_MAX_VALIDITY_S = 3600

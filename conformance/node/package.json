@@ -1,6 +1,6 @@
 {
   "name": "pam-protocol",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Verifier for PAM, the Physical Action Mandate Protocol: edge verification, continuous enforcement and audit chain. No dependencies.",
   "type": "module",
   "main": "./verify.mjs",

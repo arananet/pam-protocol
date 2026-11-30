@@ -9,7 +9,7 @@
 
 Exit code 0 means everything holds.
 """
-import json, sys
+import json, re, sys
 from pathlib import Path
 from jsonschema import Draft202012Validator
 
@@ -109,11 +109,38 @@ def main():
     pub = {p.name: p.read_bytes() for p in (ROOT / "site" / "schemas" / "v0.2").glob("*.json")}
     report(src == pub, "site/schemas/v0.2 is identical to schemas/")
 
-    import re
     refs = set(re.findall(r"https://pam\.arananet\.net/schemas/v0\.2/([a-z-]+\.schema\.json)",
                           (ROOT / "bindings" / "rest" / "openapi.yaml").read_text()))
     missing = sorted(refs - set(src))
     report(refs and not missing, "bindings/rest/openapi.yaml references only schemas that exist", missing)
+
+    # One version number everywhere (SPEC.md section 16).
+    version = pam.PAM_VERSION
+    minor = "v" + ".".join(version.split(".")[:2])
+    def found(path, pattern):
+        m = re.search(pattern, (ROOT / path).read_text(), flags=re.M)
+        return m.group(1) if m else None
+    places = {
+        "SPEC.md status line": found("SPEC.md", r"^Status: Draft proposal, version ([0-9.]+),"),
+        "CHANGELOG.md latest entry": found("CHANGELOG.md", r"^## ([0-9.]+),"),
+        "pyproject.toml": found("pyproject.toml", r'^version = "([0-9.]+)"'),
+        "conformance/node/package.json": json.loads((ROOT / "conformance/node/package.json").read_text())["version"],
+        "bindings/rest/openapi.yaml": found("bindings/rest/openapi.yaml", r"^  version: ([0-9.]+)$"),
+    }
+    import pam_protocol
+    places["pam_protocol.__version__"] = pam_protocol.__version__
+    wrong = [f"{k}: {v}" for k, v in places.items() if v != version]
+    report(not wrong, f"one version everywhere: {version}", wrong)
+    examples = [load(n) for n in MAP]
+    stray = sorted({d["pam_version"] for doc in examples for d in (doc if isinstance(doc, list) else [doc])
+                    if "pam_version" in d} - {version})
+    report(not stray, f"every example carries pam_version {version}", stray)
+    ids = {json.loads(p.read_text())["$id"].split("/schemas/")[1].split("/")[0] for p in (ROOT / "schemas").glob("*.json")}
+    title_minor = found("SPEC.md", r"^# .*Specification (v[0-9.]+)")
+    report(ids == {minor} and title_minor == minor and (ROOT / "site" / "schemas" / minor).is_dir(),
+           f"schema URIs, the specification title and the published directory all say {minor}",
+           () if ids == {minor} and title_minor == minor else
+           [f"schema $id: {sorted(ids)}", f"SPEC.md title: {title_minor}"])
 
     # The requirement index (openspec/specs) and the proofs must not drift apart.
     vector_ids = {c["id"] for f in (ROOT / "conformance" / "vectors").glob("*.json")

@@ -36,7 +36,7 @@ No vendor-agnostic enterprise control plane with a canonical robot skill model a
 pip install jsonschema                 # the only dependency, used by the validator
 python3 tools/validate.py              # examples: schemas, signatures, digest bindings
 python3 tools/demo_flow.py             # one skill, two vendors, one chain of authority
-python3 tools/conformance.py           # 109 conformance vectors, Python reference
+python3 tools/conformance.py           # 110 conformance vectors, Python reference
 node conformance/node/verify.mjs       # the same vectors, second implementation
 python3 reference/test_rest.py         # the REST binding end to end over HTTP (needs pyyaml)
 python3 adapters/orbit/test_orbit_adapter.py   # needs bosdyn-orbit and cryptography
@@ -70,11 +70,11 @@ Signatures are standard detached JWS with EdDSA over RFC 8785 canonical JSON, so
 
 ## Status
 
-Draft v0.2, one author.
+Draft, version 0.2.3, one author.
 
 | Piece | State |
 | --- | --- |
-| Authorization decision | Two implementations, Python and Node.js, agree on 109 vectors |
+| Authorization decision | Two implementations, Python and Node.js, agree on 110 vectors |
 | REST binding | Reference server implements all 23 operations; tested over HTTP against the OpenAPI document |
 | Boston Dynamics Orbit adapter | Real requests through the vendor's own client; answered by a local stand-in, never by a real Orbit or a robot |
 | Unitree Go2 adapter | Vendor SDK over real DDS; enforces the mandate speed limit from the robot's telemetry and stops it. Answered by a local stand-in, never by a real Go2 |

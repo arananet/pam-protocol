@@ -1,6 +1,6 @@
 {
   "id": "ev-2026-0002",
-  "pam_version": "0.2.0",
+  "pam_version": "0.2.3",
   "mission_id": "msn-2026-0002",
   "mandate_id": "mdt-2026-0002",
   "robot_id": "spot-01",
@@ -39,6 +39,6 @@
     "identity": "adapter:adapter-orbit-demo",
     "kid": "adapter-orbit-1",
     "signed_at": "2026-11-29T14:19:00Z",
-    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiYWRhcHRlcjphZGFwdGVyLW9yYml0LWRlbW8iLCJraWQiOiJhZGFwdGVyLW9yYml0LTEiLCJzaWduZWRfYXQiOiIyMDI2LTExLTI5VDE0OjE5OjAwWiIsInR5cCI6InBhbS1ldmlkZW5jZStqd3MifQ..kz2mlqktbBq5p64ZcNv8yH_Gb9T4lVNsWIfqrUKrbTJ5NVCXwd-SarJowTThSgAIQOrU8jGJE7lQR_RLJgi4Aw"
+    "signature": "eyJhbGciOiJFZERTQSIsImlkZW50aXR5IjoiYWRhcHRlcjphZGFwdGVyLW9yYml0LWRlbW8iLCJraWQiOiJhZGFwdGVyLW9yYml0LTEiLCJzaWduZWRfYXQiOiIyMDI2LTExLTI5VDE0OjE5OjAwWiIsInR5cCI6InBhbS1ldmlkZW5jZStqd3MifQ..SgOD-WzMtQLm0As_5DlADs-UTriKx9Ojs7s5o4arJzHqg00hClXCrn0tmJVOF-jyrSkH-PWxom5WnSsCWOZnCQ"
   }
 }
