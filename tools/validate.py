@@ -172,7 +172,8 @@ def main():
         rel = p.relative_to(ROOT).as_posix()
         if (not p.is_file() or p.suffix not in (".md", ".json", ".py", ".mjs", ".yaml", ".yml", ".html", ".toml")
                 or any(part in (".git", "node_modules", "__pycache__", "build", "dist") for part in p.parts)
-                or rel.startswith("adapters/") or rel in ("CHANGELOG.md", ".github/workflows/ci.yml", "tools/validate.py")):
+                or rel.startswith("adapters/")
+                or rel in ("README.md", "CHANGELOG.md", ".github/workflows/ci.yml", "tools/validate.py")):
             continue
         text = p.read_text(encoding="utf-8")
         if rel == "SPEC.md":
@@ -182,7 +183,7 @@ def main():
         found_names = sorted(set(names.findall(paths.sub("", text))))
         if found_names:
             leaks.append(f"{rel}: {', '.join(found_names)}")
-    report(not leaks, "vendor and product names appear only in adapters/, SPEC.md section 2 and the CHANGELOG", leaks)
+    report(not leaks, "vendor and product names appear only in adapters/, the README, SPEC.md section 2 and the CHANGELOG", leaks)
 
     dash = chr(0x2014)
     hits = [str(p.relative_to(ROOT)) for p in ROOT.rglob("*")

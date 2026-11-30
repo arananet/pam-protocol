@@ -76,10 +76,10 @@ Draft, version 0.2.4, one author.
 | --- | --- |
 | Authorization decision | Two implementations, Python and Node.js, agree on 110 vectors |
 | REST binding | Reference server implements all 23 operations; tested over HTTP against the OpenAPI document |
-| Fleet manager adapter ([adapters/orbit/](adapters/orbit/)) | Real requests through the vendor's own client; answered by a local stand-in, never by a real fleet manager or a robot |
-| Robot SDK adapter ([adapters/unitree/](adapters/unitree/)) | Vendor SDK over real DDS; enforces the mandate speed limit from the robot's telemetry and stops it. Answered by a local stand-in, never by a real robot |
+| Boston Dynamics Orbit adapter ([adapters/orbit/](adapters/orbit/)) | Written against the vendor's own client library. Answered by a local stand-in, never by a real Orbit instance or a robot |
+| Unitree Go2 adapter ([adapters/unitree/](adapters/unitree/)) | Written against the vendor's SDK, over real DDS; enforces the mandate speed limit from the robot's telemetry and stops it. Answered by a local stand-in, never by a real Go2 |
 
-Both adapters need a field test that only someone with the hardware can run. See [adapters/orbit/README.md](adapters/orbit/README.md) and [adapters/unitree/README.md](adapters/unitree/README.md). SPEC.md section 19 lists every known limitation.
+Neither vendor is involved in this project or has reviewed it. Both adapters need a field test that only someone with the hardware can run. See [adapters/orbit/README.md](adapters/orbit/README.md) and [adapters/unitree/README.md](adapters/unitree/README.md). SPEC.md section 19 lists every known limitation.
 
 ## Specification
 
@@ -105,8 +105,8 @@ This project follows [OpenSpec](https://github.com/Fission-AI/OpenSpec): specs a
 - [bindings/rest/openapi.yaml](bindings/rest/openapi.yaml): the REST binding, OpenAPI 3.1
 - [conformance/](conformance/): language-neutral test vectors and the second verifier
 - [reference/](reference/): reference server for the REST binding and its end-to-end test
-- [adapters/orbit/](adapters/orbit/): adapter for a vendor fleet manager
-- [adapters/unitree/](adapters/unitree/): adapter for a quadruped robot SDK
+- [adapters/orbit/](adapters/orbit/): adapter for Boston Dynamics Orbit
+- [adapters/unitree/](adapters/unitree/): adapter for the Unitree Go2 SDK
 - [tools/](tools/): reference library, validator, reference flow, fixture and site builders
 - [openspec/](openspec/): requirement index and change proposals
 - [pam_protocol/](pam_protocol/): the reference library, installable as `pam-protocol`

@@ -7,9 +7,11 @@ Vendor names and licences.
 - The Boston Dynamics SDK licence, which the fleet manager adapter's
   dependency falls under, forbids using that company's name to endorse
   or promote products without written consent. The Unitree SDK licence
-  has a similar clause. Vendor and product names now appear only in
-  adapters/, in SPEC.md section 2 and in this file. Everywhere else the
-  text describes the kind of system: a fleet manager, a robot SDK.
+  has a similar clause. Vendor and product names now appear only where
+  they state a fact: in adapters/, in the README where it says what
+  each adapter is written against, in SPEC.md section 2 and in this
+  file. The specification itself is vendor-neutral and describes the
+  kind of system: a fleet manager, a robot SDK.
 - tools/validate.py fails when a vendor or product name appears outside
   those places.
 - Notice of non-affiliation and trademark ownership in the README, in

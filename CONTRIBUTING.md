@@ -64,9 +64,11 @@ environments. A pull request with a red check is not reviewed.
 - Vendor endpoints or field names that do not come from the vendor's own
   client or documentation, with the version named.
 - A claim of a field test that did not happen.
-- A vendor or product name outside `adapters/`, the landscape section of
-  SPEC.md and the CHANGELOG. Elsewhere, describe the kind of system.
-  `python3 tools/validate.py` enforces this.
+- A vendor or product name outside `adapters/`, the README, the landscape
+  section of SPEC.md and the CHANGELOG. The specification stays
+  vendor-neutral. `python3 tools/validate.py` enforces this.
+- A vendor named with more than what was done. "Written against its SDK,
+  tested against a stand-in" is not "tested with its robots".
 - A dependency on vendor software whose licence you have not read. Name
   the software and its licence in the adapter README.
 - Credentials, real site data, real robot identifiers, or anything that
