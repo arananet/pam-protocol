@@ -16,7 +16,7 @@ Not on PyPI yet. Until the first release is published there, install it
 from the repository:
 
 ```bash
-pip install "git+https://github.com/arananet/pam-protocol@v0.2.4"
+pip install "git+https://github.com/arananet/pam-protocol@main"
 ```
 
 ```python

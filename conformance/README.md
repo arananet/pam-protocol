@@ -25,7 +25,7 @@ Either can be installed without this repository and pointed at a copy
 of the vectors:
 
 ```bash
-pip install "git+https://github.com/arananet/pam-protocol@v0.2.4" && pam-verify vectors path/to/vectors
+pip install "git+https://github.com/arananet/pam-protocol@main" && pam-verify vectors path/to/vectors
 node verify.mjs path/to/vectors      # verify.mjs is a single file, copy it from conformance/node/
 ```
 

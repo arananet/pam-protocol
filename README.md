@@ -52,13 +52,13 @@ The part an adapter or a robot needs, the decision to move or not, is packaged o
 
 ```bash
 # Python: installs the package and the pam-verify command
-pip install "git+https://github.com/arananet/pam-protocol@v0.2.4"
+pip install "git+https://github.com/arananet/pam-protocol@main"
 
 # Node.js: the verifier is one file with no dependencies
-curl -O https://raw.githubusercontent.com/arananet/pam-protocol/v0.2.4/conformance/node/verify.mjs
+curl -O https://raw.githubusercontent.com/arananet/pam-protocol/main/conformance/node/verify.mjs
 ```
 
-The packages are named `physical-action-mandate` and are built and tested on every change, but they are not on PyPI or npm yet. Until they are, install from this repository as shown. See [physical_action_mandate/README.md](physical_action_mandate/README.md) and [conformance/node/README.md](conformance/node/README.md) for how to call them.
+The packages are named `physical-action-mandate` and are built and tested on every change, but they are not on PyPI or npm yet. Until they are, install from this repository as shown. That installs the current state of `main`; once tagged releases exist, replace `@main` with a tag to pin a version. See [physical_action_mandate/README.md](physical_action_mandate/README.md) and [conformance/node/README.md](conformance/node/README.md) for how to call them.
 
 ## How authority is enforced
 
